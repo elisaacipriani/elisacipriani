@@ -155,7 +155,14 @@
       link.setAttribute('aria-label',letter+' — '+title);
       window.dataset.object=id;
       const image=frame.crop?croppedImage(frame):slideImage(frame,true);
-      if(frame.crop)image.setAttribute('aria-hidden','true');
+      if(frame.crop){
+        image.setAttribute('aria-hidden','true');
+        link.classList.toggle('portrait',frame.crop[3]>frame.crop[2]);
+      }else{
+        const orient=()=>link.classList.toggle('portrait',image.naturalHeight>image.naturalWidth);
+        image.addEventListener('load',orient,{once:true});
+        if(image.complete)orient();
+      }
       if(frame.drawing)window.classList.add('drawing');
       window.append(image);
       link.append(window);mounts.push(link);
