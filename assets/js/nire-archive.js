@@ -2,8 +2,8 @@
   'use strict';
   const $=s=>document.querySelector(s),baseItems=window.NireArchiveItems||[],shared=new Map();
   const labels={
-    es:{fit:'Ver imagen completa',nextFrame:'Siguiente imagen',coverNote:'El diseño como el espacio donde suceden la experimentación y el intercambio.',all:'Todo',alphabetLabel:'Filtrar por letra',readEntry:'Leer la ficha',entryLabel:'Ficha del objeto',referencesLabel:'Referencias visuales',references:'Referencias',reserved:'Por incorporar',objects:'objetos',object:'objeto',skip:'Ir a la colección',indexTitle:'Colección',enter:'Abrir la colección',drawingAlt:'Dibujo de Elisa Cipriani',backHome:'Volver al inicio',backArchive:'← Volver a la colección',collectionOptions:'Opciones de la colección',chance:'Abrir al azar',addPiece:'Sumar una pieza',empty:'Esta parte de la colección todavía está en blanco.',connections:'Se encuentra con',respond:'Sumar una asociación',newEntry:'UNA NUEVA FICHA',composerTitle:'Una pieza para conservar.',composerIntro:'Una imagen, un trazo, una palabra. Armá una estampita y contá por qué merece un lugar en esta colección.',image:'Imagen',imageSize:'Tamaño de imagen',removeImage:'Quitar imagen',stampHint:'El rectángulo es tu papel. Podés combinar una imagen propia, dibujo y una palabra.',pieceName:'Nombre de la pieza',pieceWord:'Una palabra para tu estampita',pieceStory:'Su pequeña historia',storyHint:'Algo que encontraste, recordaste, leíste o imaginaste.',pieceOrigin:'Se encuentra con',pieceAuthor:'Tu nombre (opcional)',savePiece:'Conservar en el archivo ↗',download:'Descargar estampita',publishHint:'Tu pieza y tu texto se suman a la colección compartida.',footer:'UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.',indexLink:'ÍNDICE ↗',free:'Una asociación libre',piece:'pieza',pieces:'piezas',contribution:'Aporte a la colección',anonymous:'Sin firma',saved:'Tu pieza ya forma parte de la colección.',saving:'Conservando…',unconfigured:'La conservación compartida todavía no está habilitada en la web pública. Podés descargar tu estampita.',offline:'No hay conexión. Tu pieza sigue acá mientras permanecés en esta página.',saveError:'No se pudo conservar la pieza. Sigue acá para que vuelvas a intentarlo.',daily:'Por hoy ya se sumaron muchos aportes. Podés volver mañana.',artRequired:'Agregá una imagen o hacé un trazo para crear tu estampita.',imageError:'Elegí una imagen JPG, PNG o WebP de hasta 20 MB.',loading:'Conectando con la colección compartida…',loadError:'Los aportes compartidos no se pudieron cargar. Podés seguir recorriendo la colección.',stampLabel:'Tu estampita. Dibujá con el lápiz o seleccioná la flecha para mover la imagen.',draw:'Dibujar',move:'Mover imagen',undo:'Deshacer',clear:'Borrar dibujo',notFound:'Esa ficha todavía no está en la colección.'},
-    en:{fit:'Fit entire image',nextFrame:'Next image',coverNote:'Design as a space where experimentation and exchange take place.',all:'All',alphabetLabel:'Filter by letter',readEntry:'Read the entry',entryLabel:'Object entry',referencesLabel:'Visual references',references:'References',reserved:'To be added',objects:'objects',object:'object',skip:'Skip to the collection',indexTitle:'Collection',enter:'Open the collection',drawingAlt:'Drawing by Elisa Cipriani',backHome:'Back to the entrance',backArchive:'← Back to the collection',collectionOptions:'Collection options',chance:'Open at random',addPiece:'Add a piece',empty:'This part of the collection is still blank.',connections:'Meets with',respond:'Add an association',newEntry:'A NEW ENTRY',composerTitle:'A piece to keep.',composerIntro:'An image, a line, a word. Make a small print and tell us why it deserves a place in this collection.',image:'Image',imageSize:'Image size',removeImage:'Remove image',stampHint:'The rectangle is your paper. Combine your own image, drawing and a word.',pieceName:'Name of the piece',pieceWord:'A word for your print',pieceStory:'Its small story',storyHint:'Something you found, remembered, read or imagined.',pieceOrigin:'Meets with',pieceAuthor:'Your name (optional)',savePiece:'Keep in the archive ↗',download:'Download print',publishHint:'Your piece and text will join the shared collection.',footer:'AN ARCHIVE IN THE MAKING. A COLLECTION THAT CONTINUES.',indexLink:'INDEX ↗',free:'A free association',piece:'piece',pieces:'pieces',contribution:'A contribution to the collection',anonymous:'Unsigned',saved:'Your piece is now part of the collection.',saving:'Keeping…',unconfigured:'Shared storage is not enabled on the public website yet. You can download your print.',offline:'You are offline. Your piece stays here while you remain on this page.',saveError:'The piece could not be saved. It is still here for you to try again.',daily:'Many contributions have already been added today. Come back tomorrow.',artRequired:'Add an image or make a mark to create your print.',imageError:'Choose a JPG, PNG or WebP image up to 20 MB.',loading:'Connecting with the shared collection…',loadError:'Shared contributions could not be loaded. You can still explore the collection.',stampLabel:'Your print. Draw with the pencil or select the arrow to move the image.',draw:'Draw',move:'Move image',undo:'Undo',clear:'Clear drawing',notFound:'This entry is not in the collection yet.'}
+    es:{readPage:'Leer el texto',firstFrame:'Volver a la primera imagen',fit:'Ver imagen completa',nextFrame:'Siguiente imagen',coverNote:'El diseño como el espacio donde suceden la experimentación y el intercambio.',all:'Todo',alphabetLabel:'Filtrar por letra',readEntry:'Leer la ficha',entryLabel:'Ficha del objeto',referencesLabel:'Referencias visuales',references:'Referencias',reserved:'Por incorporar',objects:'objetos',object:'objeto',skip:'Ir a la colección',indexTitle:'Colección',enter:'Abrir la colección',drawingAlt:'Dibujo de Elisa Cipriani',backHome:'Volver al inicio',backArchive:'← Volver a la colección',collectionOptions:'Opciones de la colección',chance:'Abrir al azar',addPiece:'Sumar una pieza',empty:'Esta parte de la colección todavía está en blanco.',connections:'Se encuentra con',respond:'Sumar una asociación',newEntry:'UNA NUEVA FICHA',composerTitle:'Una pieza para conservar.',composerIntro:'Una imagen, un trazo, una palabra. Armá una estampita y contá por qué merece un lugar en esta colección.',image:'Imagen',imageSize:'Tamaño de imagen',removeImage:'Quitar imagen',stampHint:'El rectángulo es tu papel. Podés combinar una imagen propia, dibujo y una palabra.',pieceName:'Nombre de la pieza',pieceWord:'Una palabra para tu estampita',pieceStory:'Su pequeña historia',storyHint:'Algo que encontraste, recordaste, leíste o imaginaste.',pieceOrigin:'Se encuentra con',pieceAuthor:'Tu nombre (opcional)',savePiece:'Conservar en el archivo ↗',download:'Descargar estampita',publishHint:'Tu pieza y tu texto se suman a la colección compartida.',footer:'UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.',indexLink:'ÍNDICE ↗',free:'Una asociación libre',piece:'pieza',pieces:'piezas',contribution:'Aporte a la colección',anonymous:'Sin firma',saved:'Tu pieza ya forma parte de la colección.',saving:'Conservando…',unconfigured:'La conservación compartida todavía no está habilitada en la web pública. Podés descargar tu estampita.',offline:'No hay conexión. Tu pieza sigue acá mientras permanecés en esta página.',saveError:'No se pudo conservar la pieza. Sigue acá para que vuelvas a intentarlo.',daily:'Por hoy ya se sumaron muchos aportes. Podés volver mañana.',artRequired:'Agregá una imagen o hacé un trazo para crear tu estampita.',imageError:'Elegí una imagen JPG, PNG o WebP de hasta 20 MB.',loading:'Conectando con la colección compartida…',loadError:'Los aportes compartidos no se pudieron cargar. Podés seguir recorriendo la colección.',stampLabel:'Tu estampita. Dibujá con el lápiz o seleccioná la flecha para mover la imagen.',draw:'Dibujar',move:'Mover imagen',undo:'Deshacer',clear:'Borrar dibujo',notFound:'Esa ficha todavía no está en la colección.'},
+    en:{readPage:'Read the text',firstFrame:'Return to the first image',fit:'Fit entire image',nextFrame:'Next image',coverNote:'Design as a space where experimentation and exchange take place.',all:'All',alphabetLabel:'Filter by letter',readEntry:'Read the entry',entryLabel:'Object entry',referencesLabel:'Visual references',references:'References',reserved:'To be added',objects:'objects',object:'object',skip:'Skip to the collection',indexTitle:'Collection',enter:'Open the collection',drawingAlt:'Drawing by Elisa Cipriani',backHome:'Back to the entrance',backArchive:'← Back to the collection',collectionOptions:'Collection options',chance:'Open at random',addPiece:'Add a piece',empty:'This part of the collection is still blank.',connections:'Meets with',respond:'Add an association',newEntry:'A NEW ENTRY',composerTitle:'A piece to keep.',composerIntro:'An image, a line, a word. Make a small print and tell us why it deserves a place in this collection.',image:'Image',imageSize:'Image size',removeImage:'Remove image',stampHint:'The rectangle is your paper. Combine your own image, drawing and a word.',pieceName:'Name of the piece',pieceWord:'A word for your print',pieceStory:'Its small story',storyHint:'Something you found, remembered, read or imagined.',pieceOrigin:'Meets with',pieceAuthor:'Your name (optional)',savePiece:'Keep in the archive ↗',download:'Download print',publishHint:'Your piece and text will join the shared collection.',footer:'AN ARCHIVE IN THE MAKING. A COLLECTION THAT CONTINUES.',indexLink:'INDEX ↗',free:'A free association',piece:'piece',pieces:'pieces',contribution:'A contribution to the collection',anonymous:'Unsigned',saved:'Your piece is now part of the collection.',saving:'Keeping…',unconfigured:'Shared storage is not enabled on the public website yet. You can download your print.',offline:'You are offline. Your piece stays here while you remain on this page.',saveError:'The piece could not be saved. It is still here for you to try again.',daily:'Many contributions have already been added today. Come back tomorrow.',artRequired:'Add an image or make a mark to create your print.',imageError:'Choose a JPG, PNG or WebP image up to 20 MB.',loading:'Connecting with the shared collection…',loadError:'Shared contributions could not be loaded. You can still explore the collection.',stampLabel:'Your print. Draw with the pencil or select the arrow to move the image.',draw:'Draw',move:'Move image',undo:'Undo',clear:'Clear drawing',notFound:'This entry is not in the collection yet.'}
   };
   const lang=()=>document.documentElement.lang==='en'?'en':'es',t=key=>labels[lang()][key]||key;
   function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -92,15 +92,15 @@
       if(active()&&!paused){suspended=false;video.play().catch(()=>{});}
       else{suspended=true;video.pause();}
     }
-    // The picture itself can be played or paused, including when reduced motion is on.
-    video.tabIndex=0;video.setAttribute('role','button');
-    const actionLabel=()=>lang()==='en'?(paused?'Play video':'Pause video'):(paused?'Reproducir video':'Pausar video');
-    const labelVideo=()=>video.setAttribute('aria-label',actionLabel()+' · '+content.title);
+    const control=$('.slide-play');control.hidden=false;
+    const labelVideo=()=>{
+      if(destroyed)return;
+      control.textContent=paused?'▷':'Ⅱ';
+      control.setAttribute('aria-label',lang()==='en'?(paused?'Play video':'Pause video'):(paused?'Reproducir video':'Pausar video'));
+    };
     function togglePlayback(){paused=!paused;labelVideo();sync();}
-    video.addEventListener('click',togglePlayback);
-    video.addEventListener('keydown',event=>{
-      if(event.key==='Enter'||event.key===' '){event.preventDefault();togglePlayback();}
-    });
+    control.onclick=togglePlayback;
+    if(!gallery.reading)video.addEventListener('click',togglePlayback);
     video.addEventListener('pause',()=>{if(!suspended)paused=true;labelVideo();});
     video.addEventListener('play',()=>{paused=false;labelVideo();});
     labelVideo();
@@ -176,12 +176,57 @@
     setFit(gallery.fit);
   });
 
+  // Select pieces with an extended text explicitly, so both languages follow the same path.
+  const readingIds=new Set([
+    'fernanda-laguna','la-lluvia','hermann-finsterlin','primera-piel','las-metamorfosis',
+    'angeles-de-mar','la-siesta','piedra','bateria-popular','rollo-con-sales',
+    'sistema-nervioso','teatro-anatomico-leiden','bed-in','bang-hai-ja'
+  ]);
+  function buildReading(item,copy,letter){
+    const page=$('#reading-page'),body=$('.script-copy');
+    page.lang=copy===item.es?'es':lang();
+    $('#reading-title').textContent=copy.title;
+    body.replaceChildren();
+    const paragraph=p=>projectParagraph(p,copy.formatting);
+    for(const p of copy.paragraphs||[])body.append(paragraph(p));
+    for(const section of copy.sections||[]){
+      if(section.title)body.append(node('h4','',section.title));
+      for(const p of section.paragraphs||[])body.append(paragraph(p));
+      if(section.items?.length){
+        const list=node('ul');
+        for(const p of section.items)list.append(node('li','',p));
+        body.append(list);
+      }
+    }
+    if(item.poem){
+      const poem=node('blockquote','archive-poem');poem.lang='es';
+      for(const stanza of item.poem)poem.append(node('p','',stanza));
+      body.append(poem);
+    }
+    if(copy.artworkCredit)body.append(node('p','script-credit',copy.artworkCredit));
+    body.prepend(node('span','script-letter',letter));
+  }
   function showFrame(index){
-    const {frames,item,stage}=gallery;
-    gallery.index=(index+frames.length)%frames.length;
-    const frame=frames[gallery.index],series=frames.length>1;
+    const {frames,item,stage,reading}=gallery;
+    const count=frames.length+Number(reading);
+    gallery.index=(index+count)%count;
+    const page=$('#reading-page'),onPage=gallery.index===frames.length;
+    const wasReading=!page.hidden;
     stopObjectMedia();
     stage.replaceChildren();
+    $('#archive-object-view').classList.toggle('reading',onPage);
+    page.hidden=!onPage;
+    $('.slide-fit').hidden=onPage;
+    $('.slide-play').hidden=true;
+    $('#archive-object-display').hidden=onPage;
+    $('.slide-caption').hidden=onPage;
+    $('#slide-letter').hidden=onPage;
+    if(onPage){
+      $('#slide-status').textContent=t('readPage')+' · '+itemText(item).title;
+      page.scrollTop=0;page.focus({preventScroll:true});
+      return;
+    }
+    const frame=frames[gallery.index];
     stage.dataset.object=item.id;
     if(frame.whitePoint){
       document.querySelectorAll('#archive-paper-white feComponentTransfer > *').forEach((channel,i)=>
@@ -195,42 +240,49 @@
     credit.textContent=frame.credit||item.raw?.author||copy.artworkCredit||'';
     credit.hidden=!credit.textContent;
     const status=(gallery.index+1)+' / '+frames.length+' · '+frame.alt;
-    $('#slide-status').textContent=series?status:'';
-    if(series){
-      stage.setAttribute('aria-label',t('nextFrame')+' · '+status);
-      const next=frames[(gallery.index+1)%frames.length];
-      gallery.preload=new Image();gallery.preload.src=next.image;
+    $('#slide-status').textContent=count>1?status:'';
+    if(count>1){
+      const next=node('button','slide-next');next.type='button';
+      const toPage=reading&&gallery.index===frames.length-1;
+      next.setAttribute('aria-label',(toPage?t('readPage'):t('nextFrame'))+' · '+status);
+      next.addEventListener('click',()=>{
+        showFrame(gallery.index+1);
+        if(page.hidden)stage.querySelector('.slide-next')?.focus({preventScroll:true});
+      });
+      stage.append(next);
+      if(wasReading)next.focus({preventScroll:true});
+      if(!toPage){gallery.preload=new Image();gallery.preload.src=frames[(gallery.index+1)%frames.length].image;}
     }
   }
+  $('#reading-page').addEventListener('click',e=>{
+    if(e.target.closest('button')||!window.getSelection()?.toString())showFrame(0);
+  });
   function renderObject(item){
-    const copy=itemText(item),frames=framesFor(item),series=frames.length>1;
-    const stage=node(series?'button':'div','slide-stage');
-    if(series){
-      stage.type='button';
-      stage.addEventListener('click',()=>showFrame(gallery.index+1));
-    }
+    const copy=itemText(item),frames=framesFor(item),reading=readingIds.has(item.id);
+    const stage=node('div','slide-stage'),letter=entryLetter||letterForItem(item);
     const previous=gallery?.item.id===item.id?gallery:null;
-    gallery={item,frames,stage,index:0,fit:previous?.fit};
+    gallery={item,frames,stage,reading,index:0,fit:previous?.fit};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
-    $('#slide-letter').textContent=entryLetter||letterForItem(item);
+    const label=$('#slide-letter');
+    label.textContent=letter;
     const text=$('#archive-object-text');
     text.lang=copy===item.es?'es':lang();
-    text.replaceChildren(...(copy.paragraphs||[]).map(p=>projectParagraph(p,copy.formatting)));
-    if(item.poem){
-      const poem=node('blockquote','archive-poem');poem.lang='es';
-      for(const stanza of item.poem)poem.append(node('p','',stanza));
-      text.append(poem);
+    if(reading){
+      buildReading(item,copy,letter);
+      const shortcut=node('button','reading-shortcut',letter);
+      shortcut.type='button';shortcut.title=t('readPage');
+      shortcut.setAttribute('aria-label',letter+' · '+t('readPage'));
+      shortcut.addEventListener('click',()=>showFrame(frames.length));
+      label.replaceChildren(shortcut);
+      const first=copy.paragraphs?.[0]||copy.sections?.[0]?.title||copy.title;
+      const sentence=first.match(/^.*?[.!?](?=\s|$)/)?.[0]||first;
+      const excerpt=sentence.length>210?copy.title:sentence;
+      text.replaceChildren(projectParagraph(excerpt,copy.formatting));
+    }else{
+      text.replaceChildren(...(copy.paragraphs||[]).map(p=>projectParagraph(p,copy.formatting)));
+      if(!text.textContent)text.append(projectParagraph(copy.title));
     }
-    for(const section of copy.sections||[]){
-      for(const p of section.paragraphs||[])text.append(projectParagraph(p,copy.formatting));
-      if(section.items?.length){
-        const list=node('ul');
-        for(const p of section.items)list.append(node('li','',p));
-        text.append(list);
-      }
-    }
-    if(!text.textContent)text.append(projectParagraph(copy.title));
     $('#archive-object-notes').scrollTop=0;
     showFrame(previous?.index||0);
   }
@@ -378,7 +430,7 @@
   window.addEventListener('pagehide',stopObjectMedia);
   window.addEventListener('pageshow',e=>{if(e.persisted&&isBrowsing())renderCollection({refresh:true});});
   document.addEventListener('keydown',e=>{
-    if(gallery?.frames.length>1&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    if(gallery&&(gallery.reading||gallery.frames.length>1)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();showFrame(gallery.index+(e.key==='ArrowLeft'?-1:1));return;
     }
     if(e.key==='Escape'&&route!=='home'){if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&route==='compose')return;if(isBrowsing()&&selected){closePreview();return;}location.hash=route==='index'?'inicio':'archivo';}

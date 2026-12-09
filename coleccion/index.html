@@ -8,12 +8,12 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>ELISA CIPRIANI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=186">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=187">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <script src="/assets/js/language.js?v=85" defer></script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=181" defer></script>
-  <script src="/assets/js/nire-archive.js?v=183" defer></script>
+  <script src="/assets/js/nire-archive.js?v=184" defer></script>
 </head>
 <body class="archive-page" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -75,7 +75,15 @@
         <button class="slide-control slide-fit" type="button" data-archive-label="fit" aria-pressed="false">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 9V3h6m6 0h6v6m0 6v6h-6m-6 0H3v-6"/></svg>
         </button>
+        <button class="slide-control slide-play" type="button" hidden></button>
         <p id="slide-letter"></p>
+        <section id="reading-page" aria-labelledby="reading-title" tabindex="0" hidden>
+          <div class="typescript">
+            <h3 id="reading-title"></h3>
+            <div class="script-copy"></div>
+            <button type="button" class="reading-return" data-archive-label="firstFrame">↺</button>
+          </div>
+        </section>
         <div class="slide-caption">
           <section id="archive-object-notes" data-archive-label="entryLabel" tabindex="0">
             <div id="archive-object-text"></div>
