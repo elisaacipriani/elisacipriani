@@ -114,7 +114,7 @@
     const offset=Math.max(0,...baseItems.map(i=>Number(i.number)||0));
     return {id:raw.id,number:String(offset+raw.seq).padStart(2,'0'),image:raw.image,imageStatus:'contribution',sourceId:raw.sourceId||'',related:raw.sourceId?[raw.sourceId]:[],es:{word:raw.title,title:raw.title,medium:raw.author||t('anonymous'),imageNote:raw.author||t('anonymous'),tags:[],paragraphs:raw.text.split(/\n\s*\n/).filter(Boolean)},raw};
   }
-  // Every mount opens the same first frame shown on the sheet.
+  // Every thumbnail opens the same first frame shown on the sheet.
   function framesFor(item){
     const c=itemText(item),fallback=c.imageAlt||c.sequenceAlt||c.title;
     const list=item.gallery?.length?item.gallery:item.sequence;
@@ -145,29 +145,20 @@
   function renderSheet(){
     const sheet=$('#archive-collection');
     if(sheet.dataset.language===lang())return;
-    const mounts=[];
+    const thumbnails=[];
     for(const {letter,id} of letterPortals){
       const item=baseItems.find(i=>i.id===id);
       if(!item)continue;
       const title=itemText(item).title,frame=framesFor(item)[0];
-      const link=node('a','slide-mount'),window=node('span','slide-window');
+      const link=node('a','archive-thumbnail');
       link.href=objectHref(id,letter);link.dataset.entryLetter=letter;
       link.setAttribute('aria-label',letter+' — '+title);
-      window.dataset.object=id;
+      link.dataset.object=id;
       const image=frame.crop?croppedImage(frame):slideImage(frame,true);
-      if(frame.crop){
-        image.setAttribute('aria-hidden','true');
-        link.classList.toggle('portrait',frame.crop[3]>frame.crop[2]);
-      }else{
-        const orient=()=>link.classList.toggle('portrait',image.naturalHeight>image.naturalWidth);
-        image.addEventListener('load',orient,{once:true});
-        if(image.complete)orient();
-      }
-      if(frame.drawing)window.classList.add('drawing');
-      window.append(image);
-      link.append(window);mounts.push(link);
+      if(frame.crop)image.setAttribute('aria-hidden','true');
+      link.append(image);thumbnails.push(link);
     }
-    sheet.replaceChildren(...mounts);sheet.dataset.language=lang();
+    sheet.replaceChildren(...thumbnails);sheet.dataset.language=lang();
   }
 
   let gallery=null;
@@ -402,7 +393,7 @@
     (last||heading).focus({preventScroll:true});
   }
   $('#archive-collection').addEventListener('click',event=>{
-    const link=event.target.closest('.slide-mount');
+    const link=event.target.closest('.archive-thumbnail');
     if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
     history.pushState({fromSheet:true},'',link.href);
@@ -414,9 +405,9 @@
   }
   $('#archive-collection').addEventListener('keydown',e=>{
     const directions={ArrowLeft:[-1,0],ArrowRight:[1,0],ArrowUp:[0,-1],ArrowDown:[0,1]};
-    if(!(e.key in directions||e.key==='Home'||e.key==='End')||e.altKey||e.ctrlKey||e.metaKey||!e.target.matches('.slide-mount'))return;
+    if(!(e.key in directions||e.key==='Home'||e.key==='End')||e.altKey||e.ctrlKey||e.metaKey||!e.target.matches('.archive-thumbnail'))return;
     e.preventDefault();
-    const buttons=[...e.currentTarget.querySelectorAll('.slide-mount')];
+    const buttons=[...e.currentTarget.querySelectorAll('.archive-thumbnail')];
     if(e.key==='Home'||e.key==='End'){
       (e.key==='Home'?buttons[0]:buttons.at(-1))?.focus();
       return;

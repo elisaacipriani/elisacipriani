@@ -60,34 +60,20 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  color:var(--green);
 }
 
-/* Contact sheet with unlabelled monochrome mounts. */
+/* Edge-to-edge thumbnails. The last row shares any remaining width. */
 #archive-collection{
- display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
- min-height:100svh;align-content:start;background:#fff;overflow:hidden;
+ --columns:6;display:flex;flex-wrap:wrap;align-content:flex-start;
+ min-height:100svh;background:#fff;
 }
-.slide-mount{
- position:relative;isolation:isolate;width:100%;aspect-ratio:1;
+.archive-thumbnail{
+ position:relative;flex:1 0 calc(100% / var(--columns) - .5px);
+ min-width:0;height:calc(100vw / var(--columns));overflow:hidden;
 }
-.slide-mount::before{
- content:"";position:absolute;inset:0;z-index:-1;
- background:center/100% 100% no-repeat url('../images/nire/archive/entrada/mount-horizontal.jpg');
+.archive-thumbnail :is(img,svg){
+ position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
 }
-.slide-mount.portrait::before{
- background-image:url('../images/nire/archive/entrada/mount-vertical.jpg');
-}
-.slide-mount:nth-child(4n+1){transform:rotate(.65deg)}
-.slide-mount:nth-child(5n+2){transform:rotate(-.45deg)}
-/* Match the two punched openings, leaving the photographed paper edges visible. */
-.slide-window{
- position:absolute;left:17.55%;top:27.3%;width:64%;height:42.65%;
- overflow:hidden;border-radius:2.1% / 3.15%;background:white;
-}
-.portrait .slide-window{
- left:27.2%;top:15.4%;width:44.85%;height:67.1%;border-radius:3% / 2%;
-}
-.slide-window :is(img,svg){width:100%;height:100%;object-fit:cover}
-.slide-window.drawing img{object-fit:contain}
-.slide-mount:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
+.archive-thumbnail img.is-drawing{object-fit:contain}
+.archive-thumbnail:focus-visible{outline:2px solid currentColor;outline-offset:-4px;z-index:1}
 .slide-control{
  position:absolute;z-index:3;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;
  padding:11px;display:grid;place-items:center;color:inherit;
@@ -95,10 +81,10 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 .slide-control svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.55;fill:none}
 #archive-main .slide-control svg{filter:none}
 .sheet-back{left:max(5px,env(safe-area-inset-left))}
-@media(max-width:1250px){#archive-collection{grid-template-columns:repeat(5,minmax(0,1fr))}}
-@media(max-width:950px){#archive-collection{grid-template-columns:repeat(4,minmax(0,1fr))}}
+@media(max-width:1250px){#archive-collection{--columns:5}}
+@media(max-width:950px){#archive-collection{--columns:4}}
 @media(max-width:650px){
- #archive-collection{grid-template-columns:repeat(3,minmax(0,1fr))}
+ #archive-collection{--columns:3}
  .sheet-back{top:env(safe-area-inset-top);left:0;padding:6px 15px 15px 6px}
 }
 
@@ -128,7 +114,8 @@ body.viewing-slide{overflow:hidden}
 }
 .fit .slide-stage img:not(.is-drawing),.fit .slide-stage svg:not(.is-drawing){background:#101010}
 #archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white') grayscale(1)}
-#archive-main [data-object=granada] img{clip-path:inset(0 .4% 0 0)}
+#archive-main .slide-stage[data-object=granada] img{clip-path:inset(0 .4% 0 0)}
+#archive-main .archive-thumbnail[data-object=granada] img{width:101%}
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
 .slide-fit{right:max(calc(var(--inset) - 12px),env(safe-area-inset-right))}
 #archive-object-view .slide-control{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
