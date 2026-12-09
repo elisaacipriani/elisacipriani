@@ -121,7 +121,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 /* One image fills the viewport. Only the caption scrolls for longer texts. */
 body.viewing-slide{overflow:hidden}
 #archive-object-view{
- position:fixed;inset:0;isolation:isolate;background:#101010;
+ position:fixed;inset:0;isolation:isolate;background:#101010;color:#39ff24;
  --bottom:max(var(--inset),env(safe-area-inset-bottom));
 }
 #archive-object-display,.slide-stage,.slide-stage>:is(img,svg,video){
@@ -138,27 +138,39 @@ button.slide-stage{cursor:e-resize}
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
 .slide-fit{right:max(calc(var(--inset) - 12px),env(safe-area-inset-right))}
 #archive-object-view .slide-control{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
-#archive-main #archive-object-view .slide-control svg{filter:drop-shadow(0 0 2px #000b)}
+#archive-main #archive-object-view .slide-control svg{filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 3px #0007)}
 #archive-object-view :focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 #archive-object-title:focus{outline:none}
-#slide-letter,#archive-object-notes{position:absolute;bottom:var(--bottom);text-shadow:var(--shadow)}
+#slide-letter,.slide-caption{position:absolute;bottom:var(--bottom);text-shadow:var(--shadow)}
 #slide-letter{
  left:max(var(--inset),env(safe-area-inset-left));pointer-events:none;
  font:400 clamp(48px,6vw,100px)/.78 var(--archive-font);
 }
-#archive-object-notes{
+.slide-caption{
  right:max(var(--inset),env(safe-area-inset-right));width:min(27rem,36vw);
+ isolation:isolate;text-shadow:0 1px 2px #0009;
+}
+/* Feather the shade around the actual text, including when the caption scrolls. */
+.slide-caption::before{
+ content:"";position:absolute;z-index:-1;pointer-events:none;
+ inset:-88px -90px -90px -88px;background:rgb(0 0 0 / .59);
+ mask-image:linear-gradient(to right,transparent,#000 92px),linear-gradient(to bottom,transparent,#000 90px);
+ mask-composite:intersect;
+}
+#archive-object-notes{
  max-height:42dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
  scrollbar-color:currentColor transparent;
  font:400 clamp(16px,1.2vw,20px)/1.18 var(--archive-font);
- white-space:pre-line;overflow-wrap:anywhere;
+ overflow-wrap:anywhere;
  padding:6px;margin:-6px;
 }
+#archive-object-notes p{white-space:pre-line}
 #archive-object-notes :is(p+p,blockquote,ul),#slide-credit:not([hidden]){margin:.65em 0 0}
 #archive-object-notes ul{padding-left:1.1em}
 #slide-credit{font-size:.85em}
 @media(max-width:700px){
- #archive-object-notes{width:min(69vw,24rem);font-size:15px;max-height:38dvh}
+ .slide-caption{width:min(69vw,24rem)}
+ #archive-object-notes{font-size:15px;max-height:38dvh}
 }
 @media(prefers-contrast:more){
  #archive-index{--green:#008127}
