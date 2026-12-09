@@ -26,7 +26,7 @@ h1:focus,h2:focus{outline:none}
 .archive-cover-note{
  position:absolute;left:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom));
  max-width:min(14em,calc(100% - 2 * var(--edge)));
- color:var(--lime);-webkit-text-stroke:.32px #49661a;text-shadow:0 0 1px #304218;font:400 clamp(16px,1.25vw,20px)/1.14 var(--archive-font);
+ color:var(--lime);font:400 clamp(16px,1.25vw,20px)/1.14 var(--archive-font);
  text-wrap:balance;
 }
 @media(prefers-contrast:more){.archive-cover-note{color:#007322}}
@@ -57,7 +57,6 @@ body[data-archive-view=home] .archive-footer{display:none}
 body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.archive-footer){display:none}
 #archive-index{
  --green:var(--lime);--inset:clamp(18px,2.6vw,44px);
- --shadow:0 1px 2px #000,0 0 7px #0009;
  color:var(--green);
 }
 
@@ -101,7 +100,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  padding:11px;display:grid;place-items:center;color:inherit;
 }
 .slide-control svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.55;fill:none}
-#archive-main .slide-control svg{filter:drop-shadow(0 0 1px #0008)}
+#archive-main .slide-control svg{filter:none}
 .sheet-back{left:max(5px,env(safe-area-inset-left))}
 @media(max-width:1250px){#archive-collection{grid-template-columns:repeat(5,minmax(0,1fr))}}
 @media(max-width:950px){#archive-collection{grid-template-columns:repeat(4,minmax(0,1fr))}}
@@ -121,8 +120,8 @@ body.viewing-slide{overflow:hidden}
 }
 .slide-stage{background:#101010}
 .slide-next{position:absolute;inset:0;width:100%;height:100%;cursor:e-resize}
-.slide-play{right:calc(var(--inset) + 38px);text-shadow:var(--shadow);font-size:18px}
-.reading-shortcut{pointer-events:auto;padding:0;line-height:inherit;text-shadow:inherit}
+.slide-play{right:calc(var(--inset) + 38px);font-size:18px}
+.reading-shortcut{pointer-events:auto;padding:0;line-height:inherit}
 .slide-stage video{cursor:pointer}
 .slide-stage :is(svg,img){background:white}
 .fit .slide-stage :is(img,video){object-fit:contain}
@@ -132,24 +131,15 @@ body.viewing-slide{overflow:hidden}
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
 .slide-fit{right:max(calc(var(--inset) - 12px),env(safe-area-inset-right))}
 #archive-object-view .slide-control{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
-#archive-main #archive-object-view .slide-control svg{filter:drop-shadow(0 0 1px #000) drop-shadow(0 1px 3px #0007)}
 #archive-object-view :focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 #archive-object-title:focus{outline:none}
-#slide-letter,.slide-caption{position:absolute;bottom:var(--bottom);text-shadow:var(--shadow)}
+#slide-letter,.slide-caption{position:absolute;bottom:var(--bottom)}
 #slide-letter{
  left:max(var(--inset),env(safe-area-inset-left));pointer-events:none;
  font:400 clamp(48px,6vw,100px)/.78 var(--archive-font);
 }
 .slide-caption{
  right:max(var(--inset),env(safe-area-inset-right));width:min(27rem,36vw);
- isolation:isolate;text-shadow:0 1px 2px #0009;
-}
-/* Feather the shade around the actual text, including when the caption scrolls. */
-.slide-caption::before{
- content:"";position:absolute;z-index:-1;pointer-events:none;
- inset:-88px -90px -90px -88px;background:rgb(0 0 0 / .59);
- mask-image:linear-gradient(to right,transparent,#000 92px),linear-gradient(to bottom,transparent,#000 90px);
- mask-composite:intersect;
 }
 #archive-object-notes{
  max-height:42dvh;overflow:auto;overscroll-behavior:contain;scrollbar-width:thin;
@@ -174,7 +164,6 @@ body.viewing-slide{overflow:hidden}
 
 /* Reading comes after the last photograph. Keep the type live and selectable. */
 #archive-object-view.reading{color:#181a11;background:var(--lime)}
-#archive-main #archive-object-view.reading .slide-control svg{filter:none}
 #reading-page{
  position:absolute;inset:0;isolation:isolate;overflow:auto;overscroll-behavior:contain;
  padding:clamp(88px,13svh,160px) 8vw 10svh 12vw;
@@ -191,7 +180,7 @@ body.viewing-slide{overflow:hidden}
  aspect-ratio:1;border-radius:50%;background:white;
  box-shadow:0 67vh white,inset 1px 1px 3px #0003;pointer-events:none;
 }
-.typescript{width:min(100%,65ch);margin:0 auto;text-shadow:0 0 .45px currentColor}
+.typescript{width:min(100%,65ch);margin:0 auto}
 #reading-title,.script-copy h4{
  margin:0 0 3.5em;font:inherit;text-transform:uppercase;text-decoration:underline;
  text-underline-offset:.13em;text-align:center;
@@ -215,6 +204,5 @@ body.viewing-slide{overflow:hidden}
  .script-copy>.archive-project-paragraph:nth-of-type(even){margin:1.6em 0 1.6em 3ch}
 }
 @media(prefers-contrast:more){
- .archive-cover-note{-webkit-text-stroke:0;text-shadow:none}
  #archive-object-view.reading .slide-control{color:black;background:var(--lime)}
 }
