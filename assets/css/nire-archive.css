@@ -23,6 +23,16 @@ h1:focus,h2:focus{outline:none}
 .archive-cover{position:relative;min-height:100svh;display:grid;place-items:center;padding:0 var(--edge)}
 .archive-cover-drawing{position:relative;display:grid;place-items:center;width:clamp(180px,22vw,300px);max-width:60vw;aspect-ratio:1;max-height:min(48svh,calc(100svh - var(--header) - var(--header)))}
 .archive-cover-drawing img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
+.archive-cover-note{
+ position:absolute;left:var(--edge);bottom:max(var(--edge),env(safe-area-inset-bottom));
+ max-width:min(14em,calc(100% - 2 * var(--edge)));
+ color:#00d827;font:400 clamp(16px,1.25vw,20px)/1.14 var(--archive-font);
+ text-wrap:balance;
+}
+@media(prefers-contrast:more){.archive-cover-note{color:#007322}}
+@media(max-height:440px) and (orientation:landscape){
+ .archive-cover-note{max-width:29vw;font-size:14px;bottom:16px}
+}
 body[data-archive-view=home] .nire-header{position:absolute;top:0;left:0;width:100%}
 body[data-archive-view=home] .archive-footer{display:none}
 .archive-view{padding:68px var(--edge) 90px;min-height:calc(100svh - var(--header) - 66px)}
@@ -37,9 +47,6 @@ body[data-archive-view=home] .archive-footer{display:none}
 .archive-index-aside{grid-column:2;grid-row:1;padding:20px 30px 40px 27px;align-self:start;position:sticky;top:24px}
 .archive-index-aside h1{font-size:18px;line-height:1.3;text-transform:uppercase;font-weight:300;letter-spacing:0}
 .archive-index-status{font-size:12px;line-height:1.5;color:var(--muted);margin-top:14px;max-width:220px}
-.archive-index-introduction{max-width:320px;margin-top:36px}
-.archive-index-introduction h2{font-size:18px;line-height:1.35;font-weight:300}
-.archive-index-introduction p{font-size:16px;line-height:1.5;margin-top:18px}
 .archive-index-actions{display:flex;flex-direction:column;align-items:flex-start;gap:15px;margin-top:40px}
 .archive-index-actions .archive-text-link{font-size:14px}
 .archive-index-files{grid-column:3;grid-row:1;min-width:0}
@@ -135,7 +142,6 @@ body[data-archive-view=home] .archive-footer{display:none}
 }
 @media(min-width:651px){.archive-stamp-tools #archive-stamp-undo{margin-left:auto}}
 @media(max-width:350px){:root{--edge:16px}.archive-index-actions{gap:12px 16px}.archive-index-aside h1{font-size:17px}.archive-folder-toggle{font-size:16px;gap:8px;grid-template-columns:23px minmax(0,1fr) 13px}.archive-file-button>span{display:none}.archive-stamp-tools{gap:10px}}
-@media(max-width:650px){.archive-index-introduction{grid-column:1/-1;margin-top:18px}.archive-index-introduction p{margin-top:14px}}
 @media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}*,*::before,*::after{transition:none!important;animation:none!important}}
 @media(max-width:650px){.archive-object-caption.has-drawings{max-width:none}.archive-object-caption.has-drawings h2{max-width:280px}.archive-object-drawings{margin-top:30px}.archive-object-drawing{max-width:150px}}
 
@@ -161,9 +167,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
 .archive-index .archive-index-aside{grid-column:2;grid-row:1;position:static;align-self:center;justify-self:center;display:block;padding:30px 0;max-width:410px;width:100%;text-align:center}
 .archive-index .archive-index-aside h1{font:400 14px/1.4 Haas,'Helvetica Neue',Helvetica,Arial,sans-serif;letter-spacing:.025em;text-transform:uppercase}
 .archive-index .archive-index-status{font:300 12px/1.4 Haas,'Helvetica Neue',Helvetica,Arial,sans-serif;margin:9px auto 0;text-align:center;max-width:260px;color:var(--muted)}
-.archive-index .archive-index-introduction{max-width:none;margin-top:42px}
-.archive-index .archive-index-introduction h2{font:300 clamp(24px,2vw,31px)/1.13 Haas,sans-serif;letter-spacing:-.025em;max-width:360px;margin:0 auto}
-.archive-index .archive-index-introduction p{font-size:18px;line-height:1.45;margin:28px auto 0;max-width:380px;color:var(--ink)}
 .archive-index .archive-index-actions{display:flex;flex-direction:row;justify-content:center;align-items:baseline;flex-wrap:wrap;gap:16px 24px;margin-top:38px}
 .archive-index .archive-index-actions .archive-text-link,.archive-index .archive-index-actions .archive-back{font-size:12px;line-height:1.3;gap:10px;padding:3px 0}
 .archive-index .archive-index-files{grid-column:3;grid-row:1;min-height:0;height:100%;min-width:0;background:none;padding:0;overflow:hidden}
@@ -228,8 +231,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
  .archive-index{--preview-height:clamp(260px,40svh,380px)}
  .archive-index .archive-index-layout{grid-template-columns:30px minmax(0,1fr) 50px;gap:22px;min-height:520px}
  .archive-index .archive-index-aside{max-width:340px;padding:24px 12px}
- .archive-index .archive-index-introduction h2{font-size:25px}
- .archive-index .archive-index-introduction p{font-size:16px;margin-top:22px}
  .archive-index .archive-index-actions{gap:12px 18px}
  .archive-index-preview .archive-object-notes{padding:32px 26px;gap:28px}
  .archive-index-preview .archive-project-paragraph,.archive-index-preview .archive-project-section{font-size:24px}
@@ -245,9 +246,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
  .archive-index .archive-index-aside{grid-column:2;grid-row:1;min-height:0;display:block;padding:8px 0;max-width:none}
  .archive-index .archive-index-aside h1{font-size:11px}
  .archive-index .archive-index-status{font-size:10px}
- .archive-index .archive-index-introduction{margin-top:22px}
- .archive-index .archive-index-introduction h2{font-size:19px;line-height:1.1;max-width:none}
- .archive-index .archive-index-introduction p{font-size:12px;line-height:1.3;margin-top:18px;max-width:none}
  .archive-index .archive-index-actions{flex-direction:column;align-items:center;margin-top:22px;gap:10px}
  .archive-index .archive-index-actions .archive-text-link,.archive-index .archive-index-actions .archive-back{font-size:10px}
  .archive-index .archive-index-files{grid-column:3;grid-row:1;height:100%;max-height:none;padding:0;overflow:hidden}
@@ -270,22 +268,11 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
  .archive-index-preview .archive-object-references{grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin:38px 8px 0}
 }
 
-/* Cover and manifesto typography */
+/* Archive navigation */
 :root{--archive-print-ink:#20201e}
 .archive-print-folio,.archive-map-actions{
  color:var(--archive-print-ink);font:400 clamp(10px,.81vw,13px)/1.38 var(--archive-font);text-transform:uppercase;
 }
-.archive-manifesto{
- position:relative;background:var(--paper);color:var(--ink);
- min-height:100svh;padding:var(--edge) var(--edge) 100px;
- animation:archive-scene-in .72s ease both;
-}
-.archive-manifesto-copy{
- max-width:433px;
- font:200 16px/1.08 var(--archive-font);
- text-transform:none;letter-spacing:.04em;
-}
-.archive-manifesto-copy:focus{outline:none}
 .archive-print-folio{position:absolute;top:calc(var(--header) + 1.5svh);left:var(--edge)}
 .archive-print-ghost{
  position:absolute;right:var(--edge);bottom:5%;
@@ -293,16 +280,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
  opacity:.24;filter:blur(.048em);pointer-events:none;
 }
 .archive-cover-drawing{mix-blend-mode:multiply}
-.archive-manifesto-next{position:absolute;inset:0;cursor:pointer}
-.archive-manifesto-next>span{
- position:absolute;right:var(--edge);bottom:var(--edge);
- font:300 16px/1.3 var(--archive-font);
-}
-.archive-manifesto-next:hover>span{text-decoration:underline;text-underline-offset:3px}
-.archive-manifesto-next:focus-visible{outline-offset:-10px}
-@keyframes archive-scene-in{from{opacity:0}to{opacity:1}}
-@media(prefers-reduced-motion:reduce){.archive-manifesto{animation:none}}
-
 /* A full-screen alphabet. Each glyph is a doorway into an existing piece. */
 .archive-index .archive-index-layout:not(.has-preview){display:block;position:relative;height:100%;min-height:0}
 .archive-index .archive-index-layout:not(.has-preview)>.archive-alphabet,.archive-index .archive-index-layout:not(.has-preview)>.archive-index-aside{display:none}
@@ -346,10 +323,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
 }
 
 /* The same small image strip for every collection entry, with its text below. */
-.archive-manifesto-title{
- max-width:433px;margin:0 0 28px;
- font:400 16px/1.08 var(--archive-font);letter-spacing:0;text-transform:uppercase;
-}
 .archive-home-arrow{
  display:block;width:18px;height:27px;
  background:url('../footer/flecha-footer.png') center/contain no-repeat;
@@ -425,8 +398,6 @@ body.archive-catalogue-open{display:grid;grid-template-rows:auto minmax(0,1fr) a
 .archive-index-preview .has-media-strip .archive-project-section{margin-top:18px}
 .archive-index-preview .has-media-strip .archive-letter-siblings{margin-top:16px}
 @media(max-width:650px){
- .archive-manifesto-title{font-size:14px;line-height:1.1}
- .archive-manifesto-copy{font-size:15px;line-height:1.18;letter-spacing:0}
  .archive-index-preview .archive-object-view.has-media-strip{
   --strip-height:min(172px,49vw);
   min-height:calc(100svh - var(--header) - 125px);gap:18px;padding-top:48px;
