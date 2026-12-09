@@ -158,7 +158,7 @@
       if(frame.crop)image.setAttribute('aria-hidden','true');
       if(frame.drawing)window.classList.add('drawing');
       window.append(image);
-      link.append(window,node('span','slide-name',title));mounts.push(link);
+      link.append(window);mounts.push(link);
     }
     sheet.replaceChildren(...mounts);sheet.dataset.language=lang();
   }

@@ -61,14 +61,14 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  color:var(--green);
 }
 
-/* Contact sheet. Keep the paper and the film monochrome independently of the ink. */
+/* Contact sheet with unlabelled monochrome mounts. */
 #archive-collection{
  display:grid;grid-template-columns:repeat(6,minmax(0,1fr));
  min-height:100svh;align-content:start;background:#e6e6e6;
 }
 .slide-mount{
  position:relative;isolation:isolate;width:100%;aspect-ratio:1;container-type:inline-size;
- --stock:1;--tilt:-1deg;--offset:0px;--window:70%;
+ --stock:1;--offset:0px;--window:70%;
 }
 .slide-mount::before{
  content:"";position:absolute;inset:0;z-index:-1;
@@ -77,8 +77,8 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  filter:grayscale(1) brightness(var(--stock)) contrast(1.12);
  box-shadow:inset 1px 1px 1px #fff9,inset -1px -1px 1px #0008,inset 0 0 5px #0003;
 }
-.slide-mount:nth-child(3n+2){--stock:.965;--tilt:1.2deg;--offset:-158px;--window:68%}
-.slide-mount:nth-child(4n){--stock:1.035;--tilt:-.45deg;--offset:-310px}
+.slide-mount:nth-child(3n+2){--stock:.965;--offset:-158px;--window:68%}
+.slide-mount:nth-child(4n){--stock:1.035;--offset:-310px}
 .slide-mount:nth-child(5n+1){--stock:.93;--offset:-81px}
 .slide-mount:nth-child(5n+1)::after,.slide-mount:nth-child(7n)::after{
  content:"";position:absolute;inset:1.4%;pointer-events:none;opacity:.45;
@@ -95,13 +95,6 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 }
 .slide-window :is(img,svg){width:100%;height:100%;object-fit:cover}
 .slide-window.drawing img{object-fit:contain}
-.slide-name{
- position:absolute;left:7%;right:7%;top:6%;height:19%;display:grid;place-items:center;
- text-align:center;text-wrap:balance;transform:rotate(var(--tilt));
- font:400 clamp(12px,7cqw,25px)/1.02 'Bradley Hand','Segoe Print',var(--archive-font);
- text-shadow:0 0 1px #162200,0 1px 2px #18220080;-webkit-text-stroke:.32px #455721;
-}
-.slide-mount:nth-child(3n+1) .slide-name,.slide-mount:nth-child(7n) .slide-name{top:auto;bottom:6%}
 .slide-mount:focus-visible{outline:2px solid currentColor;outline-offset:-4px}
 .slide-control{
  position:absolute;z-index:3;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;
@@ -114,7 +107,6 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 @media(max-width:950px){#archive-collection{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media(max-width:650px){
  #archive-collection{grid-template-columns:repeat(3,minmax(0,1fr))}
- .slide-name{font-size:clamp(9px,8cqw,15px)}
  .sheet-back{top:env(safe-area-inset-top);left:0;padding:6px 15px 15px 6px}
 }
 
@@ -223,6 +215,6 @@ body.viewing-slide{overflow:hidden}
  .script-copy>.archive-project-paragraph:nth-of-type(even){margin:1.6em 0 1.6em 3ch}
 }
 @media(prefers-contrast:more){
- .archive-cover-note,.slide-name{-webkit-text-stroke:0;text-shadow:none}
+ .archive-cover-note{-webkit-text-stroke:0;text-shadow:none}
  #archive-object-view.reading .slide-control{color:black;background:var(--lime)}
 }
