@@ -13,9 +13,7 @@
 .tre-sorelle-instagram-posts .tre-sorelle-posts-plate img {
   width: 100%;
   height: 100%;
-  object-fit: cover;
-  transform: scale(1.17);
-  transform-origin: 21% 46%;
+  object-fit: contain;
 }
 
 @media (max-width: 900px) {
