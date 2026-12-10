@@ -60,34 +60,69 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  color:var(--green);
 }
 
-/* Edge-to-edge thumbnails. The last row shares any remaining width. */
+/* The sleeve stays still. Each scroll stop pulls one more frame through it. */
+#archive-sheet{
+ --step:clamp(160px,30dvh,360px);
+ position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
+ scroll-snap-type:y mandatory;scrollbar-width:none;color:#171717;
+ background:#efefec;
+}
+#archive-sheet::-webkit-scrollbar{display:none}
+.film-scene{
+ position:sticky;top:0;height:100dvh;overflow:hidden;isolation:isolate;
+}
+.film-scene::before{
+ content:"";position:absolute;inset:0;z-index:-1;
+ background:url('../images/nire/archive/entrada/papel.svg') center/520px;
+ filter:grayscale(1) brightness(1.055);opacity:.72;
+}
+.film-sleeve{
+ position:absolute;bottom:0;left:50%;transform:translateX(-41.4%);
+ width:min(90dvh,160vw);aspect-ratio:1;
+}
+.film-sleeve::before{
+ content:"";position:absolute;inset:0;
+ background:url('../images/nire/archive/entrada/film-sleeve.jpg') center/100% 100% no-repeat;
+ filter:grayscale(.91) brightness(1.045);
+ mask-image:linear-gradient(90deg,transparent,#000 2.4%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%);
+ mask-composite:intersect;
+}
+#film-stops{margin-top:-100dvh;pointer-events:none}
+#film-stops span{display:block;height:var(--step);scroll-snap-align:start}
+#film-stops span:last-child{height:100dvh}
+.film-controls{
+ position:absolute;z-index:2;right:75%;bottom:50%;width:22%;
+ font:400 clamp(12px,1.45dvh,15px)/1.3 var(--archive-font);font-variant-numeric:tabular-nums;
+}
+.film-controls>div{display:flex;margin-left:-14px}
+.film-controls button{width:44px;height:44px;padding:0;font:300 21px/1 var(--archive-font)}
+.film-controls button:disabled{opacity:.23;cursor:default}
+.sheet-back{left:max(var(--inset),env(safe-area-inset-left));margin-left:-12px}
+#archive-sheet .sheet-back{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
+@media(max-aspect-ratio:1/1){
+ .film-controls{right:73%;width:auto;bottom:50%}
+ .film-controls>div{margin-left:-10px}
+ .film-controls button{width:36px}
+}
+/* Both openings expose the same moving strip, including the small thumb notch. */
 #archive-collection{
- --columns:6;display:flex;flex-wrap:wrap;align-content:flex-start;
- min-height:100svh;background:#fff;
+ position:absolute;inset:0;overflow:clip;
+ clip-path:polygon(32.1% 5%,50.8% 5%,50.8% 50%,44.9% 50%,44.6% 51.3%,43.9% 52.2%,42.9% 52.8%,41.8% 53%,40.6% 52.8%,39.5% 52.1%,38.9% 51.2%,38.6% 50%,32.1% 50%,32.1% 56.6%,50.75% 56.6%,50.75% 72.1%,32.1% 72.1%);
 }
+.film-track{position:absolute;inset:0;will-change:transform}
 .archive-thumbnail{
- position:relative;flex:1 0 calc(100% / var(--columns) - .5px);
- min-width:0;height:calc(100vw / var(--columns));overflow:hidden;
+ position:absolute;left:32.15%;width:18.55%;height:15.5%;overflow:hidden;
+ background:#f4f4f4;opacity:.94;
 }
-.archive-thumbnail :is(img,svg){
- position:absolute;inset:0;width:100%;height:100%;object-fit:cover;
-}
+.archive-thumbnail :is(img,svg){display:block;width:100%;height:100%;object-fit:cover}
 .archive-thumbnail img.is-drawing{object-fit:contain}
-.archive-thumbnail:focus-visible{outline:2px solid currentColor;outline-offset:-4px;z-index:1}
+.archive-thumbnail:focus-visible{outline:2px solid var(--lime);outline-offset:-3px}
 .slide-control{
  position:absolute;z-index:3;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;
  padding:11px;display:grid;place-items:center;color:inherit;
 }
 .slide-control svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.55;fill:none}
 #archive-main .slide-control svg{filter:none}
-.sheet-back{left:max(5px,env(safe-area-inset-left))}
-@media(max-width:1250px){#archive-collection{--columns:5}}
-@media(max-width:950px){#archive-collection{--columns:4}}
-@media(max-width:650px){
- #archive-collection{--columns:3}
- .sheet-back{top:env(safe-area-inset-top);left:0;padding:6px 15px 15px 6px}
-}
-
 /* One image fills the viewport. Only the caption scrolls for longer texts. */
 body.viewing-slide{overflow:hidden}
 #archive-object-view{

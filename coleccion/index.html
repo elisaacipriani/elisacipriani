@@ -8,12 +8,12 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>ELISA CIPRIANI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=191">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=192">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <script src="/assets/js/language.js?v=85" defer></script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=181" defer></script>
-  <script src="/assets/js/nire-archive.js?v=187" defer></script>
+  <script src="/assets/js/nire-archive.js?v=188" defer></script>
 </head>
 <body class="archive-page" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -61,10 +61,22 @@
     <section id="archive-index" aria-labelledby="archive-index-title" hidden>
       <h1 id="archive-index-title" class="sr-only" tabindex="-1" data-archive-copy="indexTitle">Colección</h1>
       <div id="archive-sheet">
-        <a href="#inicio" class="slide-control sheet-back" data-archive-label="backHome" aria-label="Volver al inicio">
-          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
-        </a>
-        <nav id="archive-collection" data-archive-label="indexTitle" aria-label="Colección"></nav>
+        <div class="film-scene">
+          <a href="#inicio" class="slide-control sheet-back" data-archive-label="backHome" aria-label="Volver al inicio">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M21 12H3m8-8-8 8 8 8"/></svg>
+          </a>
+          <div class="film-sleeve">
+            <div class="film-controls">
+              <span id="film-range"></span>
+              <div>
+                <button type="button" data-step="-1" data-archive-label="previousStrip" aria-label="Retroceder">↑</button>
+                <button type="button" data-step="1" data-archive-label="nextStrip" aria-label="Avanzar">↓</button>
+              </div>
+            </div>
+            <nav id="archive-collection" data-archive-label="indexTitle" aria-label="Colección"></nav>
+          </div>
+        </div>
+        <div id="film-stops" aria-hidden="true"></div>
       </div>
       <article id="archive-object-view" aria-labelledby="archive-object-title" hidden>
         <h2 id="archive-object-title" class="sr-only" tabindex="-1"></h2>
