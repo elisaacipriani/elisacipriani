@@ -8,14 +8,14 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>Colección — Ensayo de sala · Elisa Cipriani</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=198">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=199">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <style>/* Ensayo de sala. Los estilos de la obra abierta son los del archivo. */
 #archive-sheet{
  --g:clamp(20px,3.6vw,80px);--hair:#191919;
  display:flex;flex-direction:column;align-items:stretch;justify-content:space-between;
  min-height:100svh;padding:0 var(--g) max(24px,4vh);
- font:300 18px/1.15 Haas,Helvetica,Arial,sans-serif;letter-spacing:-.012em;
+ font:300 18px/1.15 var(--archive-font);letter-spacing:-.012em;
 }
 #archive-sheet button{font:inherit;letter-spacing:inherit}
 .mast{display:grid;grid-template-columns:45% 1fr auto;align-items:center;padding:clamp(16px,2.8vh,42px) 0;border-bottom:1px solid var(--hair)}
@@ -24,14 +24,14 @@
 .mission,.about{font-size:clamp(16px,1.38vw,26px);line-height:1.12}
 .about{text-align:right}
 .about button:hover,.about a:hover,.record:hover figcaption,.turn:hover{text-decoration:underline;text-underline-offset:3px}
-.meta{font:400 clamp(10px,.77vw,14px)/1.25 'Courier New',monospace;letter-spacing:.035em;text-transform:uppercase}
+.meta{font:400 clamp(10px,.77vw,14px)/1.25 var(--archive-font);letter-spacing:.035em;text-transform:uppercase}
 .room{display:grid;grid-template-columns:30fr 42fr 24fr;gap:2%;align-items:stretch;padding:clamp(30px,5vh,88px) 0}
 .brief{display:flex;flex-direction:column;align-items:flex-start;padding-right:8%;justify-content:space-between}
 mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
-.question{margin:clamp(21px,3.2vh,48px) 0 18px;font:300 clamp(32px,min(3.55vw,6.4vh),76px)/1.01 Haas,Helvetica,sans-serif;letter-spacing:-.035em;max-width:13ch;text-wrap:balance}
+.question{margin:clamp(21px,3.2vh,48px) 0 18px;font:300 clamp(32px,min(3.55vw,6.4vh),76px)/1.01 var(--archive-font);letter-spacing:-.035em;max-width:13ch;text-wrap:balance}
 .note{font-size:clamp(16px,1.28vw,24px);line-height:1.23;max-width:32ch;text-wrap:pretty}
 .turns{display:flex;gap:14px;align-items:center;margin:18px 0 -9px}
-#archive-sheet .turn{font:300 28px/1 Haas,sans-serif;min-width:40px;min-height:42px}
+#archive-sheet .turn{font:300 28px/1 var(--archive-font);min-width:40px;min-height:42px}
 .turn:first-child{text-align:left}.turn:last-child{text-align:right}
 .record{min-width:0;display:block}
 .record figure{margin:0}
@@ -40,17 +40,17 @@ mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-w
 #archive-main .specimen>:is(img,svg){filter:grayscale(1)}
 #archive-main .specimen .is-drawing{filter:grayscale(1) brightness(1.13)}
 .record figcaption{display:flex;align-items:baseline;gap:10px;margin-top:14px;font-size:clamp(14px,1.05vw,20px)}
-.record .ref{font:400 .92em Times,serif}
+.record .ref{font:400 .92em var(--archive-font)}
 .fund{border-top:1px solid var(--hair);padding-top:13px}
 .fund header{display:flex;justify-content:space-between;align-items:baseline;margin-bottom:clamp(14px,2.1vh,32px)}
-.fund h2{font:300 clamp(19px,1.55vw,30px)/1 Haas,Helvetica,sans-serif}
+.fund h2{font:300 clamp(19px,1.55vw,30px)/1 var(--archive-font)}
 #archive-collection{width:100%;padding:0}
 .archive-thumbnail:hover .plate-index{font-weight:bold;text-decoration:underline;text-underline-offset:2px}
 #statement{border:0;background:#bcff50;color:#111;width:min(680px,94vw);max-height:94svh;padding:clamp(25px,4vw,65px);text-align:left}
 #statement::backdrop{background:rgba(255,255,255,.92)}
 #statement header{display:flex;justify-content:space-between;align-items:center;margin-bottom:3em}
 #statement button{font-size:30px;line-height:1;padding:4px}
-#statement h2{font:300 clamp(28px,3.1vw,46px)/1.05 Haas,sans-serif;letter-spacing:-.025em}
+#statement h2{font:300 clamp(28px,3.1vw,46px)/1.05 var(--archive-font);letter-spacing:-.025em}
 #statement p{margin-top:1.5em;font-size:clamp(17px,1.48vw,22px);line-height:1.32}
 @media(max-width:900px){
  .mast{grid-template-columns:40% 1fr auto}.mission,.about{font-size:14px}
@@ -82,7 +82,7 @@ mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-w
   </script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=181" defer></script>
-  <script src="/assets/js/nire-archive.js?v=191" defer></script>
+  <script src="/assets/js/nire-archive.js?v=192" defer></script>
 </head>
 <body class="archive-page" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
