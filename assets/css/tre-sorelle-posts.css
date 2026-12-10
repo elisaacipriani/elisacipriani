@@ -1,0 +1,25 @@
+.tre-sorelle-posts-grid {
+  display: grid;
+  grid-template-columns: repeat(6, minmax(0, 1fr));
+  gap: clamp(3px, 0.45vw, 7px);
+  margin-inline: clamp(28px, 5vw, 80px);
+}
+
+.tre-sorelle-posts-plate {
+  aspect-ratio: 3 / 4;
+  overflow: hidden;
+}
+
+.tre-sorelle-instagram-posts .tre-sorelle-posts-plate img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transform: scale(1.09);
+}
+
+@media (max-width: 900px) {
+  .tre-sorelle-posts-grid {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+    margin-inline: 0;
+  }
+}
