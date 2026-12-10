@@ -115,7 +115,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 @media(max-width:760px){
  #archive-collection{width:100%;gap:30px}
  .archive-plate{overflow-x:auto;overscroll-behavior-x:contain;scrollbar-width:thin;scrollbar-color:#bbb9af transparent}
- .plate-layout{width:max(100%,660px);padding:16px 20px 9px;grid-template-columns:0fr 7fr 93fr;row-gap:16px}
+ .plate-layout{width:max(100%,660px);padding:26px 20px 9px;grid-template-columns:0fr 7fr 93fr;row-gap:16px}
  .plate-scale{grid-column:1/-1;grid-row:1;transform:none}
  .plate-photos{grid-row:2}
  .plate-studies{grid-row:3}
