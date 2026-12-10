@@ -65,7 +65,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  --step:clamp(160px,30dvh,360px);
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
  scroll-snap-type:y mandatory;scrollbar-width:none;color:#171717;
- background:#efeeec;
+ background:#f3f0ee;
 }
 #archive-sheet::-webkit-scrollbar{display:none}
 .film-scene{
@@ -74,7 +74,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 .film-scene::before{
  content:"";position:absolute;inset:0;z-index:-1;
  background:url('../images/nire/archive/entrada/papel.svg') center/520px;
- filter:grayscale(1) contrast(1.7) brightness(.875);opacity:.7;
+ filter:grayscale(1) brightness(1.09);opacity:.52;
 }
 .film-sleeve{
  position:absolute;bottom:0;left:50%;transform:translateX(-41.4%);
