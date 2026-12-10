@@ -65,7 +65,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  --step:clamp(160px,30dvh,360px);
  position:fixed;inset:0;overflow:auto;overscroll-behavior:contain;
  scroll-snap-type:y mandatory;scrollbar-width:none;color:#171717;
- background:#efefec;
+ background:#efeeec;
 }
 #archive-sheet::-webkit-scrollbar{display:none}
 .film-scene{
@@ -74,7 +74,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 .film-scene::before{
  content:"";position:absolute;inset:0;z-index:-1;
  background:url('../images/nire/archive/entrada/papel.svg') center/520px;
- filter:grayscale(1) brightness(1.055);opacity:.72;
+ filter:grayscale(1) contrast(1.7) brightness(.875);opacity:.7;
 }
 .film-sleeve{
  position:absolute;bottom:0;left:50%;transform:translateX(-41.4%);
@@ -84,8 +84,13 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
  content:"";position:absolute;inset:0;
  background:url('../images/nire/archive/entrada/film-sleeve.jpg') center/100% 100% no-repeat;
  filter:grayscale(.91) brightness(1.045);
- mask-image:linear-gradient(90deg,transparent,#000 2.4%,#000 97.5%,transparent),linear-gradient(transparent,#000 4%);
- mask-composite:intersect;
+ /* Keep the paper edges sharp while fading the bare tabletop into the page. */
+ mask-image:
+  linear-gradient(90deg,transparent,#000 2.4%,#000 97.5%,transparent),
+  linear-gradient(transparent,#000 4%),
+  linear-gradient(transparent 30%,#000 49%),
+  linear-gradient(90deg,transparent 1%,#000 28%,#000 54%,transparent 99%);
+ mask-composite:intersect,intersect,add;
 }
 #film-stops{margin-top:-100dvh;pointer-events:none}
 #film-stops span{display:block;height:var(--step);scroll-snap-align:start}
