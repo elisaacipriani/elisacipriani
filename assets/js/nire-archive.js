@@ -158,7 +158,7 @@
       if(frame.crop)image.setAttribute('aria-hidden','true');
       else if(index<9)image.loading='eager';
       paper.append(image);
-      const caption=node('span','plate-index','['+letter+']');
+      const caption=node('span','plate-index',letter);
       caption.setAttribute('aria-hidden','true');
       link.append(paper,caption);
       return link;

@@ -82,7 +82,7 @@ mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-w
   </script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=181" defer></script>
-  <script src="/assets/js/nire-archive.js?v=192" defer></script>
+  <script src="/assets/js/nire-archive.js?v=193" defer></script>
 </head>
 <body class="archive-page" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -146,7 +146,7 @@ mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-w
           <a class="record"></a><a class="record"></a>
         </section>
         <section class="fund" aria-labelledby="inventory">
-          <header><h2 id="inventory">Inventario</h2><span class="meta">27 registros &nbsp; [A–Z]</span></header>
+          <header><h2 id="inventory">Inventario</h2><span class="meta">27 registros &nbsp; A–Z</span></header>
           <nav id="archive-collection" aria-label="Inventario de la colección"></nav>
         </section>
         <dialog id="statement" aria-labelledby="principle">
@@ -221,7 +221,7 @@ mark{background:#bcff50;color:#111;padding:3px 5px;box-decoration-break:clone;-w
      else image.loading='eager';
      box.append(image);
      const cap=document.createElement('figcaption'),ref=document.createElement('span');
-     ref.className='ref';ref.textContent='['+letter+']';
+     ref.className='ref';ref.textContent=letter;
      cap.append(ref,document.createTextNode(item.es.title));figure.append(box,cap);link.replaceChildren(figure);
      link.onclick=e=>{
        if(e.metaKey||e.ctrlKey||e.shiftKey||e.altKey)return;
