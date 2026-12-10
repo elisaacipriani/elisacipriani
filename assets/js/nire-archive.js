@@ -142,61 +142,31 @@
     return image;
   }
 
-  // Each pair is a photographic sequence followed by five studies.
-  // Codes refer to the original letter and one-based frame in the entry.
-  const plates=[
-    [["G1","S1","S2","S3","S4","S5","V1","V6","V10"],["J1","J3","J5","J7","J9"]],
-    [["U1","U2","U3","U4","U5","U6","U7","Ñ1","Q1"],["N1","N5","N12","N19","N28"]],
-    [["K1","M1","M2","M3","M4","M5","M6","M7","X1"],["A1","C1","H1","O1","R1"]],
-    [["E1","E2","E3","E4","E5","E6","E7","E8","E9"],["D1","D3","D5","D7","D9"]],
-    [["B1","L1","L2","L3","L4","P1","P2","P3","I1"],["F1","T1","W1","Y1","Z1"]]
-  ];
   function renderSheet(){
     const sheet=$('#archive-collection');
     if(sheet.dataset.language===lang())return;
-    const entries=new Map(letterPortals.map(({letter,id})=>{
+    const offset=sheet.scrollLeft;
+    const covers=letterPortals.map(({letter,id},index)=>{
       const item=baseItems.find(i=>i.id===id);
-      return [letter,{item,frames:framesFor(item)}];
-    }));
-    const groups=plates.map((pair,groupIndex)=>{
-      const group=node('div','archive-plate');
-      const layout=node('div','plate-layout');
-      const scale=node('div','plate-scale');
-      scale.setAttribute('aria-hidden','true');
-      for(const [row,codes] of pair.entries()){
-        const strip=node('div',row?'plate-studies':'plate-photos');
-        for(const [position,code] of codes.entries()){
-          const letter=code[0],number=Number(code.slice(1));
-          const {item,frames}=entries.get(letter),frame=frames[number-1];
-          const link=node('a','archive-thumbnail');
-          link.href=objectHref(item.id,letter)+(number===1?'':'&foto='+number);
-          link.id='plate-'+code;link.dataset.entryLetter=letter;link.dataset.object=item.id;
-          const count=frames.length>1?' · '+number+' / '+frames.length:'';
-          link.setAttribute('aria-label',letter+' — '+itemText(item).title+count);
-          const paper=node('span','plate-image');
-          const image=frame.crop?croppedImage(frame):slideImage(frame,true);
-          if(frame.crop){
-            image.setAttribute('aria-hidden','true');
-            if(row)image.setAttribute('preserveAspectRatio','xMidYMid meet');
-          }else if(groupIndex===0)image.loading='eager';
-          if(frame.drawing)paper.classList.add('drawing');
-          paper.append(image);
-          const index=frames.length>1?letter+'.'+String(number).padStart(2,'0'):letter;
-          const caption=node('span','plate-index','['+index+']');
-          caption.setAttribute('aria-hidden','true');
-          link.append(paper,caption);strip.append(link);
-          if(!row){
-            const start=position===0||codes[position-1][0]!==letter;
-            const mark=node('span',start?'plate-pin':'plate-tick');
-            if(start)mark.append(node('span','',letter));
-            scale.append(mark);
-          }
-        }
-        layout.append(strip);
-      }
-      layout.prepend(scale);group.append(layout);return group;
+      const frame=framesFor(item)[0];
+      const link=node('a','archive-thumbnail');
+      link.href=objectHref(id,letter);
+      link.id='plate-'+letter+'1';
+      link.dataset.entryLetter=letter;link.dataset.object=id;
+      link.setAttribute('aria-label',letter+' — '+itemText(item).title);
+      const paper=node('span',frame.drawing?'plate-image drawing':'plate-image');
+      const image=frame.crop?croppedImage(frame):slideImage(frame,true);
+      if(frame.crop)image.setAttribute('aria-hidden','true');
+      else if(index<9)image.loading='eager';
+      paper.append(image);
+      const caption=node('span','plate-index','['+letter+']');
+      caption.setAttribute('aria-hidden','true');
+      link.append(paper,caption);
+      return link;
     });
-    sheet.replaceChildren(...groups);sheet.dataset.language=lang();
+    sheet.replaceChildren(...covers);
+    sheet.scrollLeft=offset;
+    sheet.dataset.language=lang();
   }
 
   let gallery=null;
@@ -433,13 +403,17 @@
     );
     const heading=$(selected?'#archive-object-title':sheet?'#archive-index-title':'#archive-title');
     heading.tabIndex=-1;
+    if(last){
+      if(Number.isFinite(history.state?.timelineOffset))timeline.scrollLeft=history.state.timelineOffset;
+      else last.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+    }
     (last||heading).focus({preventScroll:true});
   }
   $('#archive-collection').addEventListener('click',event=>{
     const link=event.target.closest('.archive-thumbnail');
     if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    history.replaceState({...history.state,thumbnailId:link.id},'',location.href);
+    history.replaceState({...history.state,thumbnailId:link.id,timelineOffset:timeline.scrollLeft},'',location.href);
     history.pushState({fromSheet:true},'',link.href);
     showRoute();
   });
@@ -447,25 +421,28 @@
     if(history.state?.fromSheet)history.back();
     else{history.replaceState(null,'','#archivo');showRoute();}
   }
-  $('#archive-collection').addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey)return;
-    const current=event.target.closest('.archive-thumbnail');
-    if(!current)return;
-    let next;
-    if(event.key==='ArrowUp'||event.key==='ArrowDown'){
-      const strips=[...event.currentTarget.querySelectorAll('.plate-photos,.plate-studies')];
-      const strip=strips[strips.indexOf(current.parentElement)+(event.key==='ArrowUp'?-1:1)];
-      if(strip){
-        const x=current.getBoundingClientRect().left+current.offsetWidth/2;
-        const distance=link=>Math.abs(link.getBoundingClientRect().left+link.offsetWidth/2-x);
-        next=[...strip.children].sort((a,b)=>distance(a)-distance(b))[0];
-      }
-    }else{
-      const links=[...event.currentTarget.querySelectorAll('.archive-thumbnail')];
-      const index=links.indexOf(current);
-      next={ArrowLeft:links[index-1],ArrowRight:links[index+1],Home:links[0],End:links.at(-1)}[event.key];
+  const timeline=$('#archive-collection');
+  // A mouse wheel moves along the same axis as a horizontal swipe.
+  $('#archive-sheet').addEventListener('wheel',event=>{
+    if(event.ctrlKey||event.shiftKey||Math.abs(event.deltaX)>=Math.abs(event.deltaY))return;
+    const unit=event.deltaMode===1?20:event.deltaMode===2?timeline.clientWidth:1;
+    timeline.scrollLeft+=event.deltaY*unit;
+    event.preventDefault();
+  },{passive:false});
+  document.addEventListener('keydown',event=>{
+    if(route!=='index'||event.altKey||event.ctrlKey||event.metaKey)return;
+    const links=[...timeline.querySelectorAll('.archive-thumbnail')];
+    const index=links.indexOf(document.activeElement);
+    const visible=links.filter(link=>{
+      const rect=link.getBoundingClientRect();
+      return rect.left>=0&&rect.right<=timeline.clientWidth;
+    });
+    const next={ArrowLeft:index<0?visible.at(-1):links[index-1],
+      ArrowRight:index<0?visible[0]:links[index+1],Home:links[0],End:links.at(-1)}[event.key];
+    if(next){
+      event.preventDefault();next.focus({preventScroll:true});
+      next.scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
     }
-    if(next){event.preventDefault();next.focus();}
   });
   $('.archive-preview-close').addEventListener('click',closePreview);
   window.addEventListener('hashchange',()=>showRoute());
