@@ -427,7 +427,7 @@
   const previous=$('#gallery-previous'), next=$('#gallery-next');
   const galleryLetter=$('#gallery-letter'), galleryTitle=$('#gallery-title'), galleryCount=$('#gallery-count');
   let focusedPlate=letterAlphabet.indexOf('K');
-  let drag=null,suppressClick=false,scrollFrame=0,scrollTarget=null;
+  let drag=null,suppressClick=false,scrollFrame=0,scrollTarget=null,opening=false;
 
   function setGalleryFocus(index){
     focusedPlate=clamp(index,0,letterPortals.length-1);
@@ -466,6 +466,7 @@
   }
 
   function moveGalleryFocus(index){
+    if(opening)return;
     setGalleryFocus(index);
     centerGalleryFocus(true);
   }
@@ -493,12 +494,27 @@
       if(position!==focusedPlate)setGalleryFocus(position);
     });
   },{passive:true});
+  function setGalleryLook(x=0,y=0){
+    stage.style.setProperty('--look-x',x+'px');
+    stage.style.setProperty('--look-y',y+'px');
+  }
+  timeline.addEventListener('pointermove',event=>{
+    if(opening||drag||event.pointerType!=='mouse'||motionPreference.matches)return;
+    const bounds=stage.getBoundingClientRect();
+    if(!bounds.width||!bounds.height)return;
+    const x=clamp((event.clientX-bounds.left)/bounds.width-.5,-.5,.5);
+    const y=clamp((event.clientY-bounds.top)/bounds.height-.5,-.5,.5);
+    setGalleryLook(x*30,y*16);
+  },{passive:true});
+  timeline.addEventListener('pointerleave',()=>setGalleryLook(),{passive:true});
+  motionPreference.addEventListener('change',()=>setGalleryLook());
   timeline.addEventListener('wheel',()=>{scrollTarget=null;},{passive:true});
   timeline.addEventListener('pointerdown',event=>{
     suppressClick=false;
     scrollTarget=null;
-    if(event.pointerType!=='mouse'||event.button!==0)return;
-    drag={id:event.pointerId,x:event.clientX,left:timeline.scrollLeft};
+    if(opening||event.pointerType!=='mouse'||event.button!==0)return;
+    setGalleryLook();
+    drag={id:event.pointerId,x:event.clientX,left:timeline.scrollLeft,lastX:event.clientX,lastTime:event.timeStamp,velocity:0};
   });
   window.addEventListener('pointermove',event=>{
     if(drag?.id!==event.pointerId)return;
@@ -509,25 +525,74 @@
       timeline.classList.add('is-dragging');
       suppressClick=true;
     }
+    const elapsed=Math.max(1,event.timeStamp-drag.lastTime);
+    drag.velocity=drag.velocity*.55+(drag.lastX-event.clientX)/elapsed*.45;
+    drag.lastX=event.clientX;
+    drag.lastTime=event.timeStamp;
     timeline.scrollLeft=drag.left+distance;
   });
   function finishGalleryDrag(event){
     if(drag?.id!==event.pointerId)return;
+    const {lastTime,velocity}=drag;
     drag=null;
     timeline.classList.remove('is-dragging');
+    if(!suppressClick||event.type!=='pointerup'||motionPreference.matches||event.timeStamp-lastTime>75)return;
+    const distance=clamp(velocity*115,-150,150);
+    if(Math.abs(distance)>6)timeline.scrollTo({left:timeline.scrollLeft+distance,behavior:'smooth'});
   }
   window.addEventListener('pointerup',finishGalleryDrag);
   window.addEventListener('pointercancel',finishGalleryDrag);
   timeline.addEventListener('dragstart',event=>event.preventDefault());
 
   timeline.addEventListener('keydown',event=>{
-    if(event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
+    if(opening||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
     const index={ArrowLeft:focusedPlate-1,ArrowRight:focusedPlate+1,Home:0,End:letterPortals.length-1}[event.key];
     if(index===undefined)return;
     event.preventDefault();
     moveGalleryFocus(index);
     track.children[focusedPlate].focus({preventScroll:true});
   });
+  async function openGalleryWork(link){
+    const hash=location.hash;
+    const animations=[];
+    const animate=!motionPreference.matches&&typeof link.animate==='function';
+    if(animate){
+      opening=true;
+      stage.classList.add('is-opening');
+      timeline.scrollTo({left:timeline.scrollLeft,behavior:'instant'});
+      const bounds=stage.getBoundingClientRect();
+      const selectedBounds=link.getBoundingClientRect();
+      const center=selectedBounds.left+selectedBounds.width/2;
+      for(const card of track.children){
+        const box=card.getBoundingClientRect();
+        if(box.right<bounds.left||box.left>bounds.right)continue;
+        const delta=box.left+box.width/2-center;
+        const distance=card===link?0:Math.sign(delta)*clamp(bounds.width*.14+Math.abs(delta)*.15,100,300);
+        animations.push(card.animate([
+          {transform:'translate(-50%, -50%) translateX(0)',opacity:1,offset:0},
+          {opacity:card===link ? .66 : .48,offset:.44},
+          {transform:'translate(-50%, -50%) translateX('+distance+'px)',opacity:0,offset:1}
+        ],{duration:490,easing:'cubic-bezier(.28,.66,.24,1)',fill:'forwards'}));
+      }
+      await Promise.allSettled(animations.map(animation=>animation.finished));
+    }
+    try{
+      if(location.hash!==hash||!isBrowsing()||selected)return;
+      setGalleryFocus(letterAlphabet.indexOf(link.dataset.entryLetter));
+      history.replaceState({...history.state,thumbnailId:link.id},'',location.href);
+      history.pushState({fromSheet:true},'',link.href);
+      showRoute();
+      if(animate&&selected)$('#archive-object-view').animate([{opacity:0},{opacity:1}],{
+        duration:380,easing:'cubic-bezier(.24,.55,.32,1)'
+      });
+    }finally{
+      animations.forEach(animation=>animation.cancel());
+      stage.classList.remove('is-opening');
+      setGalleryLook();
+      opening=false;
+    }
+  }
+
   timeline.addEventListener('click',event=>{
     if(suppressClick&&event.detail){
       suppressClick=false;
@@ -537,10 +602,7 @@
     const link=event.target.closest('.archive-thumbnail');
     if(!link||event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
-    setGalleryFocus(letterAlphabet.indexOf(link.dataset.entryLetter));
-    history.replaceState({...history.state,thumbnailId:link.id},'',location.href);
-    history.pushState({fromSheet:true},'',link.href);
-    showRoute();
+    if(!opening)openGalleryWork(link);
   });
   function closePreview(){
     if(history.state?.fromSheet)history.back();
