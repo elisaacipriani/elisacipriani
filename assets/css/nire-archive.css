@@ -170,10 +170,12 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
   object-fit: cover;
   pointer-events: auto;
 }
-.archive-thumbnail { mix-blend-mode: multiply; }
+.archive-thumbnail:nth-child(3n+2) { --photo-opacity: .47; }
+.archive-thumbnail:nth-child(3n) { --photo-opacity: .75; }
+.archive-thumbnail:has(.drawing) { mix-blend-mode: multiply; }
 #archive-main .plate-image:not(.drawing) > :is(img,svg) {
-  filter: var(--archive-photo-grade);
-  opacity: .8;
+  filter: grayscale(1) url('#archive-gallery-grain');
+  opacity: var(--photo-opacity, .64);
 }
 #archive-main .plate-image.drawing > :is(img,svg) {
   object-fit: contain;
