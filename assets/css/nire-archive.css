@@ -98,6 +98,24 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
   overflow: hidden;
   --step: clamp(150px, 14vw, 248px);
 }
+.gallery-foot, .gallery-note {
+  position: absolute;
+  z-index: 1;
+  pointer-events: none;
+}
+.gallery-foot {
+  top: clamp(12px, 2.8vh, 34px);
+  left: var(--g);
+  width: clamp(31px, 3.2vw, 54px);
+  height: auto;
+}
+.gallery-note {
+  bottom: clamp(14px, 3.2vh, 32px);
+  left: calc(50% + 12px);
+  max-width: min(29ch, calc(50% - var(--g) - 12px));
+  font: 400 clamp(10px, .78vw, 12px)/1.22 var(--archive-font);
+  text-wrap: pretty;
+}
 .gallery-guides {
   position: absolute;
   inset: 0;
@@ -129,6 +147,7 @@ body:is([data-archive-view=index],[data-archive-view=object]) :is(.nire-header,.
 }
 #archive-collection {
   position: relative;
+  z-index: 0;
   width: 100%;
   height: 100%;
   overflow: auto hidden;
