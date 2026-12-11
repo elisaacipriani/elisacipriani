@@ -305,17 +305,12 @@ body.viewing-slide{overflow:hidden}
 }
 
 /* Reading comes after the last photograph. Keep the type live and selectable. */
-#archive-object-view.reading{color:#181a11;background:var(--lime)}
+#archive-object-view.reading{color:var(--ink);background:var(--paper)}
 #reading-page{
  position:absolute;inset:0;isolation:isolate;overflow:auto;overscroll-behavior:contain;
  padding:clamp(88px,13svh,160px) 8vw 10svh 12vw;
  font:400 clamp(16px,1.15vw,19px)/1.38 var(--archive-font);
  cursor:e-resize;scrollbar-color:#202216 transparent;
-}
-#reading-page::before{
- content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;
- background:url('../images/nire/archive/entrada/papel.svg') 0 0/580px;
- filter:grayscale(1) contrast(2);mix-blend-mode:multiply;opacity:.24;
 }
 #reading-page::after{
  content:"";position:fixed;left:3.5vw;top:16vh;width:clamp(12px,1.25vw,20px);
@@ -346,5 +341,5 @@ body.viewing-slide{overflow:hidden}
  .script-copy>.archive-project-paragraph:nth-of-type(even){margin:1.6em 0 1.6em 3ch}
 }
 @media(prefers-contrast:more){
- #archive-object-view.reading .slide-control{color:black;background:var(--lime)}
+ #archive-object-view.reading .slide-control{color:black;background:var(--paper)}
 }
