@@ -2,8 +2,8 @@
   'use strict';
   const $=s=>document.querySelector(s),baseItems=window.NireArchiveItems||[],shared=new Map();
   const labels={
-    es:{coverOracle:"Una suerte de I Ching Cultural. La letra del abecedario que te toque es una manifestación de archivo entre el arte y la cultura para vos.",galleryMission:"Archivo de investigación y experimentación en arte y cultura",aboutArchive:"Sobre el archivo ↗",galleryLabel:"Galería",galleryRoute:"Recorrido de la colección",alphabetIndex:"Índice alfabético",previousRecord:"Registro anterior",nextRecord:"Registro siguiente",galleryQuestion:"¿Qué tienen en común un dibujo hecho al teléfono, una piedra levantada en la playa y una obra vista en un museo?",galleryDescription:"Colección reúne fotografías, dibujos, objetos, obras de otros artistas y notas personales. El archivo crece a partir de lo que despierta una pregunta o merece una segunda mirada.",readPage:'Leer el texto',firstFrame:'Volver a la primera imagen',nextFrame:'Siguiente imagen',coverNote:'El diseño como el espacio donde suceden la experimentación y el intercambio.',all:'Todo',alphabetLabel:'Filtrar por letra',readEntry:'Leer la ficha',entryLabel:'Ficha del objeto',referencesLabel:'Referencias visuales',references:'Referencias',reserved:'Por incorporar',objects:'objetos',object:'objeto',skip:'Ir a la colección',indexTitle:'Colección',enter:'Abrir la colección',drawingAlt:'Dibujo de Elisa Cipriani',backHome:'Volver al inicio',backArchive:'← Volver a la colección',collectionOptions:'Opciones de la colección',chance:'Abrir al azar',addPiece:'Sumar una pieza',empty:'Esta parte de la colección todavía está en blanco.',connections:'Se encuentra con',respond:'Sumar una asociación',newEntry:'UNA NUEVA FICHA',composerTitle:'Una pieza para conservar.',composerIntro:'Una imagen, un trazo, una palabra. Armá una estampita y contá por qué merece un lugar en esta colección.',image:'Imagen',imageSize:'Tamaño de imagen',removeImage:'Quitar imagen',stampHint:'El rectángulo es tu papel. Podés combinar una imagen propia, dibujo y una palabra.',pieceName:'Nombre de la pieza',pieceWord:'Una palabra para tu estampita',pieceStory:'Su pequeña historia',storyHint:'Algo que encontraste, recordaste, leíste o imaginaste.',pieceOrigin:'Se encuentra con',pieceAuthor:'Tu nombre (opcional)',savePiece:'Conservar en el archivo ↗',download:'Descargar estampita',publishHint:'Tu pieza y tu texto se suman a la colección compartida.',footer:'UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.',indexLink:'ÍNDICE ↗',free:'Una asociación libre',piece:'pieza',pieces:'piezas',contribution:'Aporte a la colección',anonymous:'Sin firma',saved:'Tu pieza ya forma parte de la colección.',saving:'Conservando…',unconfigured:'La conservación compartida todavía no está habilitada en la web pública. Podés descargar tu estampita.',offline:'No hay conexión. Tu pieza sigue acá mientras permanecés en esta página.',saveError:'No se pudo conservar la pieza. Sigue acá para que vuelvas a intentarlo.',daily:'Por hoy ya se sumaron muchos aportes. Podés volver mañana.',artRequired:'Agregá una imagen o hacé un trazo para crear tu estampita.',imageError:'Elegí una imagen JPG, PNG o WebP de hasta 20 MB.',loading:'Conectando con la colección compartida…',loadError:'Los aportes compartidos no se pudieron cargar. Podés seguir recorriendo la colección.',stampLabel:'Tu estampita. Dibujá con el lápiz o seleccioná la flecha para mover la imagen.',draw:'Dibujar',move:'Mover imagen',undo:'Deshacer',clear:'Borrar dibujo',notFound:'Esa ficha todavía no está en la colección.'},
-    en:{coverOracle:"A kind of cultural I Ching. The letter you draw is a piece from the archive, between art and culture, for you.",galleryMission:"An archive for research and experimentation in art and culture",aboutArchive:"About the archive ↗",galleryLabel:"Gallery",galleryRoute:"Collection gallery",alphabetIndex:"Alphabetical index",previousRecord:"Previous entry",nextRecord:"Next entry",galleryQuestion:"What do a drawing made during a phone call, a stone picked up on the beach, and a work seen in a museum have in common?",galleryDescription:"Collection brings together photographs, drawings, objects, works by other artists, and personal notes. The archive grows from whatever prompts a question or deserves a second look.",readPage:'Read the text',firstFrame:'Return to the first image',nextFrame:'Next image',coverNote:'Design as a space where experimentation and exchange take place.',all:'All',alphabetLabel:'Filter by letter',readEntry:'Read the entry',entryLabel:'Object entry',referencesLabel:'Visual references',references:'References',reserved:'To be added',objects:'objects',object:'object',skip:'Skip to the collection',indexTitle:'Collection',enter:'Open the collection',drawingAlt:'Drawing by Elisa Cipriani',backHome:'Back to the entrance',backArchive:'← Back to the collection',collectionOptions:'Collection options',chance:'Open at random',addPiece:'Add a piece',empty:'This part of the collection is still blank.',connections:'Meets with',respond:'Add an association',newEntry:'A NEW ENTRY',composerTitle:'A piece to keep.',composerIntro:'An image, a line, a word. Make a small print and tell us why it deserves a place in this collection.',image:'Image',imageSize:'Image size',removeImage:'Remove image',stampHint:'The rectangle is your paper. Combine your own image, drawing and a word.',pieceName:'Name of the piece',pieceWord:'A word for your print',pieceStory:'Its small story',storyHint:'Something you found, remembered, read or imagined.',pieceOrigin:'Meets with',pieceAuthor:'Your name (optional)',savePiece:'Keep in the archive ↗',download:'Download print',publishHint:'Your piece and text will join the shared collection.',footer:'AN ARCHIVE IN THE MAKING. A COLLECTION THAT CONTINUES.',indexLink:'INDEX ↗',free:'A free association',piece:'piece',pieces:'pieces',contribution:'A contribution to the collection',anonymous:'Unsigned',saved:'Your piece is now part of the collection.',saving:'Keeping…',unconfigured:'Shared storage is not enabled on the public website yet. You can download your print.',offline:'You are offline. Your piece stays here while you remain on this page.',saveError:'The piece could not be saved. It is still here for you to try again.',daily:'Many contributions have already been added today. Come back tomorrow.',artRequired:'Add an image or make a mark to create your print.',imageError:'Choose a JPG, PNG or WebP image up to 20 MB.',loading:'Connecting with the shared collection…',loadError:'Shared contributions could not be loaded. You can still explore the collection.',stampLabel:'Your print. Draw with the pencil or select the arrow to move the image.',draw:'Draw',move:'Move image',undo:'Undo',clear:'Clear drawing',notFound:'This entry is not in the collection yet.'}
+    es:{zoomIn:"Acercar",zoomOut:"Alejar",zoomFit:"Ver toda la colección",reveal:"Ver imagen",coverOracle:"Una suerte de I Ching Cultural. La letra del abecedario que te toque es una manifestación de archivo entre el arte y la cultura para vos.",galleryMission:"Archivo de investigación y experimentación en arte y cultura",aboutArchive:"Sobre el archivo ↗",galleryLabel:"Galería",galleryRoute:"Recorrido de la colección",alphabetIndex:"Índice alfabético",previousRecord:"Registro anterior",nextRecord:"Registro siguiente",galleryQuestion:"¿Qué tienen en común un dibujo hecho al teléfono, una piedra levantada en la playa y una obra vista en un museo?",galleryDescription:"Colección reúne fotografías, dibujos, objetos, obras de otros artistas y notas personales. El archivo crece a partir de lo que despierta una pregunta o merece una segunda mirada.",readPage:'Leer el texto',firstFrame:'Volver a la primera imagen',nextFrame:'Siguiente imagen',coverNote:'El diseño como el espacio donde suceden la experimentación y el intercambio.',all:'Todo',alphabetLabel:'Filtrar por letra',readEntry:'Leer la ficha',entryLabel:'Ficha del objeto',referencesLabel:'Referencias visuales',references:'Referencias',reserved:'Por incorporar',objects:'objetos',object:'objeto',skip:'Ir a la colección',indexTitle:'Colección',enter:'Abrir la colección',drawingAlt:'Dibujo de Elisa Cipriani',backHome:'Volver al inicio',backArchive:'← Volver a la colección',collectionOptions:'Opciones de la colección',chance:'Abrir al azar',addPiece:'Sumar una pieza',empty:'Esta parte de la colección todavía está en blanco.',connections:'Se encuentra con',respond:'Sumar una asociación',newEntry:'UNA NUEVA FICHA',composerTitle:'Una pieza para conservar.',composerIntro:'Una imagen, un trazo, una palabra. Armá una estampita y contá por qué merece un lugar en esta colección.',image:'Imagen',imageSize:'Tamaño de imagen',removeImage:'Quitar imagen',stampHint:'El rectángulo es tu papel. Podés combinar una imagen propia, dibujo y una palabra.',pieceName:'Nombre de la pieza',pieceWord:'Una palabra para tu estampita',pieceStory:'Su pequeña historia',storyHint:'Algo que encontraste, recordaste, leíste o imaginaste.',pieceOrigin:'Se encuentra con',pieceAuthor:'Tu nombre (opcional)',savePiece:'Conservar en el archivo ↗',download:'Descargar estampita',publishHint:'Tu pieza y tu texto se suman a la colección compartida.',footer:'UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.',indexLink:'ÍNDICE ↗',free:'Una asociación libre',piece:'pieza',pieces:'piezas',contribution:'Aporte a la colección',anonymous:'Sin firma',saved:'Tu pieza ya forma parte de la colección.',saving:'Conservando…',unconfigured:'La conservación compartida todavía no está habilitada en la web pública. Podés descargar tu estampita.',offline:'No hay conexión. Tu pieza sigue acá mientras permanecés en esta página.',saveError:'No se pudo conservar la pieza. Sigue acá para que vuelvas a intentarlo.',daily:'Por hoy ya se sumaron muchos aportes. Podés volver mañana.',artRequired:'Agregá una imagen o hacé un trazo para crear tu estampita.',imageError:'Elegí una imagen JPG, PNG o WebP de hasta 20 MB.',loading:'Conectando con la colección compartida…',loadError:'Los aportes compartidos no se pudieron cargar. Podés seguir recorriendo la colección.',stampLabel:'Tu estampita. Dibujá con el lápiz o seleccioná la flecha para mover la imagen.',draw:'Dibujar',move:'Mover imagen',undo:'Deshacer',clear:'Borrar dibujo',notFound:'Esa ficha todavía no está en la colección.'},
+    en:{zoomIn:"Zoom in",zoomOut:"Zoom out",zoomFit:"View entire collection",reveal:"View image",coverOracle:"A kind of cultural I Ching. The letter you draw is a piece from the archive, between art and culture, for you.",galleryMission:"An archive for research and experimentation in art and culture",aboutArchive:"About the archive ↗",galleryLabel:"Gallery",galleryRoute:"Collection gallery",alphabetIndex:"Alphabetical index",previousRecord:"Previous entry",nextRecord:"Next entry",galleryQuestion:"What do a drawing made during a phone call, a stone picked up on the beach, and a work seen in a museum have in common?",galleryDescription:"Collection brings together photographs, drawings, objects, works by other artists, and personal notes. The archive grows from whatever prompts a question or deserves a second look.",readPage:'Read the text',firstFrame:'Return to the first image',nextFrame:'Next image',coverNote:'Design as a space where experimentation and exchange take place.',all:'All',alphabetLabel:'Filter by letter',readEntry:'Read the entry',entryLabel:'Object entry',referencesLabel:'Visual references',references:'References',reserved:'To be added',objects:'objects',object:'object',skip:'Skip to the collection',indexTitle:'Collection',enter:'Open the collection',drawingAlt:'Drawing by Elisa Cipriani',backHome:'Back to the entrance',backArchive:'← Back to the collection',collectionOptions:'Collection options',chance:'Open at random',addPiece:'Add a piece',empty:'This part of the collection is still blank.',connections:'Meets with',respond:'Add an association',newEntry:'A NEW ENTRY',composerTitle:'A piece to keep.',composerIntro:'An image, a line, a word. Make a small print and tell us why it deserves a place in this collection.',image:'Image',imageSize:'Image size',removeImage:'Remove image',stampHint:'The rectangle is your paper. Combine your own image, drawing and a word.',pieceName:'Name of the piece',pieceWord:'A word for your print',pieceStory:'Its small story',storyHint:'Something you found, remembered, read or imagined.',pieceOrigin:'Meets with',pieceAuthor:'Your name (optional)',savePiece:'Keep in the archive ↗',download:'Download print',publishHint:'Your piece and text will join the shared collection.',footer:'AN ARCHIVE IN THE MAKING. A COLLECTION THAT CONTINUES.',indexLink:'INDEX ↗',free:'A free association',piece:'piece',pieces:'pieces',contribution:'A contribution to the collection',anonymous:'Unsigned',saved:'Your piece is now part of the collection.',saving:'Keeping…',unconfigured:'Shared storage is not enabled on the public website yet. You can download your print.',offline:'You are offline. Your piece stays here while you remain on this page.',saveError:'The piece could not be saved. It is still here for you to try again.',daily:'Many contributions have already been added today. Come back tomorrow.',artRequired:'Add an image or make a mark to create your print.',imageError:'Choose a JPG, PNG or WebP image up to 20 MB.',loading:'Connecting with the shared collection…',loadError:'Shared contributions could not be loaded. You can still explore the collection.',stampLabel:'Your print. Draw with the pencil or select the arrow to move the image.',draw:'Draw',move:'Move image',undo:'Undo',clear:'Clear drawing',notFound:'This entry is not in the collection yet.'}
   };
   const lang=()=>document.documentElement.lang==='en'?'en':'es',t=key=>labels[lang()][key]||key;
   function node(tag,cls,text){const n=document.createElement(tag);if(cls)n.className=cls;if(text!==undefined)n.textContent=text;return n;}
@@ -144,7 +144,18 @@
     return image;
   }
 
-  const galleryLayout = [[1.1,0.36,49,0.04],[1.66,0.44,55,0],[1.05,0.34,60,-0.24],[1.65,0.48,41,-0.07],[1.16,0.36,57,-0.31],[1.2,0.36,54,0.14],[1.62,0.31,57,0.18],[1.24,0.34,62,0.22],[2.38,0.54,46,0.35],[0.52,0.48,61,-0.33],[1.87,0.42,54,-0.4],[1.03,0.25,66,-0.26],[1.68,0.46,43,-0.04],[1.13,0.34,62,-0.32],[1.62,0.38,54,-0.17],[1.82,0.47,45,-0.08],[1.28,0.36,61,-0.32],[1.03,0.32,58,0.02],[1.68,0.49,44,0.05],[1.22,0.33,56,-0.31],[1.52,0.43,50,-0.01],[1.84,0.45,48,0.08],[1.07,0.4,60,-0.3],[1.6,0.37,51,-0.03],[1.42,0.34,58,-0.17],[1.28,0.42,45,0.07],[1.57,0.4,54,-0.28]];
+  // Center x/y and paper width/height, in the same coordinates at every zoom.
+  const galleryLayout = [
+    [-887,-460,188,218],[-588,-466,262,244],[-285,-538,182,164],
+    [  14,-455,286,226],[ 355,-522,196,248],[ 757,-465,295,270],
+    [-832,-141,308,205],[-514,-170,196,232],[-260,-115,340,260],
+    [-173,  68, 80,267],[   0,   0,310,216],[ 251,-180,160,228],
+    [ 514, -92,274,295],[ 844,-128,178,219],[-895, 185,211,238],
+    [-598, 156,326,238],[-332, 274,162,218],[ -60, 344,166,207],
+    [ 267, 182,305,252],[ 566, 243,205,208],[ 862, 202,240,281],
+    [-764, 494,312,222],[-423, 540,192,220],[ -75, 585,289,185],
+    [ 241, 491,230,180],[ 527, 502,204,219],[ 814, 537,238,218]
+  ];
 
   function renderSheet(){
     const sheet=$('#archive-collection');
@@ -157,11 +168,8 @@
       link.id='plate-'+letter+'1';
       link.dataset.entryLetter=letter;link.dataset.object=id;
       link.setAttribute('aria-label',letter+' — '+itemText(item).title);
-      const [span,scale,center,offset]=galleryLayout[index];
-      link.style.setProperty('--span',span);
-      link.style.setProperty('--scale',scale*100+'%');
-      link.style.setProperty('--center',center+'%');
-      link.style.setProperty('--station',index+offset);
+      const [x,y,width,height]=galleryLayout[index];
+      Object.assign(link.style,{left:x+'px',top:y+'px',width:width+'px',height:height+'px'});
       link.style.zIndex=index+1;
       const paper=node('span',frame.drawing?'plate-image drawing':'plate-image');
       const image=frame.crop?croppedImage(frame):slideImage(frame,true);
@@ -172,7 +180,6 @@
       return link;
     });
     track.replaceChildren(...covers);
-    track.style.setProperty('--last',letterPortals.length-1);
     alphabet.replaceChildren(...letterPortals.map(({letter},position)=>{
       const button=node('button','',letter);
       button.type='button';
@@ -271,6 +278,8 @@
     const credit=$('#slide-credit'),copy=itemText(item);
     credit.textContent=frame.credit||item.raw?.author||copy.artworkCredit||'';
     credit.hidden=!credit.textContent;
+    // Leave the photograph clear after the introduction. Keep frame-specific credits.
+    $('.slide-caption').hidden=!frame.credit;
     const status=(gallery.index+1)+' / '+frames.length+' · '+frame.alt;
     $('#slide-status').textContent=count>1?status:'';
     if(count>1){
@@ -289,6 +298,36 @@
   $('#reading-page').addEventListener('click',e=>{
     if(e.target.closest('button')||!window.getSelection()?.toString())showFrame(0);
   });
+  function showIntro(visible){
+    gallery.intro=visible;
+    const view=$('#archive-object-view');
+    view.classList.toggle('with-intro',visible);
+    $('#work-intro').inert=!visible;
+    $('#archive-object-display').inert=visible;
+    $('#slide-letter').inert=visible;
+    $('.slide-play').inert=visible;
+    objectSequence?.sync();
+  }
+  function buildIntro(item,copy,letter){
+    const intro=$('#work-intro'),body=$('.intro-text');
+    intro.lang=copy===item.es?'es':lang();
+    const paragraphs=copy.paragraphs?.length?copy.paragraphs:copy.sections?.[0]?.paragraphs||[];
+    const lines=paragraphs.length?paragraphs:[copy.title];
+    body.replaceChildren(...lines.map(p=>projectParagraph(p,copy.formatting)));
+    body.scrollTop=0;
+    const title=$('.intro-title');
+    title.textContent=paragraphs.length?copy.title:copy.word!==copy.title?copy.word:'';
+    $('.intro-credit').textContent=item.raw?.author||copy.artworkCredit||copy.medium||'';
+    $('.intro-letter').textContent=letter;
+  }
+  function revealWork(){
+    if(!gallery?.intro)return;
+    showIntro(false);
+    (gallery.stage.querySelector('.slide-next')||$('#archive-object-title')).focus({preventScroll:true});
+  }
+  $('#work-intro').addEventListener('click',event=>{
+    if(event.target.closest('button')||!window.getSelection()?.toString())revealWork();
+  });
   function renderObject(item){
     const copy=itemText(item),frames=framesFor(item),reading=readingIds.has(item.id);
     const stage=node('div','slide-stage'),letter=entryLetter||letterForItem(item);
@@ -298,8 +337,6 @@
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
     label.textContent=letter;
-    const text=$('#archive-object-text');
-    text.lang=copy===item.es?'es':lang();
     if(reading){
       buildReading(item,copy,letter);
       const shortcut=node('button','reading-shortcut',letter);
@@ -307,16 +344,10 @@
       shortcut.setAttribute('aria-label',letter+' · '+t('readPage'));
       shortcut.addEventListener('click',()=>showFrame(frames.length));
       label.replaceChildren(shortcut);
-      const first=copy.paragraphs?.[0]||copy.sections?.[0]?.title||copy.title;
-      const sentence=first.match(/^.*?[.!?](?=\s|$)/)?.[0]||first;
-      const excerpt=sentence.length>210?copy.title:sentence;
-      text.replaceChildren(projectParagraph(excerpt,copy.formatting));
-    }else{
-      text.replaceChildren(...(copy.paragraphs||[]).map(p=>projectParagraph(p,copy.formatting)));
-      if(!text.textContent)text.append(projectParagraph(copy.title));
     }
-    $('#archive-object-notes').scrollTop=0;
+    buildIntro(item,copy,letter);
     showFrame(previous?.index??(entryFrame<frames.length?entryFrame:0));
+    showIntro(previous?.intro??true);
   }
 
   function renderCollection({refresh=false}={}){
@@ -423,7 +454,7 @@
       $('#archive-object-display').replaceChildren();
     }
     const sheet=isBrowsing()&&!selected;
-    if(sheet)centerGalleryFocus();
+    if(sheet)sizeGallery();
     if(initial)return;
     window.scrollTo({top:sheet?indexScroll:0,behavior:'instant'});
     const last=sheet&&previousLetter&&(
@@ -442,7 +473,7 @@
   const previous=$('#gallery-previous'), next=$('#gallery-next');
   const galleryLetter=$('#gallery-letter'), galleryTitle=$('#gallery-title'), galleryCount=$('#gallery-count');
   let focusedPlate=letterAlphabet.indexOf('K');
-  let drag=null,suppressClick=false,scrollFrame=0,scrollTarget=null,opening=false;
+  let suppressClick=false,opening=false;
 
   function setGalleryFocus(index){
     focusedPlate=clamp(index,0,letterPortals.length-1);
@@ -462,30 +493,83 @@
     next.disabled=focusedPlate===letterPortals.length-1;
   }
 
-  function stationWidth(){
-    return (track.clientWidth-timeline.clientWidth)/(letterPortals.length-1);
+  // World coordinates at the center of the viewport. The sheet stays mounted
+  // while reading, so going back recovers the exact crop, even between plates.
+  let camera=null, destination=null, drawId=0, lastTick=0;
+  let minZoom=0, maxZoom=0, viewWidth=0, viewHeight=0;
+  const world={
+    left:Math.min(...galleryLayout.map(([x,,w])=>x-w/2)),
+    right:Math.max(...galleryLayout.map(([x,,w])=>x+w/2)),
+    top:Math.min(...galleryLayout.map(([,y,,h])=>y-h/2)),
+    bottom:Math.max(...galleryLayout.map(([,y,,h])=>y+h/2))
+  };
+  const pointers=new Map();
+  let drag=null, pinch=null, safariScale=0;
+  function limit({x,y,z}){
+    // Keep edge works reachable without letting the entire archive drift away.
+    const marginX=Math.min(120,viewWidth*.2/z), marginY=Math.min(96,viewHeight*.2/z);
+    return {x:clamp(x,world.left+marginX,world.right-marginX),
+            y:clamp(y,world.top+marginY,world.bottom-marginY),z};
   }
-
-  function updateGalleryGuides(){
-    const x=timeline.scrollLeft;
-    stage.style.setProperty('--guide',(46+Math.sin(x/450)*13)+'%');
-    stage.style.setProperty('--drift',Math.sin(x/470)*110+'px');
+  function paintGallery(){
+    const {x,y,z}=camera;
+    track.style.transform='translate3d('+(viewWidth/2-x*z)+'px,'+(viewHeight/2-y*z)+'px,0) scale('+z+')';
+    const nearest=galleryLayout.reduce((best,[cx,cy],i)=>
+      Math.hypot(cx-x,cy-y)<Math.hypot(galleryLayout[best][0]-x,galleryLayout[best][1]-y)?i:best,0);
+    if(nearest!==focusedPlate)setGalleryFocus(nearest);
+    $('#zoom-out').disabled=destination.z<=minZoom+.0001;
+    $('#zoom-in').disabled=destination.z>=maxZoom-.0001;
   }
-
-  function centerGalleryFocus(animate=false){
-    if(!timeline.clientWidth)return;
-    const left=focusedPlate*stationWidth();
-    scrollTarget=animate?left:null;
-    timeline.scrollTo({left,behavior:animate&&!motionPreference.matches?'smooth':'instant'});
-    updateGalleryGuides();
+  function tick(time){
+    const k=1-Math.exp(-Math.min(50,lastTick?time-lastTick:16)/76);
+    lastTick=time;
+    const {x,y,z}=destination;
+    // Interpolate translation in screen pixels, keeping the zoom anchor fixed.
+    const scale=camera.z+(z-camera.z)*k;
+    const blend=z*k/scale;
+    camera={x:camera.x+(x-camera.x)*blend,y:camera.y+(y-camera.y)*blend,z:scale};
+    if(Math.hypot(camera.x-x,camera.y-y)*z<.18&&Math.abs(z-scale)<.0002){
+      camera=destination;drawId=lastTick=0;
+    }else drawId=requestAnimationFrame(tick);
+    paintGallery();
   }
-
+  function moveTo(p,smooth=true){
+    destination=limit(p);
+    if(!smooth||motionPreference.matches){
+      cancelAnimationFrame(drawId);drawId=lastTick=0;
+      camera=destination;paintGallery();
+    }else if(!drawId)drawId=requestAnimationFrame(tick);
+  }
+  function sizeGallery(){
+    if(!timeline.clientWidth||!timeline.clientHeight)return;
+    viewWidth=timeline.clientWidth;viewHeight=timeline.clientHeight;
+    const oldFit=minZoom;
+    minZoom=.94*Math.min(viewWidth/(world.right-world.left),viewHeight/(world.bottom-world.top));
+    maxZoom=Math.max(1.2,Math.min(viewWidth/330,viewHeight/235),minZoom*2);
+    const startZoom=Math.max(minZoom,Math.min(maxZoom,Math.max(.62,Math.min(viewWidth/1220,viewHeight/615))));
+    if(!camera){
+      const [x,y]=galleryLayout[focusedPlate];
+      moveTo({x,y,z:startZoom},false);
+    }else if(camera.z===oldFit&&minZoom!==oldFit)fitGallery(false);
+    else moveTo({...camera,z:clamp(camera.z,minZoom,maxZoom)},false);
+  }
+  function fitGallery(smooth=true){
+    moveTo({x:(world.left+world.right)/2,y:(world.top+world.bottom)/2,z:minZoom},smooth);
+  }
+  function zoomAt(factor,point={x:0,y:0},from=point,base=destination,smooth=true){
+    const z=clamp(base.z*factor,minZoom,maxZoom);
+    if(z===minZoom&&factor<1){fitGallery(smooth);return;}
+    moveTo({x:base.x+from.x/base.z-point.x/z,y:base.y+from.y/base.z-point.y/z,z},smooth);
+  }
+  function pointInView(event){
+    const box=timeline.getBoundingClientRect();
+    return {x:event.clientX-box.left-viewWidth/2,y:event.clientY-box.top-viewHeight/2};
+  }
   function moveGalleryFocus(index){
-    if(opening)return;
-    setGalleryFocus(index);
-    centerGalleryFocus(true);
+    if(opening||!camera)return;
+    const [x,y]=galleryLayout[clamp(index,0,letterPortals.length-1)];
+    moveTo({x,y,z:camera.z});
   }
-
   galleryTitle.addEventListener('click',event=>{
     if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey)return;
     event.preventDefault();
@@ -493,100 +577,145 @@
   });
   previous.addEventListener('click',()=>moveGalleryFocus(focusedPlate-1));
   next.addEventListener('click',()=>moveGalleryFocus(focusedPlate+1));
-  window.addEventListener('resize',()=>centerGalleryFocus());
-  timeline.addEventListener('scroll',()=>{
-    if(scrollFrame)return;
-    scrollFrame=requestAnimationFrame(()=>{
-      scrollFrame=0;
-      const step=stationWidth();
-      if(route!=='index'||step<=0)return;
-      updateGalleryGuides();
-      if(scrollTarget!==null){
-        if(Math.abs(timeline.scrollLeft-scrollTarget)<2)scrollTarget=null;
-        return;
-      }
-      const position=Math.round(timeline.scrollLeft/step);
-      if(position!==focusedPlate)setGalleryFocus(position);
-    });
-  },{passive:true});
+  $('#zoom-out').addEventListener('click',()=>zoomAt(1/1.4));
+  $('#zoom-in').addEventListener('click',()=>zoomAt(1.4));
+  $('#zoom-fit').addEventListener('click',()=>fitGallery());
+  new ResizeObserver(sizeGallery).observe(timeline);
+
   function setGalleryLook(x=0,y=0){
     stage.style.setProperty('--look-x',x+'px');
     stage.style.setProperty('--look-y',y+'px');
   }
-  timeline.addEventListener('pointermove',event=>{
-    if(opening||drag||event.pointerType!=='mouse'||motionPreference.matches)return;
-    const bounds=stage.getBoundingClientRect();
-    if(!bounds.width||!bounds.height)return;
-    const x=clamp((event.clientX-bounds.left)/bounds.width-.5,-.5,.5);
-    const y=clamp((event.clientY-bounds.top)/bounds.height-.5,-.5,.5);
-    setGalleryLook(x*30,y*16);
-  },{passive:true});
   timeline.addEventListener('pointerleave',()=>setGalleryLook(),{passive:true});
   motionPreference.addEventListener('change',()=>setGalleryLook());
-  timeline.addEventListener('wheel',()=>{scrollTarget=null;},{passive:true});
+  timeline.addEventListener('wheel',event=>{
+    event.preventDefault();
+    if(opening||pointers.size||safariScale)return;
+    const unit=event.deltaMode===1?16:event.deltaMode===2?viewHeight:1;
+    if(!event.ctrlKey&&(Math.abs(event.deltaX)>1||event.shiftKey)){
+      const {x,y,z}=destination;
+      moveTo({x:x+(event.deltaX||event.deltaY)*unit/z,y:y+(event.shiftKey?0:event.deltaY)*unit/z,z});
+    }else{
+      const delta=event.deltaY*unit*(event.ctrlKey ? .01 : .0024);
+      zoomAt(Math.exp(clamp(-delta,-.6,.6)),pointInView(event));
+    }
+  },{passive:false});
+  // Safari on a Mac sends gesture events for a trackpad pinch.
+  timeline.addEventListener('gesturestart',event=>{
+    event.preventDefault();
+    if(!pointers.size&&!opening)safariScale=event.scale||1;
+  });
+  timeline.addEventListener('gesturechange',event=>{
+    event.preventDefault();
+    if(!safariScale||pointers.size||opening)return;
+    zoomAt(event.scale/safariScale,pointInView(event));
+    safariScale=event.scale;
+  });
+  timeline.addEventListener('gestureend',()=>{safariScale=0;});
+  function pair(){
+    const [a,b]=pointers.values();
+    return {x:(a.x+b.x)/2,y:(a.y+b.y)/2,distance:Math.max(1,Math.hypot(a.x-b.x,a.y-b.y))};
+  }
+  function beginDrag(){
+    const [start]=pointers.values();
+    drag={start,base:camera,last:start,time:0,vx:0,vy:0};
+  }
   timeline.addEventListener('pointerdown',event=>{
-    suppressClick=false;
-    scrollTarget=null;
-    if(opening||event.pointerType!=='mouse'||event.button!==0)return;
-    setGalleryLook();
-    drag={id:event.pointerId,x:event.clientX,left:timeline.scrollLeft,lastX:event.clientX,lastTime:event.timeStamp,velocity:0};
+    if(opening||event.button!==0||pointers.size>=2)return;
+    if(!pointers.size){
+      suppressClick=false;setGalleryLook();moveTo(camera,false);
+    }
+    pointers.set(event.pointerId,pointInView(event));
+    if(pointers.size===1)beginDrag();
+    else{
+      suppressClick=true;
+      pinch={...pair(),base:camera};
+      for(const id of pointers.keys())timeline.setPointerCapture(id);
+    }
   });
   window.addEventListener('pointermove',event=>{
-    if(drag?.id!==event.pointerId)return;
-    const distance=drag.x-event.clientX;
-    if(!suppressClick&&Math.abs(distance)<7)return;
-    if(!suppressClick){
-      timeline.setPointerCapture(event.pointerId);
-      timeline.classList.add('is-dragging');
-      suppressClick=true;
+    if(opening||!camera||selected)return;
+    if(!pointers.has(event.pointerId)){
+      if(!pointers.size&&event.pointerType==='mouse'&&!motionPreference.matches&&timeline.contains(event.target)){
+        const p=pointInView(event);
+        setGalleryLook(p.x/viewWidth*18/camera.z,p.y/viewHeight*10/camera.z);
+      }
+      return;
     }
-    const elapsed=Math.max(1,event.timeStamp-drag.lastTime);
-    drag.velocity=drag.velocity*.55+(drag.lastX-event.clientX)/elapsed*.45;
-    drag.lastX=event.clientX;
-    drag.lastTime=event.timeStamp;
-    timeline.scrollLeft=drag.left+distance;
+    const p=pointInView(event);
+    pointers.set(event.pointerId,p);
+    if(pinch){
+      const now=pair();
+      zoomAt(now.distance/pinch.distance,now,pinch,pinch.base,false);
+      return;
+    }
+    const dx=p.x-drag.start.x,dy=p.y-drag.start.y;
+    if(!suppressClick&&Math.hypot(dx,dy)<6)return;
+    if(!suppressClick){
+      suppressClick=true;timeline.setPointerCapture(event.pointerId);
+      timeline.classList.add('is-dragging');
+    }
+    const dt=Math.max(8,event.timeStamp-drag.time);
+    drag.vx=drag.vx*.55+(drag.last.x-p.x)/dt*.45;
+    drag.vy=drag.vy*.55+(drag.last.y-p.y)/dt*.45;
+    drag.time=event.timeStamp;drag.last=p;
+    const {x,y,z}=drag.base;
+    moveTo({x:x-dx/z,y:y-dy/z,z},false);
   });
   function finishGalleryDrag(event){
-    if(drag?.id!==event.pointerId)return;
-    const {lastTime,velocity}=drag;
-    drag=null;
+    if(!pointers.delete(event.pointerId))return;
+    pinch=null;
+    if(pointers.size){beginDrag();return;}
     timeline.classList.remove('is-dragging');
-    if(!suppressClick||event.type!=='pointerup'||motionPreference.matches||event.timeStamp-lastTime>75)return;
-    const distance=clamp(velocity*115,-150,150);
-    if(Math.abs(distance)>6)timeline.scrollTo({left:timeline.scrollLeft+distance,behavior:'smooth'});
+    if(suppressClick&&event.type==='pointerup'&&drag.time&&event.timeStamp-drag.time<75&&!motionPreference.matches){
+      const {x,y,z}=camera;
+      moveTo({x:x+clamp(drag.vx*100,-140,140)/z,y:y+clamp(drag.vy*100,-140,140)/z,z});
+    }
+    drag=null;
   }
   window.addEventListener('pointerup',finishGalleryDrag);
   window.addEventListener('pointercancel',finishGalleryDrag);
-  timeline.addEventListener('dragstart',event=>event.preventDefault());
-
-  timeline.addEventListener('keydown',event=>{
-    if(opening||event.altKey||event.ctrlKey||event.metaKey||event.shiftKey)return;
-    const index={ArrowLeft:focusedPlate-1,ArrowRight:focusedPlate+1,Home:0,End:letterPortals.length-1}[event.key];
-    if(index===undefined)return;
-    event.preventDefault();
-    moveGalleryFocus(index);
-    track.children[focusedPlate].focus({preventScroll:true});
+  window.addEventListener('blur',()=>{
+    pointers.clear();drag=pinch=null;safariScale=0;timeline.classList.remove('is-dragging');
   });
+  timeline.addEventListener('dragstart',event=>event.preventDefault());
+  document.addEventListener('keydown',event=>{
+    if(!camera||selected||route!=='index'||opening||event.altKey||event.ctrlKey||event.metaKey)return;
+    if(['+','=','-','0'].includes(event.key)){
+      event.preventDefault();
+      if(event.key==='0')fitGallery();else zoomAt(event.key==='-'?1/1.4:1.4);
+      return;
+    }
+    if(!timeline.contains(event.target))return;
+    const step={ArrowLeft:-1,ArrowRight:1,ArrowUp:-6,ArrowDown:6}[event.key];
+    const index=event.key==='Home'?0:event.key==='End'?letterPortals.length-1:focusedPlate+step;
+    if(!Number.isFinite(index))return;
+    event.preventDefault();
+    const target=clamp(index,0,letterPortals.length-1);
+    moveGalleryFocus(target);
+    track.children[target].focus({preventScroll:true});
+  });
+
   async function openGalleryWork(link){
+    moveTo(camera,false);
     const hash=location.hash;
     const animations=[];
     const animate=!motionPreference.matches&&typeof link.animate==='function';
     if(animate){
       opening=true;
       stage.classList.add('is-opening');
-      timeline.scrollTo({left:timeline.scrollLeft,behavior:'instant'});
       const bounds=stage.getBoundingClientRect();
       const selectedBounds=link.getBoundingClientRect();
       const center=selectedBounds.left+selectedBounds.width/2;
       for(const card of track.children){
         const box=card.getBoundingClientRect();
-        if(box.right<bounds.left||box.left>bounds.right)continue;
+        if(box.right<bounds.left||box.left>bounds.right||box.bottom<bounds.top||box.top>bounds.bottom)continue;
         const delta=box.left+box.width/2-center;
         const distance=card===link?0:Math.sign(delta)*clamp(bounds.width*.14+Math.abs(delta)*.15,100,300);
         animations.push(card.animate([
           {transform:'translate(-50%, -50%) translateX(0)',opacity:1,offset:0},
           {opacity:card===link ? .66 : .48,offset:.44},
-          {transform:'translate(-50%, -50%) translateX('+distance+'px)',opacity:0,offset:1}
+          {transform:'translate(-50%, -50%) translateX('+distance/camera.z+'px)',opacity:0,offset:1}
         ],{duration:490,easing:'cubic-bezier(.28,.66,.24,1)',fill:'forwards'}));
       }
       await Promise.allSettled(animations.map(animation=>animation.finished));
@@ -630,7 +759,10 @@
   window.addEventListener('pagehide',stopObjectMedia);
   window.addEventListener('pageshow',e=>{if(e.persisted&&isBrowsing())renderCollection({refresh:true});});
   document.addEventListener('keydown',e=>{
-    if(gallery&&(gallery.reading||gallery.frames.length>1)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
+    if(gallery?.intro&&['Enter',' ','ArrowRight'].includes(e.key)&&!e.target.closest('button,a')){
+      e.preventDefault();revealWork();return;
+    }
+    if(gallery&&!gallery.intro&&(gallery.reading||gallery.frames.length>1)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();showFrame(gallery.index+(e.key==='ArrowLeft'?-1:1));return;
     }
     if(e.key==='Escape'&&route!=='home'){if(['INPUT','TEXTAREA','SELECT'].includes(e.target.tagName)&&route==='compose')return;if(isBrowsing()&&selected){closePreview();return;}location.hash=route==='index'?'inicio':'archivo';}
@@ -639,4 +771,3 @@
   new MutationObserver(localize).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   localize();loadShared();showRoute(true);
 }());
-

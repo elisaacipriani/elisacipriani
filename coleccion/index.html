@@ -8,12 +8,12 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>ELISA CIPRIANI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=214">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=215">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <script src="/assets/js/language.js?v=85" defer></script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=182" defer></script>
-  <script src="/assets/js/nire-archive.js?v=202" defer></script>
+  <script src="/assets/js/nire-archive.js?v=203" defer></script>
 </head>
 <body class="archive-page archive-page-with-site-nav" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -71,6 +71,13 @@
             <p data-archive-copy="coverNote">El diseño como el espacio donde suceden la experimentación y el intercambio.</p>
           </div>
           <nav id="archive-collection" data-archive-label="galleryRoute" aria-label="Recorrido de la colección" tabindex="0"><div class="gallery-track"></div></nav>
+          <div class="gallery-zoom">
+            <button type="button" id="zoom-out" data-archive-label="zoomOut">−</button>
+            <button type="button" id="zoom-fit" data-archive-label="zoomFit">
+              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg>
+            </button>
+            <button type="button" id="zoom-in" data-archive-label="zoomIn">+</button>
+          </div>
         </section>
         <div class="gallery-caption" hidden>
           <div aria-live="polite" aria-atomic="true">
@@ -88,6 +95,16 @@
       <article id="archive-object-view" aria-labelledby="archive-object-title" hidden>
         <h2 id="archive-object-title" class="sr-only" tabindex="-1"></h2>
         <div id="archive-object-display"></div>
+        <section id="work-intro" aria-labelledby="archive-object-title" inert>
+          <div class="intro-text" tabindex="0"></div>
+          <div class="intro-foot">
+            <div><p class="intro-title"></p><p class="intro-credit"></p></div>
+            <div class="intro-action">
+              <p class="intro-letter"></p>
+              <button type="button" id="reveal-work" data-archive-copy="reveal">Ver imagen</button>
+            </div>
+          </div>
+        </section>
         <button class="slide-control archive-preview-close" type="button" data-archive-label="backArchive">
           <svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 4 16 16M20 4 4 20"/></svg>
         </button>
@@ -102,7 +119,6 @@
         </section>
         <div class="slide-caption">
           <section id="archive-object-notes" data-archive-label="entryLabel" tabindex="0">
-            <div id="archive-object-text"></div>
             <p id="slide-credit"></p>
           </section>
         </div>
@@ -123,4 +139,3 @@
   <div id="archive-announcement" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
-
