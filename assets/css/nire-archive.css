@@ -329,7 +329,7 @@ body.viewing-slide{overflow:hidden}
 .slide-stage[data-object="granada"]::after {
   clip-path: inset(0 calc(.4% + 1px) 0 0);
 }
-.archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
+.archive-preview-close{padding:8px;left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
 #archive-object-view .slide-control{top:calc(var(--nav-height,0px) + max(var(--inset) - 12px,env(safe-area-inset-top)))}
 #archive-object-view :focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 #archive-object-title:focus{outline:none}
