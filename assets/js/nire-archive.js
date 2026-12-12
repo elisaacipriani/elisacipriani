@@ -255,7 +255,8 @@
     stage.classList.toggle('paper-scan',Boolean(frame.whitePoint));
     if(frame.video)renderObjectVideo(item,stage,itemText(item));
     else stage.append(frame.crop?croppedImage(frame):slideImage(frame));
-    setFit(gallery.fit??!frame.video);
+    const compactDrawing=item.id==='amapola'||item.id==='flores-de-mama';
+    setFit(gallery.fit??compactDrawing);
     const credit=$('#slide-credit'),copy=itemText(item);
     credit.textContent=frame.credit||item.raw?.author||copy.artworkCredit||'';
     credit.hidden=!credit.textContent;
