@@ -548,6 +548,7 @@
     const params=new URLSearchParams(location.hash.slice(1));
     const hasSpread=letterPortals.some(p=>p.id===item.id),reading=hasSpread&&hasReading(item,copy);
     const review=params.get('vista')==='edicion';
+    const startOnPaper=reading&&params.get('vista')==='lectura';
     const offset=item.id==='liquenes'?1:0;
     const first=hasSpread&&!params.has('foto')?-1:
       (entryFrame+offset<frames.length?entryFrame+offset:0);
@@ -565,9 +566,9 @@
       label.replaceChildren(shortcut);
     }
     buildIntro(item,copy,letter);
-    const index=previous?.index??first;
+    const index=previous?.index??(startOnPaper?frames.length:first);
     if(index===-1)showSpread();else showFrame(index);
-    showIntro(previous?.intro??!review);
+    showIntro(previous?.intro??(!review&&!startOnPaper));
   }
 
   function renderCollection({refresh=false}={}){
