@@ -236,12 +236,6 @@
   );
 
   window.NireArchiveItems.push(
-    {id:"dibujo-pie",letter:"D",number:"21",image:root+"archive/drawings/pie/digitalizacion-sin-texto.png",imageStatus:"scan",related:[],
-      es:{word:"Dibujo",title:"Sin título",medium:"",imageNote:"",imageAlt:"Dibujo en tinta negra de un pie con una figura pequeña arriba.",tags:["dibujo"],paragraphs:[]},
-      en:{word:"Drawing",title:"Untitled",medium:"",imageNote:"",imageAlt:"A black ink drawing of a foot with a small figure above it.",tags:["drawing"],paragraphs:[]}}
-  );
-
-  window.NireArchiveItems.push(
     {id:"earrings-peggy-guggenheim",letter:"E",number:"22",image:root+"archive/earrings-peggy-guggenheim.jpg",imageWidth:768,imageHeight:1024,imageStatus:"photograph",related:[],
       photographs:[
         {image:root+"archive/earrings-peggy-guggenheim/foto-01.png",width:401,height:498,es:{alt:"Peggy Guggenheim sentada junto a una escultura de alambre."},en:{alt:"Peggy Guggenheim seated beside a wire sculpture."}},
