@@ -371,11 +371,13 @@ body.viewing-slide{overflow:hidden}
 }
 .intro-title { font-size: 1.4em; font-weight: 600; letter-spacing: -.025em; }
 .intro-title:not(:empty) + .intro-credit:not(:empty) { margin-top: .3em; }
-.intro-action { text-align: right; }
-.intro-letter { font-size: 1.65em; }
-.intro-number { margin-left: 1.1em; font: 400 11px/1 var(--archive-font); font-variant-numeric: tabular-nums; }
-#reveal-work { padding: .35em 0; margin-bottom: -.35em; }
-#reveal-work:hover { text-decoration: underline; text-underline-offset: .2em; }
+#reveal-work {
+  padding: 12px 0 12px 12px;
+  margin-bottom: -12px;
+  font: 400 11px/1 var(--archive-font);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
+}
 @media(max-height:480px) {
   #work-intro { padding-block: 46px 16px; gap: 12px; }
   .intro-text { font-size: 17px; width: min(100%,54ch); }

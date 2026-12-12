@@ -291,7 +291,6 @@
     const title=$('.intro-title');
     title.textContent=paragraphs.length?copy.title:copy.word!==copy.title?copy.word:'';
     $('.intro-credit').textContent=item.raw?.author||copy.artworkCredit||copy.medium||'';
-    $('.intro-letter').textContent=letter;
     const position=letterAlphabet.indexOf(letter)+1;
     $('.intro-number').textContent=position?String(position).padStart(2,'0')+' / '+letterAlphabet.length:'';
   }
