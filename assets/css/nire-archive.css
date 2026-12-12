@@ -318,31 +318,42 @@ body.viewing-slide{overflow:hidden}
 .reading-shortcut{pointer-events:auto;padding:0;line-height:inherit}
 .slide-stage video{cursor:pointer}
 .slide-stage :is(svg,img){background:white}
-.fit .slide-stage :is(img,video){object-fit:contain}
-/* Keep the white margins of drawings inside the paper, away from the white caption. */
-.fit .slide-stage>.is-drawing{
- position:absolute;left:50%;top:46%;transform:translate(-50%,-50%);
- width:auto;height:82%;max-width:100%;object-fit:contain;
+.fit .slide-stage > video { object-fit: contain; }
+.fit .slide-stage > :is(img,svg) {
+  position: absolute;
+  top: 44%;
+  left: 50%;
+  width: 84%;
+  height: 70%;
+  max-width: var(--crop-width, 100%);
+  max-height: var(--crop-height, 100%);
+  transform: translate(-50%, -50%);
+  object-fit: scale-down;
 }
-@media(max-aspect-ratio:1/1){
- .fit .slide-stage>.is-drawing{top:42%;height:auto;width:100%;max-height:66%}
+.fit .slide-stage > .is-drawing { object-fit: contain; }
+.fit .slide-stage > :is(img,svg):not(.is-drawing) {
+  background: var(--slide-paper, #101010);
 }
-#archive-object-view:has(.slide-stage[data-object="amapola"]),
-.slide-stage[data-object="amapola"] {
-  background: var(--paper);
+@media (max-aspect-ratio: 1/1) {
+  .fit .slide-stage > :is(img,svg) {
+    top: 42%;
+    height: 60%;
+  }
+}
+#archive-object-view:has(.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"])),
+.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"]) {
+  --slide-paper: var(--paper);
+  background: var(--slide-paper);
   color: var(--ink);
 }
-.fit .slide-stage[data-object="amapola"] > .is-drawing {
-  top: 44%;
-  width: auto;
+.fit .slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"]) > :is(img,svg) {
+  width: 58%;
   height: 40%;
-  max-width: 58%;
-  max-height: 420px;
+  max-height: min(420px, var(--crop-height, 420px));
 }
-#archive-main .slide-stage[data-object="la-lluvia"] > video {
+#archive-main .slide-stage:is([data-object="la-lluvia"],[data-object="si-queria"]) > video {
   filter: var(--archive-photo-grade);
 }
-.fit .slide-stage img:not(.is-drawing),.fit .slide-stage svg:not(.is-drawing){background:#101010}
 #archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white') grayscale(1)}
 #archive-main .slide-stage[data-object=granada] img{clip-path:inset(0 .4% 0 0)}
 #archive-main .archive-thumbnail[data-object=granada] img{width:101%;max-width:none}
