@@ -511,7 +511,73 @@
     return {x:clamp(x,world.left+marginX,world.right-marginX),
             y:clamp(y,world.top+marginY,world.bottom-marginY),z};
   }
+  // A signed depth for each letter. Neighbours pass one another at different
+  // speeds, while the original paper positions remain the overview at rest.
+  const depths=[
+    .41,-.71,.94,-.33,.63,-.82, .78,-.55,.92,-.88,.48,-.67,
+    .76,-.24,.56,-.73,.89,-.52, .68,-.94,.38,-.46,.81,-.64,
+    .53,-.79,.97
+  ];
+  const plates=galleryLayout.map(([x,y],i)=>({
+    x,y,depth:depths[i],response:85+(i*67)%154,
+    dx:0,dy:0,zoom:0,offsetX:0,offsetY:0
+  }));
+  let plateFrame=0,plateTime=0,lookX=0,lookY=0,previousView=null;
+  function requestPlateMotion(){
+    if(!plateFrame&&camera&&!opening&&!selected)plateFrame=requestAnimationFrame(animatePlates);
+  }
+  function followCamera(){
+    // Measure each image's own screen displacement, including its distance
+    // from the zoom anchor. Limit the lag on fast swipes and long key jumps.
+    if(previousView&&!motionPreference.matches){
+      const prev=previousView,{x,y,z}=camera;
+      const dz=z-prev.z;
+      const bound=Math.min(76,viewWidth*.1,viewHeight*.14,72*z);
+      for(const p of plates){
+        const weight=p.depth*.48;
+        const dx=(prev.x-x)*z+(p.x-prev.x)*dz;
+        const dy=(prev.y-y)*z+(p.y-prev.y)*dz;
+        p.dx=clamp(p.dx+dx*weight,-bound,bound);
+        p.dy=clamp(p.dy+dy*weight,-bound,bound);
+        p.zoom=clamp(p.zoom+dz/z*weight,-.13,.13);
+      }
+    }
+    previousView=camera;
+    requestPlateMotion();
+  }
+  function animatePlates(time){
+    plateFrame=0;
+    if(opening||selected||route!=='index'){plateTime=0;return;}
+    const dt=plateTime?Math.min(64,time-plateTime):16;
+    const {x,y,z}=camera;
+    const amount=motionPreference.matches?0:clamp((z/minZoom-1)*1.4,0,1);
+    const range=Math.min(48,viewWidth*.07,viewHeight*.09,46*z);
+    let moving=false;
+    plates.forEach((p,i)=>{
+      const decay=motionPreference.matches?0:Math.exp(-dt/p.response);
+      p.dx*=decay;p.dy*=decay;p.zoom*=decay;
+      // A small persistent difference in perspective, plus local pointer drift.
+      const depth=p.depth*amount;
+      const tx=depth*(range*Math.tanh((p.x-x)/350)+lookX);
+      const ty=depth*(range*Math.tanh((p.y-y)/280)+lookY);
+      p.offsetX=tx+(p.offsetX-tx)*decay;
+      p.offsetY=ty+(p.offsetY-ty)*decay;
+      if(Math.abs(p.dx)+Math.abs(p.dy)+Math.abs(p.zoom)*200+
+         Math.abs(tx-p.offsetX)+Math.abs(ty-p.offsetY)>.18){
+        moving=true;
+      }else{
+        p.dx=p.dy=p.zoom=0;p.offsetX=tx;p.offsetY=ty;
+      }
+      const style=track.children[i].style;
+      style.translate=(p.offsetX+p.dx)/z+'px '+(p.offsetY+p.dy)/z+'px';
+      style.scale=String(1+p.zoom);
+    });
+    plateTime=moving?time:0;
+    if(moving)requestPlateMotion();
+  }
+
   function paintGallery(){
+    followCamera();
     const {x,y,z}=camera;
     track.style.transform='translate3d('+(viewWidth/2-x*z)+'px,'+(viewHeight/2-y*z)+'px,0) scale('+z+')';
     const nearest=galleryLayout.reduce((best,[cx,cy],i)=>
@@ -583,6 +649,8 @@
   new ResizeObserver(sizeGallery).observe(timeline);
 
   function setGalleryLook(x=0,y=0){
+    lookX=x*2.7;lookY=y*3.6;
+    requestPlateMotion();
     stage.style.setProperty('--look-x',x+'px');
     stage.style.setProperty('--look-y',y+'px');
   }
@@ -638,7 +706,7 @@
     if(!pointers.has(event.pointerId)){
       if(!pointers.size&&event.pointerType==='mouse'&&!motionPreference.matches&&timeline.contains(event.target)){
         const p=pointInView(event);
-        setGalleryLook(p.x/viewWidth*18/camera.z,p.y/viewHeight*10/camera.z);
+        setGalleryLook(p.x/viewWidth*18,p.y/viewHeight*10);
       }
       return;
     }
@@ -707,16 +775,17 @@
       const bounds=stage.getBoundingClientRect();
       const selectedBounds=link.getBoundingClientRect();
       const center=selectedBounds.left+selectedBounds.width/2;
-      for(const card of track.children){
+      for(const [i,card] of Array.from(track.children).entries()){
         const box=card.getBoundingClientRect();
         if(box.right<bounds.left||box.left>bounds.right||box.bottom<bounds.top||box.top>bounds.bottom)continue;
         const delta=box.left+box.width/2-center;
         const distance=card===link?0:Math.sign(delta)*clamp(bounds.width*.14+Math.abs(delta)*.15,100,300);
+        const duration=card===link?490:420+depths[i]*74;
         animations.push(card.animate([
           {transform:'translate(-50%, -50%) translateX(0)',opacity:1,offset:0},
           {opacity:card===link ? .66 : .48,offset:.44},
           {transform:'translate(-50%, -50%) translateX('+distance/camera.z+'px)',opacity:0,offset:1}
-        ],{duration:490,easing:'cubic-bezier(.28,.66,.24,1)',fill:'forwards'}));
+        ],{duration,easing:'cubic-bezier(.28,.66,.24,1)',fill:'forwards'}));
       }
       await Promise.allSettled(animations.map(animation=>animation.finished));
     }
