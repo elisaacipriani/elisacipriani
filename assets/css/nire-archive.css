@@ -340,16 +340,21 @@ body.viewing-slide{overflow:hidden}
     height: 60%;
   }
 }
-#archive-object-view:has(.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"])),
-.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"]) {
+#archive-object-view:has(.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"],[data-object="caballito"])),
+.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"],[data-object="caballito"]) {
   --slide-paper: var(--paper);
   background: var(--slide-paper);
   color: var(--ink);
 }
-.fit .slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"]) > :is(img,svg) {
+.fit .slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"],[data-object="caballito"]) > :is(img,svg) {
   width: 58%;
   height: 40%;
   max-height: min(420px, var(--crop-height, 420px));
+}
+.fit .slide-stage[data-object="caballito"] > .is-drawing {
+  width: clamp(165px, 28%, 430px);
+  max-width: 65%;
+  height: 28%;
 }
 #archive-main .slide-stage:is([data-object="la-lluvia"],[data-object="si-queria"]) > video {
   filter: var(--archive-photo-grade);
