@@ -340,6 +340,8 @@ body.viewing-slide{overflow:hidden}
     height: 60%;
   }
 }
+#archive-object-view:has(.slide-stage.is-portrait),
+.slide-stage.is-portrait,
 #archive-object-view:has(.slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"],[data-object="caballito"])),
 .slide-stage:is([data-object="amapola"],[data-object="flores-de-mama"],[data-object="caballito"]) {
   --slide-paper: var(--paper);
@@ -350,6 +352,9 @@ body.viewing-slide{overflow:hidden}
   width: 58%;
   height: 40%;
   max-height: min(420px, var(--crop-height, 420px));
+}
+.fit .slide-stage.is-portrait > :is(img,svg) {
+  background: transparent;
 }
 .fit .slide-stage[data-object="caballito"] > .is-drawing {
   width: clamp(165px, 28%, 430px);
