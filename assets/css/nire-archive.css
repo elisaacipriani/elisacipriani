@@ -314,7 +314,7 @@ body.viewing-slide{overflow:hidden}
 }
 .slide-stage{background:#101010}
 .slide-next{position:absolute;inset:0;width:100%;height:100%;cursor:e-resize}
-.slide-play{right:calc(var(--inset) + 38px);font-size:18px}
+.slide-play{right:max(calc(var(--inset) - 12px),env(safe-area-inset-right));font-size:18px}
 .reading-shortcut{pointer-events:auto;padding:0;line-height:inherit}
 .slide-stage video{cursor:pointer}
 .slide-stage :is(svg,img){background:white}
@@ -368,7 +368,6 @@ body.viewing-slide{overflow:hidden}
 #archive-main .slide-stage[data-object=granada] img{clip-path:inset(0 .4% 0 0)}
 #archive-main .archive-thumbnail[data-object=granada] img{width:101%;max-width:none}
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
-.slide-fit{right:max(calc(var(--inset) - 12px),env(safe-area-inset-right))}
 #archive-object-view .slide-control{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
 #archive-object-view :focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 #archive-object-title:focus{outline:none}
