@@ -8,12 +8,12 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>ELISA CIPRIANI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=220">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=221">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <script src="/assets/js/language.js?v=85" defer></script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=182" defer></script>
-  <script src="/assets/js/nire-archive.js?v=207" defer></script>
+  <script src="/assets/js/nire-archive.js?v=208" defer></script>
 </head>
 <body class="archive-page archive-page-with-site-nav" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -68,31 +68,6 @@
 
     <section id="archive-index" aria-labelledby="archive-index-title" hidden>
       <h1 id="archive-index-title" class="sr-only" tabindex="-1" data-archive-copy="indexTitle">Colección</h1>
-      <div id="archive-sheet">
-        <section class="gallery-stage" data-archive-label="galleryLabel" aria-label="Galería">
-          <a class="new-draw" href="#inicio" data-archive-copy="again">Otra consulta</a>
-          <nav id="archive-collection" data-archive-label="galleryRoute" aria-label="Recorrido de la colección" tabindex="0"><div class="gallery-track"></div></nav>
-          <div class="gallery-zoom">
-            <button type="button" id="zoom-out" data-archive-label="zoomOut">−</button>
-            <button type="button" id="zoom-fit" data-archive-label="zoomFit">
-              <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M1 6V1h5m4 0h5v5m0 4v5h-5m-4 0H1v-5"/></svg>
-            </button>
-            <button type="button" id="zoom-in" data-archive-label="zoomIn">+</button>
-          </div>
-        </section>
-        <div class="gallery-caption" hidden>
-          <div aria-live="polite" aria-atomic="true">
-            <p class="meta" id="gallery-letter"></p>
-            <h2><a id="gallery-title"></a></h2>
-          </div>
-          <nav class="gallery-index" data-archive-label="alphabetIndex" aria-label="Índice alfabético"></nav>
-          <div class="gallery-controls">
-            <button type="button" id="gallery-previous" data-archive-label="previousRecord" aria-label="Registro anterior">←</button>
-            <span class="meta" id="gallery-count"></span>
-            <button type="button" id="gallery-next" data-archive-label="nextRecord" aria-label="Registro siguiente">→</button>
-          </div>
-        </div>
-      </div>
       <article id="archive-object-view" aria-labelledby="archive-object-title" hidden>
         <h2 id="archive-object-title" class="sr-only" tabindex="-1"></h2>
         <div id="archive-object-display"></div>
@@ -128,7 +103,7 @@
     </section>
 
     <section id="archive-composer" class="archive-composer archive-view" aria-labelledby="archive-composer-title" hidden>
-      <div class="archive-section-top"><a href="#archivo" class="archive-back" data-archive-copy="backArchive">← Volver al archivo</a><span class="archive-label" data-archive-copy="newEntry">UNA NUEVA FICHA</span></div>
+      <div class="archive-section-top"><a href="#inicio" class="archive-back" data-archive-copy="backArchive">← Volver al abecedario</a><span class="archive-label" data-archive-copy="newEntry">UNA NUEVA FICHA</span></div>
       <div class="archive-composer-heading"><h1 id="archive-composer-title" tabindex="-1" data-archive-copy="composerTitle">Una pieza para conservar.</h1><p data-archive-copy="composerIntro">Una imagen, un trazo, una palabra. Armá una estampita y contá por qué merece un lugar en esta colección.</p></div>
       <form id="archive-piece-form">
         <div class="archive-composer-grid"><div class="archive-composer-art"><div class="archive-stamp-tools"><button type="button" data-stamp-tool="draw" aria-label="Dibujar" aria-pressed="true"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 15 10-10 4 4L9 19l-5 1zM13 7l4 4"/></svg></button><label class="archive-file-button"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="3" width="18" height="18"/><path d="m3 18 6-6 4 4 4-5 4 5"/><circle cx="8" cy="8" r="1.5"/></svg><span data-archive-copy="image">Imagen</span><input id="archive-stamp-file" type="file" accept="image/jpeg,image/png,image/webp" hidden></label><button type="button" data-stamp-tool="move" aria-label="Mover imagen" aria-pressed="false"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 3 14 10-7 1-3 7z"/></svg></button><button type="button" id="archive-stamp-undo" aria-label="Deshacer" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m9 5-5 5 5 5M4 10h10a6 6 0 0 1 0 12" transform="translate(0 -2)"/></svg></button><button type="button" id="archive-stamp-clear" aria-label="Borrar dibujo" disabled><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 7h16M9 7V4h6v3M6 7l1 14h10l1-14M10 11v6m4-6v6"/></svg></button></div><div class="archive-stamp-paper"><canvas id="archive-stamp" width="600" height="800" tabindex="0" aria-label="Tu estampita"></canvas></div><div id="archive-image-controls" class="archive-image-controls" hidden><label><span data-archive-copy="imageSize">Tamaño de imagen</span><input id="archive-image-size" type="range" min="30" max="150" value="85"></label><button id="archive-image-remove" type="button" data-archive-copy="removeImage">Quitar imagen</button></div><p class="archive-stamp-hint" data-archive-copy="stampHint">El rectángulo es tu papel. Podés combinar una imagen propia, dibujo y una palabra.</p></div>
@@ -136,7 +111,7 @@
       </form>
     </section>
   </main>
-  <footer class="archive-footer"><a href="#archivo" data-archive-copy="indexTitle">Colección</a><span data-archive-copy="footer">UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.</span><a href="#archivo" data-archive-copy="indexLink">ÍNDICE ↗</a></footer>
+  <footer class="archive-footer"><a href="#inicio" data-archive-copy="indexTitle">Colección</a><span data-archive-copy="footer">UN ARCHIVO EN CONSTRUCCIÓN. UNA COLECCIÓN QUE CONTINÚA.</span><a href="#inicio" data-archive-copy="indexLink">ÍNDICE ↗</a></footer>
   <div id="archive-announcement" class="sr-only" aria-live="polite"></div>
 </body>
 </html>
