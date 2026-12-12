@@ -317,13 +317,9 @@ body.viewing-slide{overflow:hidden}
  #archive-object-view.reading .slide-control{color:black;background:var(--paper)}
 }
 
-/* Cut straight to the text. Animate only the subsequent image reveal. */
-#archive-object-view:not(.with-intro) #archive-object-display {
-  transition: filter .68s cubic-bezier(.2,.65,.28,1), transform .68s cubic-bezier(.2,.65,.28,1);
-}
+/* Keep the photograph fixed while the text and blur are visible. */
 .with-intro #archive-object-display {
   filter: blur(clamp(22px, 3.8vmin, 58px));
-  transform: scale(1.36);
 }
 #archive-object-view.with-intro { background: #aaa; color: white; }
 #archive-object-view.with-intro .archive-preview-close { color: #fff; }
@@ -338,13 +334,11 @@ body.viewing-slide{overflow:hidden}
   padding: max(68px,10svh) 6.5vw max(5.5svh,env(safe-area-inset-bottom));
   background: linear-gradient(0deg,#18181644,transparent 32%),linear-gradient(100deg,rgba(16,16,16,.53),rgba(20,20,20,.33));
   color: #fff;
-  opacity: 0;
   visibility: hidden;
-  transition: opacity .34s ease, visibility 0s .34s;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.with-intro #work-intro { opacity: 1; visibility: visible; transition: none; }
+.with-intro #work-intro { visibility: visible; }
 .intro-text {
   width: min(100%, 36ch);
   overflow: auto;
