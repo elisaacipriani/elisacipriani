@@ -4,13 +4,9 @@
 
 h1:focus,h2:focus{outline:none}
 .archive-skip:not(:focus){clip-path:inset(50%);width:1px;height:1px;padding:0;overflow:hidden}
-/* Apply grayscale after the print treatment so the grain and paper tones are preserved. */
+/* Keep the print treatment on opened photographs and videos only. */
 .archive-image-filters{position:absolute;width:0;height:0;overflow:hidden;pointer-events:none}
-#archive-main{--archive-photo-grade:url('#archive-film-print') grayscale(1)}
-#archive-main :is(img,svg){--archive-image-grade:grayscale(1);filter:var(--archive-image-grade)}
-#archive-main img:not(.is-drawing),#archive-main .slide-stage>svg:not(.is-drawing){--archive-image-grade:var(--archive-photo-grade)}
-#archive-main video{filter:url('#archive-film-print')}
-#archive-main .is-drawing img,#archive-main .archive-object-drawing img{--archive-image-grade:grayscale(1)}
+#archive-main .slide-stage > :is(img,svg,video):not(.is-drawing){filter:url('#archive-film-print')}
 /* Oculta la última columna defectuosa del GIF y evita su sangrado al escalar. */
 #archive-main img[data-object=granada]{clip-path:inset(0 .4% 0 0)}
 .archive-label{font:400 12px/1.4 var(--archive-font);letter-spacing:.025em;text-transform:uppercase}
@@ -233,12 +229,10 @@ body:is([data-archive-view=index],[data-archive-view=object]):not(.archive-page-
 .archive-thumbnail:nth-child(3n) { --photo-opacity: .81; }
 .archive-thumbnail:has(.drawing) { mix-blend-mode: multiply; }
 #archive-main .plate-image:not(.drawing) > :is(img,svg) {
-  filter: grayscale(1);
   opacity: var(--photo-opacity, .70);
 }
 #archive-main .plate-image.drawing > :is(img,svg) {
   object-fit: contain;
-  filter: grayscale(1);
 }
 .archive-thumbnail :is(img,svg):hover { cursor: pointer; }
 .archive-thumbnail:focus-visible { outline-offset: 3px; }
@@ -413,10 +407,7 @@ body.viewing-slide{overflow:hidden}
   max-width: 65%;
   height: 28%;
 }
-#archive-main .slide-stage:is([data-object="la-lluvia"],[data-object="si-queria"]) > video {
-  filter: var(--archive-photo-grade);
-}
-#archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white') grayscale(1)}
+#archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white')}
 #archive-main .slide-stage[data-object=granada] img{clip-path:inset(0 .4% 0 0)}
 #archive-main .archive-thumbnail[data-object=granada] img{width:101%;max-width:none}
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
