@@ -240,6 +240,18 @@ body.viewing-slide{overflow:hidden}
   height: 40%;
   max-height: min(420px, var(--crop-height, 420px));
 }
+/* The five paper records in J share the smaller drawing layout.
+   Bound the filtered SVG, grain and blur to the crop itself, without letterboxing. */
+.fit .slide-stage.has-print[data-object="flores-de-mama"] > svg,
+.fit .slide-stage.has-print[data-object="flores-de-mama"]::before,
+.fit .slide-stage.has-print[data-object="flores-de-mama"]::after {
+  width: min(58cqw, calc(min(40cqh, 420px) * var(--print-ratio)), var(--print-limit));
+  height: auto;
+  aspect-ratio: var(--print-ratio);
+}
+.fit .slide-stage.has-print[data-object="flores-de-mama"] > svg {
+  background: transparent;
+}
 .fit .slide-stage.is-portrait > :is(img,svg) {
   background: transparent;
 }
