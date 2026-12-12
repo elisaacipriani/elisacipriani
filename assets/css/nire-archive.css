@@ -121,8 +121,9 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   background: url("../images/coleccion-fibra.png") var(--stock-origin,0 0) / var(--stock-size) repeat;
   opacity: .15;
 }
-/* Match contain and scale-down. The unprinted margin and gutter stay clean. */
-.slide-stage { position: relative; container-type: size; }
+/* The paper texture and the removable blur share the exact bounds of the print. */
+.slide-stage { position: relative; z-index: 0; container-type: size; }
+.slide-stage.has-print::before,
 .slide-stage.has-print::after {
   top: 50%;
   left: 50%;
@@ -130,11 +131,13 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   width: min(86cqw, calc(78cqh * var(--print-ratio)));
   aspect-ratio: var(--print-ratio);
 }
+.fit .slide-stage.has-print::before,
 .fit .slide-stage.has-print::after {
   top: 44%;
   width: min(84cqw, calc(70cqh * var(--print-ratio)), var(--print-limit));
 }
 @media (max-aspect-ratio: 1/1) {
+  .fit .slide-stage.has-print::before,
   .fit .slide-stage.has-print::after {
     top: 42%;
     width: min(84cqw, calc(60cqh * var(--print-ratio)), var(--print-limit));
@@ -153,7 +156,7 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
 }
 .slide-control svg{width:100%;height:100%;stroke:currentColor;stroke-width:1.55;fill:none}
 #archive-main .slide-control svg{filter:none}
-/* Keep the entire print visible when the introduction fades away. */
+/* Preserve the print and the margins between reading and viewing. */
 body.viewing-slide{overflow:hidden}
 #archive-object-view{
  position:fixed;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--ink);
@@ -175,14 +178,17 @@ body.viewing-slide{overflow:hidden}
   object-fit: contain;
   background: transparent;
 }
+.slide-stage:has(> .lichen-pair)::before,
 .lichen-pair {
   position: absolute;
   top: 50%;
   left: 50%;
   transform: translate(-50%,-50%);
-  display: grid;
   width: min(88vw,calc((100svh - var(--header)) * .9));
   aspect-ratio: 1.15;
+}
+.lichen-pair {
+  display: grid;
   grid-template: minmax(0,1fr) / repeat(2,minmax(0,1fr));
   --gutter: 1.45%;
   gap: var(--gutter);
@@ -317,28 +323,35 @@ body.viewing-slide{overflow:hidden}
  #archive-object-view.reading .slide-control{color:black;background:var(--paper)}
 }
 
-/* Keep the photograph fixed while the text and blur are visible. */
-.with-intro #archive-object-display {
-  filter: blur(clamp(22px, 3.8vmin, 58px));
+/* Both views render the same untouched media. Only the overlay is removed.
+   Clip the blur to the print so soft edges cannot expand into the margins. */
+.with-intro .slide-stage::before {
+  content: "";
+  position: absolute;
+  z-index: 2;
+  pointer-events: none;
+  -webkit-backdrop-filter: blur(clamp(18px, 3.4vmin, 48px));
+  backdrop-filter: blur(clamp(18px, 3.4vmin, 48px));
 }
-#archive-object-view.with-intro { background: #aaa; color: white; }
+.with-intro .slide-stage:not(.has-print):not(:has(> .lichen-pair))::before { inset: 0; }
+#archive-cover, #work-intro { touch-action: manipulation; }
+#archive-object-view.with-intro { color: white; }
 #archive-object-view.with-intro .archive-preview-close { color: #fff; }
 .with-intro :is(.slide-play, #slide-letter, .slide-caption) { visibility: hidden; }
 #work-intro {
   position: absolute;
   inset: 0;
   z-index: 2;
-  display: grid;
+  display: none;
   grid-template-rows: minmax(0,1fr) auto;
   gap: 4vh;
   padding: max(68px,10svh) 6.5vw max(5.5svh,env(safe-area-inset-bottom));
   background: linear-gradient(0deg,#18181644,transparent 32%),linear-gradient(100deg,rgba(16,16,16,.53),rgba(20,20,20,.33));
   color: #fff;
-  visibility: hidden;
   cursor: pointer;
   overflow-wrap: anywhere;
 }
-.with-intro #work-intro { visibility: visible; }
+.with-intro #work-intro { display: grid; }
 .intro-text {
   width: min(100%, 36ch);
   overflow: auto;
