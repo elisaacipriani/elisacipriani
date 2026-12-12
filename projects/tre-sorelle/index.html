@@ -9,6 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
   <link rel="stylesheet" href="/assets/css/styles.css?v=layout602">
     <link rel="stylesheet" href="/assets/css/tre-sorelle-posts.css?v=5">
+    <link rel="stylesheet" href="/assets/css/tre-sorelle-portfolio.css?v=1">
   </head>
   <body class="tre-sorelle-project">
     <header class="site-header" aria-label="Main navigation">
@@ -132,13 +133,6 @@
           <img src="/assets/images/tre-sorelle/campaign/campaign-replacement-pair-2.jpg" alt="Model in a black abaya among grasses.">
         </div>
         <img class="tre-sorelle-campaign-wide" src="/assets/images/tre-sorelle/campaign/campaign-wide-peppers.jpg" alt="Close-up of a model in a teal abaya holding red peppers.">
-        <figure class="tre-sorelle-lookbook" id="lookbook">
-          <figcaption id="lookbook-title">Collection's Lookbook</figcaption>
-          <video width="960" height="1440" autoplay muted loop playsinline preload="metadata"
-                 aria-labelledby="lookbook-title" poster="/assets/videos/tre-sorelle/origine-lookbook.jpg?v=5">
-            <source src="/assets/videos/tre-sorelle/origine-lookbook.mp4?v=5" type="video/mp4">
-          </video>
-        </figure>
       </section>
 
       <section class="tre-sorelle-social" aria-labelledby="tre-sorelle-social-title">
@@ -187,19 +181,80 @@
             <div class="tre-sorelle-posts-plate"><img src="/assets/images/tre-sorelle/social/feed/plate-03.webp?v=2" alt="Tre Sorelle wordmark over blue and olive textures" loading="lazy" decoding="async"></div>
           </div>
         </div>
-        <div class="tre-sorelle-social-grid">
-          <img src="/assets/images/tre-sorelle/social/post-1.jpg" alt="Tre Sorelle launch post.">
-          <img src="/assets/images/tre-sorelle/social/post-4.jpg" alt="Editorial social post with teal abaya.">
-          <img src="/assets/images/tre-sorelle/social/post-5.jpg" alt="Tre Sorelle graphic identity post.">
-          <img src="/assets/images/tre-sorelle/social/post-8.jpg" alt="Texture in motion social post.">
-          <img src="/assets/images/tre-sorelle/social/post-9.jpg" alt="Tre Sorelle campaign portrait post.">
-          <img src="/assets/images/tre-sorelle/social/post-10.jpg" alt="Tre Sorelle editorial detail post.">
+      </section>
+
+      <section class="tre-sorelle-objects ts-add ts-book" id="lookbook" aria-labelledby="lookbook-title">
+        <div class="tre-sorelle-section-heading">
+          <p>04</p>
+          <h2 id="lookbook-title">Collection’s Lookbook</h2>
+          <p data-i18n="tre.book">Diseñé el lookbook impreso de Origine. Después de la carta de Razan, alterné retratos, detalles del tejido y siluetas de cuerpo entero para presentar las cuatro abayas. El video muestra el ejemplar en Diriyah.</p>
+        </div>
+        <div class="ts-book-controls ts-line">
+          <button data-mode="movie" aria-pressed="true">Video</button>
+          <button data-mode="spread" aria-pressed="false" data-i18n="tre.browse">Hojear</button>
+        </div>
+        <figure class="tre-sorelle-lookbook" id="movie">
+          <video width="960" height="1440" muted autoplay playsinline loop preload="metadata" aria-labelledby="lookbook-title" poster="/assets/videos/tre-sorelle/origine-lookbook.jpg?v=5">
+            <source src="/assets/videos/tre-sorelle/origine-lookbook.mp4?v=5" type="video/mp4">
+          </video>
+          <button class="ts-toggle" data-i18n="tre.pause">Pausar</button>
+        </figure>
+        <div id="spread" hidden>
+          <div class="ts-spread"><img id="recto" alt=""><img id="verso" alt=""></div>
+          <div class="ts-line ts-nav"><button data-dir="-1" data-i18n="tre.prev">Anterior</button><span aria-live="polite"></span><button data-dir="1" data-i18n="tre.next">Siguiente</button></div>
+        </div>
+      </section>
+      <section class="tre-sorelle-objects ts-add ts-store" id="tienda" aria-labelledby="ts-store-title">
+        <div class="tre-sorelle-section-heading">
+          <p>05</p>
+          <h2 id="ts-store-title" data-i18n="tre.store">Tienda online</h2>
+          <p data-i18n="tre.shop">Diseñé la tienda de Tre Sorelle en Shopify. En la portada, una naturaleza muerta introduce el universo de Origine. En el catálogo, las cuatro siluetas comparten encuadre y escala para que se pueda comparar el corte. Cada ficha acerca la mirada al tejido y a la caída de la prenda.<br><br><a href="https://tresorelleofficial.com/" target="_blank" rel="noopener">tresorelleofficial.com</a></p>
+        </div>
+        <div class="ts-devices">
+          <div class="ts-screen ts-wide">
+            <div class="ts-topline"><span>TRE SORELLE</span><span>SEARCH</span><span>THE COLLECTION　　 THE STORY　　 CONTACT US　　　　 LOGIN　　 BASKET</span></div>
+            <img class="ts-flower" src="/assets/images/tre-sorelle/portfolio/desktop.webp" alt="Portada de Tre Sorelle en escritorio" loading="lazy">
+            <div class="ts-cat" hidden><figure><img src="/assets/images/tre-sorelle/portfolio/shop-aria.webp" alt="Aria" loading="lazy"><figcaption>ARIA</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-cielo.webp" alt="Cielo" loading="lazy"><figcaption>CIELO</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-luce.webp" alt="Luce" loading="lazy"><figcaption>LUCE</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-notte.webp" alt="Notte" loading="lazy"><figcaption>NOTTE</figcaption></figure></div>
+            <div class="ts-detail" hidden><img src="/assets/images/tre-sorelle/portfolio/shop-cielo.webp" loading="lazy" alt="Cielo"><img src="/assets/images/tre-sorelle/portfolio/detail1.webp" loading="lazy" alt="Cielo de perfil"><div>CIELO<small>Crafted from Sorelle Silk™.</small><small>Size　　 52　 54　 56　 58　 60</small><small>Size guide</small><span>Add to Selection</span><small>About this piece</small><small>Fabric</small><small>Care</small></div></div>
+          </div>
+          <div class="ts-screen ts-narrow">
+            <div class="ts-topline"><span>TRE SORELLE</span><span>MENU</span></div>
+            <img class="ts-flower" src="/assets/images/tre-sorelle/portfolio/mobile.webp" alt="Portada de Tre Sorelle en celular" loading="lazy">
+            <div class="ts-cat" hidden><figure><img src="/assets/images/tre-sorelle/portfolio/shop-aria.webp" alt="Aria" loading="lazy"><figcaption>ARIA</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-cielo.webp" alt="Cielo" loading="lazy"><figcaption>CIELO</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-luce.webp" alt="Luce" loading="lazy"><figcaption>LUCE</figcaption></figure><figure><img src="/assets/images/tre-sorelle/portfolio/shop-notte.webp" alt="Notte" loading="lazy"><figcaption>NOTTE</figcaption></figure></div>
+            <div class="ts-detail" hidden><img src="/assets/images/tre-sorelle/portfolio/detail2.webp" alt="Cielo" loading="lazy"><div>CIELO<small>Crafted from Sorelle Silk™.</small><small>Size　　 52　 54　 56　 58　 60</small><span>Add to Selection</span></div></div>
+          </div>
+        </div>
+        <div class="ts-line ts-views"><button data-view="0" aria-pressed="true" data-i18n="tre.home">Inicio</button><button data-view="1" aria-pressed="false" data-i18n="tre.collection">Colección</button><button data-view="2" aria-pressed="false" data-i18n="tre.item">Ficha de producto</button></div>
+      </section>
+      <section class="tre-sorelle-social ts-add ts-journal" id="journal" aria-labelledby="ts-journal-title">
+        <div class="tre-sorelle-section-heading">
+          <p>06</p>
+          <h2 id="ts-journal-title">Journal</h2>
+          <p data-i18n="tre.journal">Para Instagram desarrollé una serie editorial sobre arte, diseño y cultura saudí. En Al-Qatt Al-Asiri, los motivos de la pintura mural de Asir dialogan con las tramas de las abayas. En cada entrega trabajé la investigación, la selección de imágenes, los textos y la puesta en página.</p>
+        </div>
+        <div class="ts-stories">
+          <button data-story="art"><img loading="lazy" src="/assets/images/tre-sorelle/portfolio/art1.webp" alt="Al-Qatt Al-Asiri"><span>Al-Qatt Al-Asiri <span>01 / 09</span></span></button>
+          <button data-story="books"><img loading="lazy" src="/assets/images/tre-sorelle/portfolio/books1.webp" alt="Riyadh International Book Fair"><span>Riyadh International Book Fair <span>01 / 05</span></span></button>
+          <button data-story="yarn"><img loading="lazy" src="/assets/images/tre-sorelle/portfolio/yarn1.webp" alt="From Fabric to Form"><span>From Fabric to Form <span>01 / 09</span></span></button>
+        </div>
+        <div class="ts-line ts-help" data-i18n="tre.read">Elegí una portada para leer la serie completa.</div>
+      </section>
+      <section class="tre-sorelle-objects ts-add ts-outlet" id="diriyah" aria-labelledby="ts-outlet-title">
+        <div class="tre-sorelle-section-heading">
+          <p>07</p>
+          <h2 id="ts-outlet-title">Saudi Brands Outlet</h2>
+          <p data-i18n="tre.event">Tre Sorelle presentó Origine en Diriyah del 26 al 30 de noviembre de 2026. Para el primer evento de la marca diseñé la invitación, las piezas impresas y la comunicación en redes. Con el material de esos días edité un recorrido por el evento desde la mirada de la fundadora.</p>
+        </div>
+        <div class="ts-scenes">
+          <figure><img src="/assets/images/tre-sorelle/portfolio/post7.webp" alt="Invitación con las abayas dispuestas sobre una silla" loading="lazy"><figcaption data-i18n="tre.invite">Invitación</figcaption></figure>
+          <figure><video src="/assets/videos/tre-sorelle/diriyah.mp4" autoplay loop muted playsinline preload="metadata" poster="/assets/images/tre-sorelle/portfolio/event02.webp" aria-label="Saudi Brands Outlet, Diriyah"></video><button class="ts-toggle" data-i18n="tre.pause">Pausar</button></figure>
+          <figure><img src="/assets/images/tre-sorelle/portfolio/stand.webp" loading="lazy" alt="Vista del perchero, las bolsas y el lookbook en Diriyah"><figcaption>Diriyah, Saudi Arabia</figcaption></figure>
         </div>
       </section>
 
       <section class="tre-sorelle-impact" aria-labelledby="tre-sorelle-impact-title">
         <div class="tre-sorelle-impact-heading">
-          <p>04</p>
+          <p>08</p>
           <h2 id="tre-sorelle-impact-title" data-i18n="project.treSorelle.impactTitle">Un lanzamiento que partió de cero y encontró audiencia.</h2>
         </div>
         <div class="tre-sorelle-metrics">
@@ -211,7 +266,7 @@
       </section>
 
       <section class="tre-sorelle-credit" aria-label="Project credits">
-        <p data-i18n="project.treSorelle.credit">Dirección creativa integral, identidad de marca, diseño gráfico, campaña y social media management: Elisa Cipriani.<br>Fundadoras de Tre Sorelle: Razan ALDuhaih y Ghadi Abdullah.</p>
+        <p data-i18n="project.treSorelle.credit">Elisa Cipriani<br>Dirección creativa, identidad, campaña, diseño editorial, tienda online y contenidos.<br><br>Fundadoras de Tre Sorelle: Razan ALDuhaih y Ghadi Abdullah.</p>
         <p>RIYADH / BUENOS AIRES<br>2026</p>
       </section>
     </main>
@@ -225,7 +280,12 @@
       <a class="footer-top" href="#top" aria-label="Volver arriba"></a>
     </footer>
 
+    <div id="ts-reader" hidden role="dialog" aria-modal="true" aria-labelledby="ts-name">
+<div class="ts-line"><span id="ts-name"></span><button id="ts-close" data-i18n="tre.close">Cerrar</button></div>
+<img alt=""><div class="ts-line ts-nav"><button data-dir="-1" data-i18n="tre.prev">Anterior</button><span aria-live="polite"></span><button data-dir="1" data-i18n="tre.next">Siguiente</button></div></div>
     <script src="/assets/js/site.js?v=27"></script>
-    <script src="/assets/js/language.js?v=85"></script>
+    <script src="/assets/js/language.js?v=85-ts1"></script>
+    <script src="/assets/js/tre-sorelle-portfolio.js?v=1"></script>
   </body>
 </html>
+

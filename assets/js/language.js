@@ -7,6 +7,23 @@
   const storageKey = "elisa-cipriani-language";
   const copy = {
     es: {
+      "tre.book": "Diseñé el lookbook impreso de Origine. Después de la carta de Razan, alterné retratos, detalles del tejido y siluetas de cuerpo entero para presentar las cuatro abayas. El video muestra el ejemplar en Diriyah.",
+      "tre.browse": "Hojear",
+      "tre.pause": "Pausar",
+      "tre.prev": "Anterior",
+      "tre.next": "Siguiente",
+      "tre.store": "Tienda online",
+      "tre.shop": "Diseñé la tienda de Tre Sorelle en Shopify. En la portada, una naturaleza muerta introduce el universo de Origine. En el catálogo, las cuatro siluetas comparten encuadre y escala para que se pueda comparar el corte. Cada ficha acerca la mirada al tejido y a la caída de la prenda.<br><br><a href=\"https://tresorelleofficial.com/\" target=\"_blank\" rel=\"noopener\">tresorelleofficial.com</a>",
+      "tre.home": "Inicio",
+      "tre.collection": "Colección",
+      "tre.item": "Ficha de producto",
+      "tre.journal": "Para Instagram desarrollé una serie editorial sobre arte, diseño y cultura saudí. En Al-Qatt Al-Asiri, los motivos de la pintura mural de Asir dialogan con las tramas de las abayas. En cada entrega trabajé la investigación, la selección de imágenes, los textos y la puesta en página.",
+      "tre.read": "Elegí una portada para leer la serie completa.",
+      "tre.event": "Tre Sorelle presentó Origine en Diriyah del 26 al 30 de noviembre de 2026. Para el primer evento de la marca diseñé la invitación, las piezas impresas y la comunicación en redes. Con el material de esos días edité un recorrido por el evento desde la mirada de la fundadora.",
+      "tre.invite": "Invitación",
+      "tre.close": "Cerrar",
+      "tre.play": "Reproducir",
+
       "nav.works": "TRABAJOS",
       "nav.art": "ARTE Y FOTOGRAFÍA",
       "nav.create": "COLECCIÓN",
@@ -321,7 +338,7 @@
       "project.treSorelle.metricTikTok": "visualizaciones en TikTok",
       "project.treSorelle.metricFollowers": "seguidores netos en Instagram",
       "project.treSorelle.impactNote": "Resultados del período de lanzamiento, del 20 de julio al 7 de agosto de 2026. Además de alcance, la campaña generó interés de creadores, reposts y consultas comerciales tempranas.",
-      "project.treSorelle.credit": "Dirección creativa integral, identidad de marca, diseño gráfico, campaña y social media management: Elisa Cipriani.<br>Fundadoras de Tre Sorelle: Razan ALDuhaih y Ghadi Abdullah.",
+      "project.treSorelle.credit": "Elisa Cipriani<br>Dirección creativa, identidad, campaña, diseño editorial, tienda online y contenidos.<br><br>Fundadoras de Tre Sorelle: Razan ALDuhaih y Ghadi Abdullah.",
       "project.diary.areaLabel": "Área",
       "project.diary.areaValue": "Ilustración y fotografía",
       "project.diary.dateLabel": "Fecha",
@@ -359,6 +376,23 @@
       "footer.rights": "© Todos los derechos reservados"
     },
     en: {
+      "tre.book": "I designed the printed lookbook for Origine. Following a letter from Razan, I paired portraits and close-ups of the fabric with full-length photographs of the four abayas. The film shows the printed copy in Diriyah.",
+      "tre.browse": "Browse",
+      "tre.pause": "Pause",
+      "tre.play": "Play",
+      "tre.prev": "Previous",
+      "tre.next": "Next",
+      "tre.store": "Online store",
+      "tre.shop": "I designed the Tre Sorelle store on Shopify. A still life introduces Origine on the homepage. In the catalogue, matching framing and scale let visitors compare the cuts of the four abayas. Product pages bring the weave and drape of each fabric into focus.<br><br><a href=\"https://tresorelleofficial.com/\" target=\"_blank\" rel=\"noopener\">tresorelleofficial.com</a>",
+      "tre.home": "Home",
+      "tre.collection": "Collection",
+      "tre.item": "Product page",
+      "tre.journal": "For Instagram, I developed an editorial series on Saudi art, design and culture. Al-Qatt Al-Asiri brings the motifs of Asir’s painted walls into conversation with the weave of the abayas. I researched, wrote, curated and designed each edition.",
+      "tre.read": "Select a cover to read the full story.",
+      "tre.event": "Tre Sorelle presented Origine in Diriyah from November 26 to 30, 2026. For the brand’s first event, I designed the invitation, print materials and social coverage. I edited the footage into a short film from the founder’s perspective.",
+      "tre.invite": "Invitation",
+      "tre.close": "Close",
+
       "nav.works": "WORKS",
       "nav.art": "ARTS & PHOTOGRAPHY",
       "nav.create": "COLLECTION",
@@ -674,7 +708,7 @@
       "project.treSorelle.metricTikTok": "TikTok views",
       "project.treSorelle.metricFollowers": "net Instagram followers",
       "project.treSorelle.impactNote": "During its first weeks, the new visual and digital system began moving beyond presentation into response, generating reach, reposts, creator interest and early business enquiries.<br><br>For a brand beginning without an established audience, the launch became the first test of the identity in public. Not only whether it could be seen, but whether its visual language was distinctive enough to be recognized, shared and remembered.",
-      "project.treSorelle.credit": "Creative direction, brand identity, graphic design, campaign, and social media management: Elisa Cipriani.<br>Tre Sorelle founders: Razan ALDuhaih and Ghadi Abdullah.",
+      "project.treSorelle.credit": "Elisa Cipriani<br>Creative direction, identity, campaign, editorial design, online store and content.<br><br>Tre Sorelle founders: Razan ALDuhaih and Ghadi Abdullah.",
       "project.diary.areaLabel": "Area",
       "project.diary.areaValue": "Illustration and Photography",
       "project.diary.dateLabel": "Date",
@@ -892,3 +926,4 @@
     setLanguage(readLanguage() || "es");
   }
 }());
+
