@@ -199,7 +199,7 @@
       const portrait=height>width;
       stage.classList.toggle('is-portrait',portrait);
       setFit(portrait||compactDrawing);
-      if(!frame.drawing&&!frame.whitePoint)sizePrint(stage,width,height);
+      if(!frame.drawing)sizePrint(stage,width,height);
     };
     if(!frame.crop&&!media.complete)media.addEventListener('load',applyOrientation,{once:true});
     stage.append(media);

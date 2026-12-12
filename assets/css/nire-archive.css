@@ -248,7 +248,10 @@ body.viewing-slide{overflow:hidden}
   max-width: 65%;
   height: 28%;
 }
-#archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white')}
+/* Normalize the scanned sheet before applying the collection's ink and palette. */
+#archive-main .slide-stage.paper-scan > :is(img,svg):not(.is-drawing) {
+  filter: url('#archive-paper-white') url('#archive-film-print');
+}
 /* Granada (500 × 373). Match the box to the GIF itself, excluding the
    empty space that object-fit: contain leaves on wide screens. */
 #archive-object-view:not(.fit) .slide-stage[data-object="granada"] > img {
