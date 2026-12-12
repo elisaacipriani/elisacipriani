@@ -152,12 +152,11 @@
     $('#archive-object-display svg')?.setAttribute('preserveAspectRatio','xMidYMid meet');
   }
 
-  // Select pieces with an extended text explicitly, so both languages follow the same path.
-  const readingIds=new Set([
-    'fernanda-laguna','la-lluvia','hermann-finsterlin','primera-piel','las-metamorfosis',
-    'angeles-de-mar','la-siesta','piedra','bateria-popular','rollo-con-sales',
-    'sistema-nervioso','teatro-anatomico-leiden','bed-in','bang-hai-ja'
-  ]);
+  // Use only existing project texts. A title or credit alone is not a reading.
+  function hasReading(item,copy){
+    return Boolean(copy.paragraphs?.length || item.poem?.length ||
+      copy.sections?.some(section=>section.paragraphs?.length || section.items?.length));
+  }
   function buildReading(item,copy,letter){
     const page=$('#reading-page'),body=$('.script-copy');
     page.lang=copy===item.es?'es':lang();
@@ -263,9 +262,15 @@
     const plate=node(sample?'span':'button','edition-plate');
     if(!sample){
       plate.type='button';
-      plate.setAttribute('aria-label',[frame.alt,frame.credit].filter(Boolean).join(' · '));
+      const read=gallery.reading;
+      if(read)plate.classList.add('opens-reading');
+      plate.setAttribute('aria-label',[read&&t('readPage'),frame.alt,frame.credit].filter(Boolean).join(' · '));
       plate.addEventListener('click',()=>{
         gallery.origin=i;
+        if(read){
+          openReading(i);
+          return;
+        }
         showFrame(i);
         (gallery.stage.querySelector('.slide-next')||$('.archive-preview-close')).focus({preventScroll:true});
       });
@@ -338,7 +343,7 @@
       if(gallery.reading){
         caption.type='button';
         caption.setAttribute('aria-label',t('readPage')+' · '+copy.title);
-        caption.addEventListener('click',()=>showFrame(frames.length));
+        caption.addEventListener('click',()=>openReading());
       }
       spread.append(caption);
     }
@@ -348,6 +353,7 @@
     const {stage,item,frames}=gallery;
     stopObjectMedia();
     gallery.index=-1;
+    gallery.readingPhoto=undefined;
     stage.replaceChildren();
     stage.className='slide-stage showing-edition';
     stage.dataset.object=item.id;
@@ -420,6 +426,10 @@
     }));
   }
 
+  function openReading(photo){
+    gallery.readingPhoto=photo;
+    showFrame(gallery.frames.length);
+  }
   function showFrame(index){
     const previousRow=gallery.stage.querySelector('.edition-scroll');
     if(previousRow)gallery.offset=previousRow.scrollLeft;
@@ -447,6 +457,7 @@
       page.scrollTop=0;page.focus({preventScroll:true});
       return;
     }
+    gallery.readingPhoto=undefined;
     const frame=frames[gallery.index];
     stage.dataset.object=item.id;
     if(frame.whitePoint){
@@ -490,9 +501,14 @@
     }
   }
   $('#reading-page').addEventListener('click',e=>{
-    if(e.target.closest('button')||!window.getSelection()?.toString()){
-      if(gallery.hasSpread)returnToSpread();else showFrame(0);
-    }
+    const back=e.target.closest('button');
+    if(!back&&window.getSelection()?.toString())return;
+    // Keep individual photographs accessible from a series. The return
+    // button and Escape always restore the spread, including its scroll.
+    if(!back&&gallery.frames.length>1&&gallery.readingPhoto!=null)
+      showFrame(gallery.readingPhoto);
+    else if(gallery.hasSpread)returnToSpread();
+    else showFrame(0);
   });
   function showIntro(visible){
     gallery.intro=visible;
@@ -526,16 +542,16 @@
     if(event.target.closest('button')||!window.getSelection()?.toString())revealWork();
   });
   function renderObject(item){
-    const copy=itemText(item),frames=editionFrames(item),reading=readingIds.has(item.id);
+    const copy=itemText(item),frames=editionFrames(item);
     const stage=node('div','slide-stage'),letter=entryLetter||letterForItem(item);
     const previous=gallery?.item.id===item.id?gallery:null;
     const params=new URLSearchParams(location.hash.slice(1));
-    const hasSpread=letterPortals.some(p=>p.id===item.id);
+    const hasSpread=letterPortals.some(p=>p.id===item.id),reading=hasSpread&&hasReading(item,copy);
     const review=params.get('vista')==='edicion';
     const offset=item.id==='liquenes'?1:0;
     const first=hasSpread&&!params.has('foto')?-1:
       (entryFrame+offset<frames.length?entryFrame+offset:0);
-    gallery={item,frames,stage,reading,hasSpread,review,index:0,origin:previous?.origin,offset:previous?.offset};
+    gallery={item,frames,stage,reading,hasSpread,review,index:0,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
@@ -545,7 +561,7 @@
       const shortcut=node('button','reading-shortcut',letter);
       shortcut.type='button';shortcut.title=t('readPage');
       shortcut.setAttribute('aria-label',letter+' · '+t('readPage'));
-      shortcut.addEventListener('click',()=>showFrame(frames.length));
+      shortcut.addEventListener('click',()=>openReading(gallery.index));
       label.replaceChildren(shortcut);
     }
     buildIntro(item,copy,letter);

@@ -353,19 +353,52 @@ body.viewing-slide{overflow:hidden}
  #archive-index{--green:#008127}
 }
 
-/* Reading comes after the last photograph. Keep the type live and selectable. */
-#archive-object-view.reading{color:var(--ink);background:var(--paper)}
-#reading-page{
- position:absolute;inset:0;isolation:isolate;overflow:auto;overscroll-behavior:contain;
- padding:clamp(88px,13svh,160px) 8vw 10svh 12vw;
- font:400 clamp(16px,1.15vw,19px)/1.38 var(--archive-font);
- cursor:e-resize;scrollbar-color:#202216 transparent;
+/* The two punches cut through the paper to a black backing. The grain, the
+   cut edges and the live type travel together when the sheet is scrolled. */
+#archive-object-view.reading { color:#20201f; background:#000; }
+#reading-page {
+  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  font:400 clamp(16px,1.15vw,19px)/1.38 var(--archive-font);
+  scrollbar-width:thin; scrollbar-color:#767674 transparent;
+  cursor:pointer;
 }
-#reading-page::after{
- content:"";position:fixed;left:3.5vw;top:16vh;width:clamp(12px,1.25vw,20px);
- aspect-ratio:1;border-radius:50%;background:white;
- box-shadow:0 67vh white,inset 1px 1px 3px #0003;pointer-events:none;
+.reading-paper {
+  --punch-x:clamp(18px,4vw,68px);
+  --radius:clamp(5px,.64vw,10px);
+  --cut:radial-gradient(circle at var(--punch-x) 50%,transparent calc(var(--radius) - .5px),black calc(var(--radius) + .45px));
+  position:relative;
+  isolation:isolate;
+  min-height:100%;
+  padding:clamp(88px,13svh,160px) 8vw max(10svh,env(safe-area-inset-bottom)) 12vw;
 }
+.reading-paper::before, .reading-paper::after {
+  content:"";
+  position:absolute;
+  z-index:-1;
+  inset:0;
+  pointer-events:none;
+  -webkit-mask:var(--cut) 0 0 / 100% 50% repeat-y;
+  mask:var(--cut) 0 0 / 100% 50% repeat-y;
+}
+.reading-paper::before {
+  background:
+    linear-gradient(96deg,#403c3110,transparent 7%,#ffffff50 28%,transparent 58%,#514f4906),
+    radial-gradient(ellipse at 79% 12%,#ffffff85,transparent 65%),
+    linear-gradient(178deg,#fefefc,#fafaf8 72%,#fcfcfa);
+}
+.reading-paper::after {
+  /* A tiny bevel in raking light, then fine paper fibres over the face. */
+  background:
+    radial-gradient(circle at var(--punch-x) calc(50% + .95px),
+      #fff calc(var(--radius) - .1px),transparent calc(var(--radius) + .8px)) 0 0 / 100% 50% repeat-y,
+    radial-gradient(circle at var(--punch-x) calc(50% - .65px),
+      #302c248c var(--radius),#302c2420 calc(var(--radius) + .6px),transparent calc(var(--radius) + 2.1px)) 0 0 / 100% 50% repeat-y,
+    linear-gradient(#ffffffec,#ffffffec),
+    url("../images/coleccion-fibra.png") 31px 0 / 210px repeat;
+  mix-blend-mode:multiply;
+}
+#archive-object-view.reading #reading-page:focus { outline:none; }
+#archive-object-view.reading #reading-page:focus-visible { outline:1px dotted #555; outline-offset:-4px; }
 .typescript{width:min(100%,65ch);margin:0 auto}
 #reading-title,.script-copy h4{
  margin:0 0 3.5em;font:inherit;text-transform:uppercase;text-decoration:underline;
@@ -383,8 +416,9 @@ body.viewing-slide{overflow:hidden}
 .script-copy .script-credit{text-align:center;margin:2.5em auto 0;text-transform:uppercase}
 .reading-return{display:block;font:inherit;font-size:1.45em;margin:1.8em auto 0;padding:.35em}
 @media(max-width:650px){
- #reading-page{font-size:14px;line-height:1.32;padding:84px 6vw 70px 10vw}
- #reading-page::after{left:2.5vw;width:9px}
+ #reading-page{font-size:14px;line-height:1.36}
+ .reading-paper{padding:84px 6vw max(70px,env(safe-area-inset-bottom)) 10vw}
+ .archive-poem{margin-inline:0}
  #reading-title{margin-bottom:2.6em}
  .script-copy{padding-left:3ch}
  .script-copy>.archive-project-paragraph:nth-of-type(even){margin:1.6em 0 1.6em 3ch}
@@ -510,6 +544,7 @@ body[data-archive-view=edicion] .archive-footer { display:none }
   touch-action:manipulation;
 }
 button.edition-plate { cursor:zoom-in }
+button.edition-plate.opens-reading { cursor:pointer }
 .series .edition-plate {
   height:calc(var(--unit) * var(--size));
   width:calc(var(--unit) * var(--size) * var(--ratio));
