@@ -226,6 +226,22 @@
     if(copy.artworkCredit)body.append(node('p','script-credit',copy.artworkCredit));
     body.prepend(node('span','script-letter',letter));
   }
+  function renderStillFrame(frame,stage,compactDrawing){
+    const media=frame.crop?croppedImage(frame):slideImage(frame);
+    const applyOrientation=()=>{
+      if(media.parentElement!==stage||stage!==gallery?.stage)return;
+      const [width,height]=frame.crop
+        ? frame.crop.slice(2)
+        : [media.naturalWidth||frame.width,media.naturalHeight||frame.height];
+      const portrait=height>width;
+      stage.classList.toggle('is-portrait',portrait);
+      $('.slide-fit').hidden=portrait;
+      setFit(portrait||(gallery.fit??compactDrawing));
+    };
+    if(!frame.crop&&!media.complete)media.addEventListener('load',applyOrientation,{once:true});
+    stage.append(media);
+    applyOrientation();
+  }
   function showFrame(index){
     const {frames,item,stage,reading}=gallery;
     const count=frames.length+Number(reading);
@@ -234,6 +250,7 @@
     const wasReading=!page.hidden;
     stopObjectMedia();
     stage.replaceChildren();
+    stage.classList.remove('is-portrait');
     $('#archive-object-view').classList.toggle('reading',onPage);
     page.hidden=!onPage;
     $('.slide-fit').hidden=onPage;
@@ -253,10 +270,13 @@
         channel.setAttribute('tableValues',paperChannelTable(frame.whitePoint[i])));
     }
     stage.classList.toggle('paper-scan',Boolean(frame.whitePoint));
-    if(frame.video)renderObjectVideo(item,stage,itemText(item));
-    else stage.append(frame.crop?croppedImage(frame):slideImage(frame));
-    const compactDrawing=['amapola','flores-de-mama','caballito'].includes(item.id);
-    setFit(gallery.fit??compactDrawing);
+    if(frame.video){
+      renderObjectVideo(item,stage,itemText(item));
+      setFit(gallery.fit??false);
+    }else{
+      const compactDrawing=['amapola','flores-de-mama','caballito'].includes(item.id);
+      renderStillFrame(frame,stage,compactDrawing);
+    }
     const credit=$('#slide-credit'),copy=itemText(item);
     credit.textContent=frame.credit||item.raw?.author||copy.artworkCredit||'';
     credit.hidden=!credit.textContent;
