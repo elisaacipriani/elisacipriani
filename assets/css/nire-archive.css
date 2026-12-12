@@ -151,7 +151,7 @@ body:is([data-archive-view=index],[data-archive-view=object]):not(.archive-page-
 .archive-corner-notes > :last-child { justify-self: end; max-width: 29ch; }
 /* The type stays still as the letter changes. */
 .archive-cover { cursor: pointer; }
-.oracle-center { display: grid; justify-items: center; padding-bottom: 5svh; }
+.oracle-center { display: grid; justify-items: center; padding-bottom: var(--header); }
 #oracle { display: grid; justify-items: center; padding: 0; }
 .oracle-field {
   position: relative;
@@ -173,14 +173,13 @@ body:is([data-archive-view=index],[data-archive-view=object]):not(.archive-page-
 }
 .is-drawn .oracle-print { opacity: 1; }
 .is-drawn .oracle-letter { opacity: .08; }
-.oracle-instruction { margin-top: 2svh; font: 400 14px/1.25 var(--archive-font); letter-spacing: -.015em; }
-.oracle-explore, .new-draw {
+.new-draw {
   padding-block: 14px;
   color: #676762;
   font: 400 12px/1.2 var(--archive-font);
   transition: color .2s;
 }
-.oracle-explore:hover, .new-draw:hover { color: #000; }
+.new-draw:hover { color: #000; }
 @media(max-height:480px) {
   .oracle-center { padding-bottom: 68px; }
   .oracle-field { width: 25svh; }
