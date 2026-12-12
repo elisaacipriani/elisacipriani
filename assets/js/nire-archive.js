@@ -120,10 +120,6 @@
   function lichenDetail(frame,crop){
     return croppedImage({...frame,crop,width:1024,height:768});
   }
-  function coverFrame(item){
-    const frame=framesFor(item)[0];
-    return item.id==='liquenes'?{...frame,crop:lichenCrops[1],width:1024,height:768}:frame;
-  }
   function framesFor(item){
     const c=itemText(item),fallback=c.imageAlt||c.sequenceAlt||c.title;
     const list=item.gallery?.length?item.gallery:item.sequence;
@@ -407,10 +403,10 @@
   }
   history.scrollRestoration='manual';
   // A draw opens one work. Closing it starts another draw.
-  const cover=$('#archive-cover'),glyph=$('.oracle-letter'),proof=$('.oracle-print');
-  let drawTimer,openTimer,drawIndex=-1,drawLocked=false;
+  const cover=$('#archive-cover'),glyph=$('.oracle-letter');
+  let drawTimer,drawIndex=-1;
   function shuffleLetter(){
-    if((document.hidden&&drawIndex>=0)||drawLocked)return;
+    if(document.hidden&&drawIndex>=0)return;
     const total=letterPortals.length;
     drawIndex=drawIndex<0?Math.floor(Math.random()*total):
       (drawIndex+1+Math.floor(Math.random()*(total-1)))%total;
@@ -418,32 +414,16 @@
   }
   function syncOracle(){
     clearInterval(drawTimer);
-    clearTimeout(openTimer);
-    drawLocked=false;
-    cover.classList.remove('is-drawn');
-    proof.replaceChildren();
     if(route!=='home')return;
     shuffleLetter();
     if(!motionPreference.matches)drawTimer=setInterval(shuffleLetter,620);
   }
-  motionPreference.addEventListener('change',()=>{if(!drawLocked)syncOracle();});
+  motionPreference.addEventListener('change',syncOracle);
   cover.addEventListener('click',event=>{
-    if(route!=='home'||drawLocked||event.target.closest('a'))return;
-    if(drawIndex<0)shuffleLetter();
-    drawLocked=true;
-    clearInterval(drawTimer);
+    if(route!=='home'||event.target.closest('a'))return;
     const {id,letter}=letterPortals[drawIndex];
-    const frame=coverFrame(baseItems.find(item=>item.id===id));
-    const image=frame.crop?croppedImage(frame):slideImage(frame);
-    proof.dataset.object=id;
-    proof.classList.toggle('drawing',Boolean(frame.drawing));
-    proof.replaceChildren(image);
-    cover.classList.add('is-drawn');
-    openTimer=setTimeout(()=>{
-      if(route!=='home')return;
-      history.pushState({fromOracle:true},'',objectHref(id,letter));
-      showRoute();
-    },motionPreference.matches?0:1000);
+    history.pushState({fromOracle:true},'',objectHref(id,letter));
+    showRoute();
   });
 
   function showRoute(initial=false){

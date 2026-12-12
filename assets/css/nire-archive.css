@@ -99,16 +99,7 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
 .oracle-letter {
   position: absolute;
   font: 400 min(41vw, 23svh, 230px)/1 var(--archive-font);
-  transition: opacity .65s ease;
 }
-.oracle-field .oracle-print {
-  position: absolute;
-  inset: 0;
-  opacity: 0;
-  transition: opacity .8s ease;
-}
-.is-drawn .oracle-print { opacity: 1; }
-.is-drawn .oracle-letter { opacity: .08; }
 @media(max-height:480px) {
   .oracle-center { padding-bottom: 68px; }
   .oracle-field { width: 25svh; }
@@ -116,50 +107,12 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   .archive-cover { padding-block: 8px 18px; }
   .archive-corner-notes { bottom: 10px; }
 }
-.plate-image {
-  position: relative;
-  display: grid;
-  grid-template: minmax(0, 1fr) / minmax(0, 1fr);
-  width: 100%;
-  height: 100%;
-}
-.plate-image > :is(img,svg) {
-  display: block;
-  width: 100%;
-  height: 100%;
-  min-height: 0;
-  min-width: 0;
-  object-fit: cover;
-  pointer-events: auto;
-}
-/* Per-work framing as the chosen letter settles. */
-.plate-image { overflow: hidden; isolation: isolate; }
-#archive-main .plate-image:not(.drawing) > :is(img,svg) {
-  filter: saturate(.47) contrast(.98) brightness(1.012) blur(.32px);
-  transform: scale(var(--detail,1));
-  transform-origin: var(--focal,50% 50%);
-  object-position: var(--focal,50% 50%);
-}
-[data-object="dargelos"] { --detail: 1.18; --focal: 48% 38%; }
-[data-object="earrings-peggy-guggenheim"] { --detail: 1.32; --focal: 65% 48%; }
-[data-object="fernanda-laguna"] { --detail: 1.14; --focal: 50% 38%; }
-[data-object="la-lluvia"] { --detail: 1.24; --focal: 32% 65%; }
-[data-object="primera-piel"] { --detail: 1.48; --focal: 52% 58%; }
-[data-object="fuck-me"] { --detail: 1.16; --focal: 55% 46%; }
-[data-object="angeles-de-mar"] { --detail: 1.32; --focal: 43% 55%; }
-[data-object="piedra"] { --detail: 1.45; --focal: 60% 40%; }
-[data-object="remedios-varo"] { --detail: 1.28; --focal: 55% 38%; }
-[data-object="the-singing-angels"] { --detail: 1.35; --focal: 38% 42%; }
-[data-object="sistema-nervioso"] { --detail: 1.35; --focal: 62% 50%; }
-[data-object="bed-in"] { --detail: 1.17; --focal: 50% 42%; }
-[data-object="bang-hai-ja"] { --detail: 1.6; --focal: 47% 65%; }
 /* One seamless relief for everything printed on this stock. It sits above
    the ink so the tooth remains visible even in the lightest areas. */
 #archive-main { --stock-size: 384px; }
 @media (min-resolution: 1.5dppx), (-webkit-min-device-pixel-ratio: 1.5) {
   #archive-main { --stock-size: 192px; }
 }
-.plate-image:not(.drawing)::after,
 .slide-stage.has-print::after,
 .lichen-pair::before, .lichen-pair::after {
   content: "";
@@ -168,7 +121,6 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   background: url("../images/coleccion-fibra.png") var(--stock-origin,0 0) / var(--stock-size) repeat;
   opacity: .15;
 }
-.plate-image:not(.drawing)::after { inset: 0; }
 /* Match contain and scale-down. The unprinted margin and gutter stay clean. */
 .slide-stage { position: relative; container-type: size; }
 .slide-stage.has-print::after {
@@ -195,9 +147,6 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
 }
 .lichen-pair::before { left: 0; }
 .lichen-pair::after { right: 0; --stock-origin: -82px -45px; }
-#archive-main .plate-image.drawing > :is(img,svg) {
-  object-fit: contain;
-}
 .slide-control{
  position:absolute;z-index:3;top:max(6px,env(safe-area-inset-top));width:44px;height:44px;
  padding:11px;display:grid;place-items:center;color:inherit;
@@ -368,8 +317,8 @@ body.viewing-slide{overflow:hidden}
  #archive-object-view.reading .slide-control{color:black;background:var(--paper)}
 }
 
-/* Each work opens on its own image, with the original text in the foreground. */
-#archive-object-display {
+/* Cut straight to the text. Animate only the subsequent image reveal. */
+#archive-object-view:not(.with-intro) #archive-object-display {
   transition: filter .68s cubic-bezier(.2,.65,.28,1), transform .68s cubic-bezier(.2,.65,.28,1);
 }
 .with-intro #archive-object-display {
