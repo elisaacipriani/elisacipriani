@@ -416,7 +416,6 @@ body.viewing-slide{overflow:hidden}
 }
 .archive-poem{width:fit-content;max-width:100%;margin:2.4em auto}
 .script-copy .script-credit{text-align:center;margin:2.5em auto 0;text-transform:uppercase}
-.reading-return{display:block;font:inherit;font-size:1.45em;margin:1.8em auto 0;padding:.35em}
 @media(max-width:650px){
  #reading-page{font-size:14px;line-height:1.36}
  .reading-paper{padding:84px 6vw max(70px,env(safe-area-inset-bottom)) 10vw}

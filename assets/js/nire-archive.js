@@ -500,12 +500,10 @@
       if(!toPage){gallery.preload=new Image();gallery.preload.src=frames[(gallery.index+1)%frames.length].image;}
     }
   }
-  $('#reading-page').addEventListener('click',e=>{
-    const back=e.target.closest('button');
-    if(!back&&window.getSelection()?.toString())return;
-    // Keep individual photographs accessible from a series. The return
-    // button and Escape always restore the spread, including its scroll.
-    if(!back&&gallery.frames.length>1&&gallery.readingPhoto!=null)
+  $('#reading-page').addEventListener('click',()=>{
+    if(window.getSelection()?.toString())return;
+    // Click the sheet to see the selected photo. Close or Escape restores the spread.
+    if(gallery.frames.length>1&&gallery.readingPhoto!=null)
       showFrame(gallery.readingPhoto);
     else if(gallery.hasSpread)returnToSpread();
     else showFrame(0);
