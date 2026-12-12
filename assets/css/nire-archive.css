@@ -137,6 +137,22 @@ body:is([data-archive-view=index],[data-archive-view=object]):not(.archive-page-
   font: 400 clamp(10px, .78vw, 12px)/1.22 var(--archive-font);
   text-wrap: pretty;
 }
+.archive-corner-notes {
+  position: absolute;
+  z-index: 1;
+  inset-inline: var(--g, var(--edge));
+  bottom: max(clamp(14px, 3.2vh, 32px), env(safe-area-inset-bottom));
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  align-items: end;
+  gap: clamp(16px, 4vw, 64px);
+  color: var(--ink);
+  font: 400 clamp(10px, .78vw, 12px)/1.22 var(--archive-font);
+  text-wrap: pretty;
+  pointer-events: none;
+}
+.archive-corner-notes > :first-child { max-width: 42ch; }
+.archive-corner-notes > :last-child { justify-self: end; max-width: 29ch; }
 .gallery-guides {
   position: absolute;
   inset: 0;
