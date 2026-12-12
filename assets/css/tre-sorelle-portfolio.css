@@ -8,8 +8,6 @@
 .ts-add :is(button[aria-pressed=true],a),.ts-add button:hover,#ts-reader button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .ts-line,.ts-scenes figcaption,.ts-stories button>span,.ts-add .ts-toggle{font-size:13px;letter-spacing:.045em;line-height:1.15;text-transform:uppercase}
 .ts-line{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.5vw,40px)}
-.ts-book .tre-sorelle-lookbook{margin:auto;min-height:0;justify-items:center;width:min(100%,48svh,560px)}
-.ts-book .tre-sorelle-lookbook video{align-self:start;width:100%;height:auto}
 .ts-toggle{display:block;margin:6px auto 0}
 .ts-nav{width:min(100%,480px);margin:12px auto 0;justify-content:space-between}
 .ts-devices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
@@ -73,64 +71,8 @@ body:has(#ts-reader:not([hidden])) .custom-cursor{z-index:5020;filter:invert(1)}
 .ts-add .tre-sorelle-section-heading h2{overflow-wrap:normal}
 @media (min-width:901px) and (max-width:1250px){.ts-book .tre-sorelle-section-heading h2{font-size:5.7vw}}
 
-/* Origine. Plate coordinates follow the photographed page edges. */
-.ts-spread{
-  width:min(100%,118svh,1450px);
-  aspect-ratio:1536/1000;
-  margin-inline:auto;
-  position:relative;
-  isolation:isolate;
-  overflow:hidden;
-  touch-action:pan-y pinch-zoom;
-  user-select:none;
-  -webkit-user-select:none;
-  -webkit-touch-callout:none;
-  cursor:pointer;
+.tre-sorelle-page .ts-book .ts-origine-still{
+  width:min(100%,66svh,760px);
+  margin:0 auto;
 }
-.ts-studio{
-  position:absolute;
-  inset:-9.6% 0;
-  pointer-events:none;
-  opacity:0;
-}
-.ts-spread.is-loaded .ts-studio{opacity:1}
-.ts-studio .ts-binding{
-  width:100%;height:100%;object-fit:fill;
-}
-.ts-print{
-  position:absolute;
-  overflow:hidden;
-  mix-blend-mode:multiply;
-}
-.ts-print img{
-  position:absolute;
-  width:100.64%;
-  max-width:none;
-  height:100.48%;
-  left:-.32%;top:-.24%;
-  object-fit:fill;
-  opacity:.975;
-}
-/* Fit the print inside the cover, including the slight dip at the gutter. */
-.ts-left{
-  left:13.73%;right:49.54%;top:16.50%;bottom:15.63%;
-  clip-path:polygon(0 .33%,91% 0,97.5% .13%,99% .39%,100% .79%,100% 99.23%,98.8% 99.6%,96% 99.91%,88% 100%,0 99.8%);
-}
-.ts-right{
-  left:50.46%;right:11.97%;top:16.40%;bottom:15.63%;
-  clip-path:polygon(0 .94%,1.5% .48%,6% .12%,11% 0,100% .42%,100% 99.65%,11% 100%,4% 99.91%,1% 99.53%,0 99.26%);
-}
-.ts-book-controls{margin-bottom:clamp(16px,2.1svh,32px)}
-#spread .ts-nav{margin-top:clamp(12px,2svh,28px)}
-.ts-add .ts-detail-mode{display:none}
-body:has(.ts-spread:hover) .custom-cursor{mix-blend-mode:difference;filter:invert(1)}
-@media(max-width:760px){
-  .ts-spread{width:100vw;margin-inline:calc(50% - 50vw)}
-  .ts-add .ts-detail-mode{display:block;margin:8px auto 0;font-size:13px;text-transform:uppercase;letter-spacing:.045em}
-  .ts-detail-mode span{color:inherit}
-  html[lang="es"] .ts-detail-mode [lang="en"],html[lang="en"] .ts-detail-mode [lang="es"]{display:none}
-  .ts-spread.is-detail{width:min(100vw,58svh);margin:auto;aspect-ratio: .81}
-  .ts-spread.is-detail .ts-studio{inset:-18% auto -18% 0;width:217%;left:-23.1%}
-  .ts-spread.is-detail.is-right .ts-studio{left:-100.7%}
-  #spread .ts-nav{margin-top:0}
-}
+.ts-origine-still img{display:block;width:100%;height:auto}

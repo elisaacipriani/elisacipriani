@@ -7,7 +7,7 @@
   const storageKey = "elisa-cipriani-language";
   const copy = {
     es: {
-      "tre.book": "Diseñé el lookbook impreso de Origine. Después de la carta de Razan, alterné retratos, detalles del tejido y siluetas de cuerpo entero para presentar las cuatro abayas. El video muestra el ejemplar en Diriyah.",
+      "tre.book": "Diseñé el lookbook impreso de Origine. Después de la carta de Razan, alterné retratos, detalles del tejido y siluetas de cuerpo entero para presentar las cuatro abayas.",
       "tre.browse": "Hojear",
       "tre.pause": "Pausar",
       "tre.prev": "Anterior",
@@ -376,7 +376,7 @@
       "footer.rights": "© Todos los derechos reservados"
     },
     en: {
-      "tre.book": "I designed the printed lookbook for Origine. Following a letter from Razan, I paired portraits and close-ups of the fabric with full-length photographs of the four abayas. The film shows the printed copy in Diriyah.",
+      "tre.book": "I designed the printed lookbook for Origine. Following a letter from Razan, I paired portraits and close-ups of the fabric with full-length photographs of the four abayas.",
       "tre.browse": "Browse",
       "tre.pause": "Pause",
       "tre.play": "Play",
