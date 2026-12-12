@@ -66,6 +66,8 @@
     const svg=document.createElementNS(ns,'svg'),image=document.createElementNS(ns,'image');
     const [,,width,height]=frame.crop;
     svg.setAttribute('viewBox',frame.crop.join(' '));
+    svg.style.setProperty('--crop-width',width+'px');
+    svg.style.setProperty('--crop-height',height+'px');
     svg.setAttribute('preserveAspectRatio','xMidYMid '+(frame.drawing?'meet':'slice'));
     // Clip to the authored crop even when the outer viewport adds space.
     const crop=document.createElementNS(ns,'svg');
@@ -253,7 +255,7 @@
     stage.classList.toggle('paper-scan',Boolean(frame.whitePoint));
     if(frame.video)renderObjectVideo(item,stage,itemText(item));
     else stage.append(frame.crop?croppedImage(frame):slideImage(frame));
-    setFit(gallery.fit??Boolean(frame.drawing||item.id==='dargelos'||item.id==='angeles-de-mar'));
+    setFit(gallery.fit??!frame.video);
     const credit=$('#slide-credit'),copy=itemText(item);
     credit.textContent=frame.credit||item.raw?.author||copy.artworkCredit||'';
     credit.hidden=!credit.textContent;
