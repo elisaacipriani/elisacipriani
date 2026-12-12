@@ -327,6 +327,21 @@ body.viewing-slide{overflow:hidden}
 @media(max-aspect-ratio:1/1){
  .fit .slide-stage>.is-drawing{top:42%;height:auto;width:100%;max-height:66%}
 }
+#archive-object-view:has(.slide-stage[data-object="amapola"]),
+.slide-stage[data-object="amapola"] {
+  background: var(--paper);
+  color: var(--ink);
+}
+.fit .slide-stage[data-object="amapola"] > .is-drawing {
+  top: 44%;
+  width: auto;
+  height: 40%;
+  max-width: 58%;
+  max-height: 420px;
+}
+#archive-main .slide-stage[data-object="la-lluvia"] > video {
+  filter: var(--archive-photo-grade);
+}
 .fit .slide-stage img:not(.is-drawing),.fit .slide-stage svg:not(.is-drawing){background:#101010}
 #archive-main .slide-stage.paper-scan>:is(img,svg){filter:url('#archive-paper-white') grayscale(1)}
 #archive-main .slide-stage[data-object=granada] img{clip-path:inset(0 .4% 0 0)}
