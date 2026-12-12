@@ -379,7 +379,8 @@
     document.querySelectorAll('[data-archive-copy]').forEach(n=>n.textContent=t(n.dataset.archiveCopy));
     document.querySelectorAll('[data-archive-label]').forEach(n=>n.setAttribute('aria-label',t(n.dataset.archiveLabel)));
     document.querySelectorAll('[data-archive-alt]').forEach(n=>n.alt=t(n.dataset.archiveAlt));
-    $('#gallery-home').href='/?lang='+lang();
+    const galleryHome=$('#gallery-home');
+    if(galleryHome)galleryHome.href='/?lang='+lang();
     canvas.setAttribute('aria-label',t('stampLabel'));
     for(const [selector,key]of [['[data-stamp-tool=draw]','draw'],['[data-stamp-tool=move]','move'],['#archive-stamp-undo','undo'],['#archive-stamp-clear','clear']])$(selector).setAttribute('aria-label',t(key));
     renderOrigin();if(notice)status(notice);if(saving)$('#archive-save').textContent=t('saving');if(isBrowsing())renderCollection({refresh:true});schedulePaint();
@@ -422,8 +423,8 @@
   const timeline=$('#archive-collection'),stage=$('.gallery-stage');
   const track=$('.gallery-track'),alphabet=$('.gallery-index');
   const about=$('#statement');
-  $('#about').addEventListener('click',()=>about.showModal());
-  about.addEventListener('keydown',event=>event.stopPropagation());
+  $('#about')?.addEventListener('click',()=>about?.showModal());
+  about?.addEventListener('keydown',event=>event.stopPropagation());
   const previous=$('#gallery-previous'), next=$('#gallery-next');
   const galleryLetter=$('#gallery-letter'), galleryTitle=$('#gallery-title'), galleryCount=$('#gallery-count');
   let focusedPlate=letterAlphabet.indexOf('K');
