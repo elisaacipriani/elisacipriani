@@ -56,7 +56,7 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   z-index: 20;
   align-content: center;
   color: #000;
-  background: var(--paper);
+  background: transparent;
 }
 
 .archive-page-with-site-nav .archive-cover {
@@ -203,8 +203,15 @@ body.viewing-slide{overflow:hidden}
  position:fixed;inset:0;isolation:isolate;overflow:hidden;background:var(--paper);color:var(--ink);
  --bottom:max(var(--inset),env(safe-area-inset-bottom));
 }
+/* Let the paper, full-bleed photographs and intro reach the top edge.
+   Keep the text, controls and contact sheets clear of the navigation. */
 .archive-page-with-site-nav #archive-object-view {
-  top: var(--header);
+  --nav-height:var(--header);
+}
+#archive-object-view:not(.edge-print) #archive-object-display {
+  position:absolute;
+  inset:var(--nav-height,0px) 0 0;
+  height:auto;
 }
 
 #archive-object-display,.slide-stage,.slide-stage>:is(img,svg,video){
@@ -323,7 +330,7 @@ body.viewing-slide{overflow:hidden}
   clip-path: inset(0 calc(.4% + 1px) 0 0);
 }
 .archive-preview-close{left:max(calc(var(--inset) - 12px),env(safe-area-inset-left))}
-#archive-object-view .slide-control{top:max(calc(var(--inset) - 12px),env(safe-area-inset-top))}
+#archive-object-view .slide-control{top:calc(var(--nav-height,0px) + max(var(--inset) - 12px,env(safe-area-inset-top)))}
 #archive-object-view :focus-visible{outline:1px solid currentColor;outline-offset:-3px}
 #archive-object-title:focus{outline:none}
 #slide-letter,.slide-caption{position:absolute;bottom:var(--bottom)}
@@ -353,10 +360,19 @@ body.viewing-slide{overflow:hidden}
  #archive-index{--green:#008127}
 }
 
-/* Reading sheet. The surface and the punched edges scroll together. */
-#archive-object-view.reading { color:#20201f; background:#f5f5f3; }
+/* One sheet fills the viewport, including the space behind the menu. */
+#archive-object-view.reading {
+  color:#20201f;
+  background-color:#fafaf8;
+  background-image:
+    linear-gradient(93deg,rgba(38,35,27,.067),rgba(53,50,44,.013) 2.4%,transparent 6.5%),
+    radial-gradient(ellipse at 30% 6%,rgba(255,255,255,.22),transparent 67%),
+    linear-gradient(164deg,rgba(255,255,254,.86),rgba(254,254,251,.88) 45%,rgba(253,253,251,.84)),
+    url("../images/coleccion-fibra.png");
+  background-size:100% 100%,100% 100%,100% 100%,240px 240px;
+}
 #reading-page {
-  position:absolute; inset:0; overflow:auto; overscroll-behavior:contain;
+  position:absolute; inset:var(--nav-height,0px) 0 0; overflow:auto; overscroll-behavior:contain;
   font:400 clamp(16px,1.15vw,19px)/1.38 var(--archive-font);
   scrollbar-width:thin; scrollbar-color:#767674 transparent;
   cursor:pointer;
@@ -367,13 +383,6 @@ body.viewing-slide{overflow:hidden}
   position:relative;
   min-height:100%;
   padding:clamp(88px,13svh,160px) 8vw max(10svh,env(safe-area-inset-bottom)) 12vw;
-  background-color:#fafaf8;
-  background-image:
-    linear-gradient(93deg,rgba(38,35,27,.067),rgba(53,50,44,.013) 2.4%,transparent 6.5%),
-    radial-gradient(ellipse at 30% 6%,rgba(255,255,255,.22),transparent 67%),
-    linear-gradient(164deg,rgba(255,255,254,.86),rgba(254,254,251,.88) 45%,rgba(253,253,251,.84)),
-    url("../images/coleccion-fibra.png");
-  background-size:100% 100%,100% 100%,100% 100%,240px 240px;
 }
 /* Opaque black cores also work without mask compositing. Only the cut
    edge catches light, with a thin compressed fibre rim along the top. */
@@ -403,8 +412,8 @@ body.viewing-slide{overflow:hidden}
 #archive-object-view.reading #reading-page:focus-visible { outline:1px dotted #555; outline-offset:-4px; }
 .typescript{width:min(100%,65ch);margin:0 auto}
 #reading-title,.script-copy h4{
- margin:0 0 3.5em;font:inherit;text-transform:uppercase;text-decoration:underline;
- text-underline-offset:.13em;text-align:center;
+ margin:0 0 3.5em;font:inherit;text-transform:uppercase;text-decoration:none;
+ text-align:center;
 }
 .script-copy{position:relative;padding-left:6ch;overflow-wrap:anywhere}
 .script-letter{position:absolute;left:0;top:0}
@@ -450,7 +459,7 @@ body.viewing-slide{overflow:hidden}
   display: none;
   grid-template-rows: minmax(0,1fr) auto;
   gap: 4vh;
-  padding: max(68px,10svh) 6.5vw max(5.5svh,env(safe-area-inset-bottom));
+  padding: calc(var(--nav-height,0px) + max(68px,10svh)) 6.5vw max(5.5svh,env(safe-area-inset-bottom));
   background: linear-gradient(0deg,#18181644,transparent 32%),linear-gradient(100deg,rgba(16,16,16,.53),rgba(20,20,20,.33));
   color: #fff;
   cursor: pointer;
@@ -484,13 +493,13 @@ body.viewing-slide{overflow:hidden}
   white-space: nowrap;
 }
 @media(max-height:480px) {
-  #work-intro { padding-block: 46px 16px; gap: 12px; }
+  #work-intro { padding-block: calc(var(--nav-height,0px) + 46px) 16px; gap: 12px; }
   .intro-text { font-size: 17px; width: min(100%,54ch); }
 }
 @media(prefers-contrast:more) { #work-intro { background: #000a; } }
 
 
-/* Plates are sized in the space below the portfolio navigation. The same
+/* Series are sized in the space below the portfolio navigation. The same
    rules compose the smaller pages of the comparison sheet. */
 body[data-archive-view=edicion] .archive-footer { display:none }
 .edition-spread {
