@@ -8,12 +8,12 @@
   <link rel="canonical" href="https://elisacipriani.xyz/coleccion/">
   <title>ELISA CIPRIANI</title>
   <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
-  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=217">
+  <link rel="stylesheet" href="/assets/css/nire-archive.css?v=218">
   <link rel="stylesheet" href="/assets/css/nire-nav.css?v=1">
   <script src="/assets/js/language.js?v=85" defer></script>
   <script src="/assets/js/nire-community-config.js?v=1" defer></script>
   <script src="/assets/js/nire-archive-data.js?v=182" defer></script>
-  <script src="/assets/js/nire-archive.js?v=204" defer></script>
+  <script src="/assets/js/nire-archive.js?v=205" defer></script>
 </head>
 <body class="archive-page archive-page-with-site-nav" data-archive-view="home">
   <a class="archive-skip" href="#archive-main" data-archive-copy="skip">Ir a la colección</a>
@@ -32,15 +32,20 @@
   <svg class="archive-image-filters" width="0" height="0" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
     <defs>
       <filter id="archive-film-print" x="0" y="0" width="100%" height="100%" color-interpolation-filters="sRGB">
-        <feColorMatrix in="SourceGraphic" type="saturate" values="1.06" result="film-color"/>
+        <feColorMatrix in="SourceGraphic" type="saturate" values=".40" result="film-color"/>
         <feComponentTransfer in="film-color" result="film-tones">
-          <feFuncR type="table" tableValues=".016 .174 .397 .631 .832 .985"/>
-          <feFuncG type="table" tableValues=".027 .186 .413 .635 .83 .979"/>
-          <feFuncB type="table" tableValues=".024 .188 .397 .61 .803 .956"/>
+          <feFuncR type="table" tableValues=".095 .241 .427 .625 .814 .978"/>
+          <feFuncG type="table" tableValues=".12 .255 .434 .628 .808 .968"/>
+          <feFuncB type="table" tableValues=".13 .255 .419 .604 .78 .937"/>
         </feComponentTransfer>
-        <feTurbulence type="fractalNoise" baseFrequency="0.72" numOctaves="2" seed="17" stitchTiles="stitch" result="grain"/>
+        <feTurbulence type="fractalNoise" baseFrequency=".28 .84" numOctaves="2" seed="17" stitchTiles="stitch" result="grain"/>
         <feColorMatrix in="grain" type="saturate" values="0" result="monochrome-grain"/>
-        <feComponentTransfer in="monochrome-grain" result="subtle-grain"><feFuncA type="linear" slope="0.16"/></feComponentTransfer>
+        <feComponentTransfer in="monochrome-grain" result="subtle-grain">
+          <feFuncR type="linear" slope="2.3" intercept="-.65"/>
+          <feFuncG type="linear" slope="2.3" intercept="-.65"/>
+          <feFuncB type="linear" slope="2.3" intercept="-.65"/>
+          <feFuncA type="linear" slope="0" intercept=".23"/>
+        </feComponentTransfer>
         <feBlend in="film-tones" in2="subtle-grain" mode="soft-light" result="print"/>
         <feComposite in="print" in2="SourceGraphic" operator="in"/>
       </filter>
@@ -54,7 +59,16 @@
   <main id="archive-main">
     <section id="archive-cover" class="archive-cover" aria-labelledby="archive-title">
       <h1 id="archive-title" class="sr-only" data-archive-copy="indexTitle">Colección</h1>
-      <a class="archive-text-link" href="#archivo" data-archive-copy="enter">Abrir la colección</a>
+      <div class="oracle-center">
+        <button type="button" id="oracle" data-archive-label="draw">
+          <span class="oracle-field" aria-hidden="true">
+            <span class="oracle-print plate-image"></span>
+            <span class="oracle-letter">A</span>
+          </span>
+          <span class="oracle-instruction" data-archive-copy="think">Pensá en algo. Hacé clic cuando quieras.</span>
+        </button>
+        <a class="oracle-explore" href="#archivo" data-archive-copy="explore">Explorar el archivo ↗</a>
+      </div>
       <div class="archive-corner-notes">
         <p data-archive-copy="coverOracle">Una suerte de I Ching Cultural. La letra del abecedario que te toque es una manifestación de archivo entre el arte y la cultura para vos.</p>
         <p data-archive-copy="coverNote">El diseño como el espacio donde suceden la experimentación y el intercambio.</p>
@@ -65,11 +79,7 @@
       <h1 id="archive-index-title" class="sr-only" tabindex="-1" data-archive-copy="indexTitle">Colección</h1>
       <div id="archive-sheet">
         <section class="gallery-stage" data-archive-label="galleryLabel" aria-label="Galería">
-          <div class="gallery-guides" aria-hidden="true"></div>
-          <div class="archive-corner-notes">
-            <p data-archive-copy="coverOracle">Una suerte de I Ching Cultural. La letra del abecedario que te toque es una manifestación de archivo entre el arte y la cultura para vos.</p>
-            <p data-archive-copy="coverNote">El diseño como el espacio donde suceden la experimentación y el intercambio.</p>
-          </div>
+          <a class="new-draw" href="#inicio" data-archive-copy="again">Otra consulta</a>
           <nav id="archive-collection" data-archive-label="galleryRoute" aria-label="Recorrido de la colección" tabindex="0"><div class="gallery-track"></div></nav>
           <div class="gallery-zoom">
             <button type="button" id="zoom-out" data-archive-label="zoomOut">−</button>
@@ -100,7 +110,7 @@
           <div class="intro-foot">
             <div><p class="intro-title"></p><p class="intro-credit"></p></div>
             <div class="intro-action">
-              <p class="intro-letter"></p>
+              <p><span class="intro-letter"></span><span class="intro-number"></span></p>
               <button type="button" id="reveal-work" data-archive-copy="reveal">Ver imagen</button>
             </div>
           </div>
