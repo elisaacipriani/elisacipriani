@@ -9,7 +9,7 @@
     <link rel="icon" type="image/svg+xml" href="/favicon.svg?v=11">
   <link rel="stylesheet" href="/assets/css/styles.css?v=layout602">
     <link rel="stylesheet" href="/assets/css/tre-sorelle-posts.css?v=5">
-    <link rel="stylesheet" href="/assets/css/tre-sorelle-portfolio.css?v=2">
+    <link rel="stylesheet" href="/assets/css/tre-sorelle-portfolio.css?v=3">
   </head>
   <body class="tre-sorelle-project">
     <header class="site-header" aria-label="Main navigation">
@@ -200,7 +200,14 @@
           <button class="ts-toggle" data-i18n="tre.pause">Pausar</button>
         </figure>
         <div id="spread" hidden>
-          <div class="ts-spread"><img id="recto" alt=""><img id="verso" alt=""></div>
+          <div class="ts-spread">
+            <div class="ts-studio">
+              <img class="ts-binding" src="/assets/images/tre-sorelle/portfolio/lookbook-studio.webp" width="1536" height="1024" alt="">
+              <div class="ts-print ts-left"><img id="recto" alt=""></div>
+              <div class="ts-print ts-right"><img id="verso" alt=""></div>
+            </div>
+          </div>
+          <button type="button" class="ts-detail-mode" aria-pressed="false"><span lang="es">Ampliar</span><span lang="en">Enlarge</span></button>
           <div class="ts-line ts-nav"><button data-dir="-1" data-i18n="tre.prev">Anterior</button><span aria-live="polite"></span><button data-dir="1" data-i18n="tre.next">Siguiente</button></div>
         </div>
       </section>
@@ -285,7 +292,7 @@
 <img alt=""><div class="ts-line ts-nav"><button data-dir="-1" data-i18n="tre.prev">Anterior</button><span aria-live="polite"></span><button data-dir="1" data-i18n="tre.next">Siguiente</button></div></div>
     <script src="/assets/js/site.js?v=27"></script>
     <script src="/assets/js/language.js?v=85-ts1"></script>
-    <script src="/assets/js/tre-sorelle-portfolio.js?v=2"></script>
+    <script src="/assets/js/tre-sorelle-portfolio.js?v=3"></script>
   </body>
 </html>
 
