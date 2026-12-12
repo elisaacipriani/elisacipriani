@@ -22,3 +22,29 @@
     margin-inline: 0;
   }
 }
+
+.tre-sorelle-lookbook {
+  grid-column: 1 / -1;
+  justify-self: center;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: center;
+  width: min(100%, 50svh, 560px);
+  --lookbook-space: min(7svh, 64px);
+  min-height: calc(100svh - 2 * var(--lookbook-space));
+  margin: 0;
+  scroll-margin-top: var(--lookbook-space);
+  text-align: center;
+}
+
+.tre-sorelle-lookbook figcaption {
+  margin-bottom: clamp(14px, 2svh, 22px);
+  font-size: clamp(16px, 1.4vw, 22px);
+  line-height: 1.15;
+}
+
+.tre-sorelle-lookbook video {
+  display: block;
+  width: 100%;
+  height: auto;
+}
