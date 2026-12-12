@@ -233,6 +233,13 @@
     if(copy.artworkCredit)body.append(node('p','script-credit',copy.artworkCredit));
     body.prepend(node('span','script-letter',letter));
   }
+  // Keep the relief inside the visible ink, including small portrait originals.
+  function sizePrint(stage,width,height){
+    if(!(width>0&&height>0))return;
+    stage.style.setProperty('--print-ratio',String(width/height));
+    stage.style.setProperty('--print-limit',width+'px');
+    stage.classList.add('has-print');
+  }
   function renderStillFrame(frame,stage,compactDrawing){
     const media=frame.crop?croppedImage(frame):slideImage(frame);
     const applyOrientation=()=>{
@@ -243,6 +250,7 @@
       const portrait=height>width;
       stage.classList.toggle('is-portrait',portrait);
       setFit(portrait||compactDrawing);
+      if(!frame.drawing&&!frame.whitePoint)sizePrint(stage,width,height);
     };
     if(!frame.crop&&!media.complete)media.addEventListener('load',applyOrientation,{once:true});
     stage.append(media);
@@ -257,6 +265,7 @@
     stopObjectMedia();
     stage.replaceChildren();
     stage.classList.remove('is-portrait');
+    stage.classList.remove('has-print');
     $('#archive-object-view').classList.toggle('reading',onPage);
     page.hidden=!onPage;
     $('.slide-play').hidden=true;
@@ -284,6 +293,7 @@
       stage.append(pair);
     }else if(frame.video){
       renderObjectVideo(item,stage,itemText(item));
+      sizePrint(stage,frame.width,frame.height);
       setFit(false);
     }else{
       const compactDrawing=['amapola','flores-de-mama','caballito'].includes(item.id);
