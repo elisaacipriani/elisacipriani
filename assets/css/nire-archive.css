@@ -94,6 +94,49 @@ body[data-archive-view=object]:not(.archive-page-with-site-nav) .nire-header {
   width: min(62vw, 34svh, 340px);
   aspect-ratio: 1;
 }
+/* Two fixed apertures. The sheet holds three pairs per row, in alphabet order. */
+.oracle-detail {
+  position: absolute;
+  top: 50%;
+  left: calc(50% - 33.333333vw);
+  width: clamp(42px, min(5.5vw, 10svh), 140px);
+  aspect-ratio: 1;
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  overflow: hidden;
+  isolation: isolate;
+  clip-path: circle(50%);
+}
+.oracle-detail:last-child { left: calc(50% + 33.333333vw); --offset: 20%; }
+.oracle-detail::before, .oracle-detail::after {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+}
+.oracle-detail::before {
+  inset: -20%;
+  background-image: url("../images/coleccion-recortes.webp");
+  background-size: 600% 900%;
+  background-position: calc(var(--pair, 0%) + var(--offset, 0%)) var(--row, 0%);
+  filter: url("#archive-film-print");
+}
+@media (prefers-reduced-motion: no-preference) and (any-pointer: fine) {
+  .oracle-detail::before {
+    transform: translate(var(--drift-x, 0%), var(--drift-y, 0%));
+    transition: transform .28s ease-out;
+  }
+}
+.oracle-detail::after {
+  inset: 0;
+  background: url("../images/coleccion-fibra.png") center / 192px repeat;
+  opacity: .15;
+}
+@media (max-width: 800px) {
+  .oracle-detail { width: clamp(36px, 10vw, 64px); }
+}
+@media (max-height: 560px) {
+  .oracle-detail { width: 8svh; }
+}
 .oracle-letter {
   position: absolute;
   font: 400 min(41vw, 23svh, 230px)/1 var(--archive-font);

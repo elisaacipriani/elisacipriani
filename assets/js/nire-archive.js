@@ -628,20 +628,54 @@
   history.scrollRestoration='manual';
   // A draw opens one work. Closing it starts another draw.
   const cover=$('#archive-cover'),glyph=$('.oracle-letter');
-  let drawTimer,drawIndex=-1;
+  const field=$('.oracle-field');
+  let drawTimer,drawIndex=-1,inspecting=false,pressing=false;
   function shuffleLetter(){
     if(document.hidden&&drawIndex>=0)return;
     const total=letterPortals.length;
     drawIndex=drawIndex<0?Math.floor(Math.random()*total):
       (drawIndex+1+Math.floor(Math.random()*(total-1)))%total;
     glyph.textContent=letterAlphabet[drawIndex];
+    // Six columns, nine rows. CSS background positions span five and eight steps.
+    field.style.setProperty('--pair',(drawIndex%3)*40+'%');
+    field.style.setProperty('--row',Math.floor(drawIndex/3)*12.5+'%');
+  }
+  function timeDraw(){
+    clearInterval(drawTimer);
+    if(route==='home'&&!motionPreference.matches&&!inspecting&&!pressing)
+      drawTimer=setInterval(shuffleLetter,3700);
+  }
+  function centerDetails(){
+    field.style.setProperty('--drift-x','0%');
+    field.style.setProperty('--drift-y','0%');
   }
   function syncOracle(){
-    clearInterval(drawTimer);
-    if(route!=='home')return;
-    shuffleLetter();
-    if(!motionPreference.matches)drawTimer=setInterval(shuffleLetter,620);
+    inspecting=pressing=false;
+    centerDetails();
+    if(route==='home')shuffleLetter();
+    timeDraw();
   }
+  // Only the print moves, never the apertures or the letter.
+  cover.addEventListener('pointermove',e=>{
+    if(e.pointerType!=='mouse'||motionPreference.matches)return;
+    const over=!!e.target.closest('.oracle-detail');
+    if(inspecting!==over){inspecting=over;timeDraw();}
+    const drift=f=>Math.max(-12,Math.min(12,(f-.5)*23.5))+'%';
+    field.style.setProperty('--drift-x',drift(e.clientX/window.innerWidth));
+    field.style.setProperty('--drift-y',drift(e.clientY/window.innerHeight));
+  });
+  cover.addEventListener('pointerleave',()=>{
+    centerDetails();
+    if(inspecting){inspecting=false;timeDraw();}
+  });
+  // Keep the visible letter steady between pressing and releasing.
+  cover.addEventListener('pointerdown',()=>{pressing=true;timeDraw();});
+  function releaseDraw(){
+    if(pressing){pressing=false;timeDraw();}
+  }
+  window.addEventListener('pointerup',releaseDraw);
+  window.addEventListener('pointercancel',releaseDraw);
+  window.addEventListener('blur',releaseDraw);
   motionPreference.addEventListener('change',syncOracle);
   cover.addEventListener('click',event=>{
     if(route!=='home'||event.target.closest('a'))return;
