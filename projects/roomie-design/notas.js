@@ -2,11 +2,15 @@
   const section=document.querySelector('#notas');
   const grid=section.querySelector('.notas-grid');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const title=section.querySelector('h2');
+  const intro=section.querySelector('header p');
+  const spanish={title:title.textContent,intro:intro.textContent};
   function translate(){
     const en=document.documentElement.lang.startsWith('en');
-    section.querySelector('h2').textContent=en?'Roomie — Essays':'Notas de Roomie';
-    section.querySelector('.design').textContent=en?'Editorial design and image curation by Elisa Cipriani':'Diseño editorial y curaduría visual por Elisa Cipriani';
-    section.querySelector('.texts').textContent=en?'Texts by Valentina Preiti':'Textos de Valentina Preiti';
+    title.textContent=en?'Editorial Pieces':spanish.title;
+    intro.textContent=en
+      ?'This collection brings together editorial pieces created to accompany essays on the Roomie Design blog. Each one pairs a selection of images with graphic design, almost like a magazine.'
+      :spanish.intro;
   }
   translate();
   if (location.hash === '#notas') {
