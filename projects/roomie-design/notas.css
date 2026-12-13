@@ -4,16 +4,17 @@
 #notas h2,#notas p{font:400 clamp(11px,.9vw,14px)/1.24 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.018em;margin:0;text-transform:none}
 #notas h2{font-size:clamp(16px,1.35vw,22px);letter-spacing:-.04em}
 #notas p{text-align:right}
-#notas .notas-grid{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:clamp(36px,4.1vw,80px);align-items:center;justify-items:center;margin:0 auto}
+#notas .notas-window{overflow:hidden;overflow:clip;margin-inline:-4vw}
+#notas .notas-grid{transform-origin:0 0;padding-inline:4vw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:clamp(36px,4.1vw,80px);align-items:center;justify-items:center;margin:0 auto}
 #notas .notas-grid img{
   width:40.7%;height:auto;max-width:114px;display:block;min-width:0;
   user-select:none;-webkit-user-drag:none;
-  transform:scale(var(--piece-scale,1));
 }
 @media(max-width:700px){
  #notas{padding-inline:3vw}
  #notas header{margin:0 2vw 54px;display:block}
  #notas p{margin-top:12px;text-align:left;font-size:11px}
- #notas .notas-grid{grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8vw}
+ #notas .notas-window{margin-inline:-3vw}
+ #notas .notas-grid{padding-inline:3vw;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8vw}
  #notas .notas-grid img{width:43.66%}
 }

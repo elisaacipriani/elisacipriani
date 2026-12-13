@@ -26,89 +26,115 @@
   }
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
-  // Pinch changes the scale of the whole collection without reflowing the page.
-  // Keep the outer rows in view by using most of the space between thumbnails.
-  const limit=1.5;
+  const viewport=grid.parentElement;
   const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
-  let value=1, target=1, frame=0, previous=0, originX=50, originY=50;
-  let gestureBase=0, touchBase=0, startDistance=0, lastWheel=-Infinity;
+  const camera={scale:1,x:0,y:0};
+  const target={...camera};
+  let frame=0,previous=0,loading=false;
+
+  // Reserve the exact aspect ratios even when the preview is rounded to 200px.
+  const images=grid.querySelectorAll('img');
+  images.forEach(img=>{
+    img.style.aspectRatio=img.getAttribute('width')+' / '+img.getAttribute('height');
+  });
   const upgrade=new IntersectionObserver(entries=>{
-    for(const entry of entries){
-      if(!entry.isIntersecting)continue;
-      const img=entry.target;
+    for(const {target:img,isIntersecting} of entries){
+      if(!isIntersecting)continue;
       upgrade.unobserve(img);
       const full=new Image();
       full.src=img.dataset.full;
       full.decode().then(()=>{img.src=full.src}).catch(()=>{});
     }
   },{rootMargin:'100px'});
-  let loading=false;
+
+  // Interpolate the entire transform together so the focal point stays still.
   function draw(time){
     const dt=previous?Math.min(64,time-previous):16;
     previous=time;
-    value+=(target-value)*(reduced.matches?1:1-Math.exp(-dt/62));
-    if(Math.abs(target-value)<0.0006)value=target;
-    const amount=(value-1)/(limit-1);
-    const spread=1+0.04*amount;
-    grid.style.transformOrigin=originX+'% '+originY+'%';
-    grid.style.transform='scale('+spread+')';
-    grid.style.setProperty('--piece-scale',value/spread);
-    if(value===target){frame=previous=0}
+    const ease=reduced.matches?1:1-Math.exp(-dt/44);
+    for(const key of ['scale','x','y'])camera[key]+=(target[key]-camera[key])*ease;
+    const done=Math.abs(target.scale-camera.scale)<0.00005 &&
+      Math.hypot(target.x-camera.x,target.y-camera.y)<0.06;
+    if(done)Object.assign(camera,target);
+    const {scale,x,y}=camera;
+    grid.style.transform=scale===1?'':'translate('+x+'px,'+y+'px) scale('+scale+')';
+    if(done)frame=previous=0;
     else frame=requestAnimationFrame(draw);
   }
-  function setScale(scale){
-    target=clamp(scale,1,limit);
-    if(!loading && target>1.08){
-      loading=true;
-      grid.querySelectorAll('img').forEach(img=>upgrade.observe(img));
-    }
+  function move(box,scale,x,y){
+    x=clamp(x,box.width*(1-scale),0);
+    y=clamp(y,box.height*(1-scale),0);
+    if(scale===target.scale && x===target.x && y===target.y)return false;
+    Object.assign(target,{scale,x,y});
     if(!frame)frame=requestAnimationFrame(draw);
+    return true;
   }
-  function anchor(x,y){
-    if(value!==1||target!==1)return;
-    const box=grid.getBoundingClientRect();
-    originX=clamp(100*(x-box.left)/box.width,0,100);
-    originY=clamp(100*(y-box.top)/box.height,0,100);
+  function zoom(value,clientX,clientY){
+    const box=viewport.getBoundingClientRect();
+    const px=clamp(clientX-box.left,0,box.width);
+    const py=clamp(clientY-box.top,0,box.height);
+    const scale=clamp(value,1,5);
+    const ratio=scale/target.scale;
+    // Recompute the point beneath the pointer for every pinch, including at 2x+.
+    move(box,scale,px-(px-target.x)*ratio,py-(py-target.y)*ratio);
+    if(!loading && scale>1.02){
+      loading=true;
+      images.forEach(img=>upgrade.observe(img));
+    }
   }
-  // Chromium and Firefox send trackpad pinch events as Ctrl+wheel.
-  section.addEventListener('wheel',e=>{
-    if(!e.ctrlKey||e.metaKey)return;
-    e.preventDefault();
-    if(gestureBase||touchBase)return;
-    lastWheel=performance.now();
-    anchor(e.clientX,e.clientY);
+
+  let gestureBase=0,touchBase=0,startDistance=0,lastWheel=-Infinity;
+  viewport.addEventListener('wheel',e=>{
+    if(e.metaKey)return;
     const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
-    setScale(target*Math.exp(-e.deltaY*unit*0.01));
+    if(e.ctrlKey){
+      e.preventDefault();
+      if(gestureBase||touchBase)return;
+      lastWheel=performance.now();
+      zoom(target.scale*Math.exp(-e.deltaY*unit*0.01),e.clientX,e.clientY);
+    }else if(target.scale>1 && !gestureBase && !touchBase){
+      // At either edge normal page scrolling resumes.
+      if(move(viewport.getBoundingClientRect(),target.scale,
+        target.x-e.deltaX*unit,target.y-e.deltaY*unit))e.preventDefault();
+    }
   },{passive:false});
 
-  // Safari on macOS exposes a cumulative scale for each gesture.
-  section.addEventListener('gesturestart',e=>{
+  // Safari on macOS reports cumulative magnification and may omit coordinates.
+  let pointer,focus;
+  viewport.addEventListener('mousemove',e=>{pointer={x:e.clientX,y:e.clientY}});
+  viewport.addEventListener('gesturestart',e=>{
     e.preventDefault();
     if(touchBase||performance.now()-lastWheel<120)return;
-    anchor(e.clientX,e.clientY);
-    gestureBase=target;
+    focus=pointer||{x:e.clientX,y:e.clientY};
+    gestureBase=target.scale;
   },{passive:false});
-  section.addEventListener('gesturechange',e=>{
+  viewport.addEventListener('gesturechange',e=>{
     e.preventDefault();
-    if(gestureBase && e.scale>0)setScale(gestureBase*e.scale);
+    if(gestureBase && e.scale>0)zoom(gestureBase*e.scale,focus.x,focus.y);
   },{passive:false});
-  section.addEventListener('gestureend',()=>{gestureBase=0});
+  viewport.addEventListener('gestureend',()=>{gestureBase=0});
 
   const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
-  section.addEventListener('touchstart',e=>{
+  viewport.addEventListener('touchstart',e=>{
     if(e.touches.length!==2||gestureBase)return;
-    const [a,b]=e.touches;
-    anchor((a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);
-    startDistance=distance(a,b);
-    if(startDistance)touchBase=target;
+    startDistance=distance(...e.touches);
+    if(startDistance)touchBase=target.scale;
   },{passive:true});
-  section.addEventListener('touchmove',e=>{
+  viewport.addEventListener('touchmove',e=>{
     if(!touchBase||e.touches.length!==2)return;
     if(e.cancelable)e.preventDefault();
-    setScale(touchBase*distance(...e.touches)/startDistance);
+    const [a,b]=e.touches;
+    zoom(touchBase*distance(a,b)/startDistance,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);
   },{passive:false});
   function release(){touchBase=gestureBase=0}
-  section.addEventListener('touchend',release);
-  section.addEventListener('touchcancel',release);
+  viewport.addEventListener('touchend',release);
+  viewport.addEventListener('touchcancel',release);
   window.addEventListener('blur',release);
+  let width=viewport.clientWidth;
+  new ResizeObserver(()=>{
+    if(viewport.clientWidth===width)return;
+    width=viewport.clientWidth;
+    release();
+    move(viewport.getBoundingClientRect(),1,0,0);
+  }).observe(viewport);
 })();
