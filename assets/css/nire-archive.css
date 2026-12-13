@@ -549,6 +549,21 @@ button.edition-plate.opens-reading { cursor:pointer }
   min-width:0;
   aspect-ratio:var(--ratio);
 }
+/* TRANSOCEANIC keeps each scan's own proportions and paper boundary. */
+.edition-spread.sequence .edition-plate {
+  --ratio: .9044;
+  width:min(86cqw,calc(69cqh * var(--ratio)));
+  height:min(69cqh,calc(86cqw / var(--ratio)));
+  transform:translateY(-2cqh);
+}
+.edition-spread.sequence .edition-caption {
+  left:50%;
+  bottom:5.2cqh;
+  width:max-content;
+  max-width:85%;
+  transform:translateX(-50%);
+  text-align:center;
+}
 .solo .edition-plate { width:100%; height:100% }
 .edition-plate > :is(img,video,svg) {
   display:block;
@@ -616,7 +631,7 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 .edition-spread[data-letter=D] { --caption-top:69% }
 .edition-spread[data-letter=J] { --caption-top:71% }
 .edition-spread[data-letter=F],.edition-spread[data-letter=I],.edition-spread[data-letter=P] { --caption-top:81% }
-.edition-spread[data-letter=M],.edition-spread[data-letter=N],.edition-spread[data-letter=V] { --caption-top:84% }
+.edition-spread[data-letter=M],.edition-spread[data-letter=V] { --caption-top:84% }
 .edition-spread[data-letter=S] { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
   color:white;
@@ -641,18 +656,17 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   .showing-edition .edition-row {
     --unit:min(max(var(--ideal),23cqh),calc(var(--cap) / var(--peak)));
   }
-  .showing-edition .edition-spread[data-letter=N] .edition-row { --unit:13cqh }
   .showing-edition .edition-scroll { scroll-snap-type:x proximity }
   .showing-edition .edition-plate { scroll-snap-align:center }
   .showing-edition .edition-sheet { padding-inline:4cqw }
   .showing-edition .series .edition-caption { top:82%; }
-  .showing-edition .series:is([data-letter=N],[data-letter=M],[data-letter=V]) .edition-caption { top:84% }
+  .showing-edition .series:is([data-letter=M],[data-letter=V]) .edition-caption { top:84% }
   .showing-edition .series[data-letter=S] .edition-caption { top:67% }
   .showing-edition .edition-row, .showing-edition .edition-sheet { gap:1.6cqw }
 }
 @media(max-height:470px) {
   .edition-caption { font-size:10px; gap:2px; max-width:80%; }
-  .edition-spread:is([data-letter=N],[data-letter=M],[data-letter=V]) .edition-caption { top:83% }
+  .edition-spread:is([data-letter=M],[data-letter=V]) .edition-caption { top:83% }
 }
 /* The comparison view has its own address. It never interrupts a draw. */
 #edition-index {

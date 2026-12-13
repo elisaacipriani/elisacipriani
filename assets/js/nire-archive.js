@@ -220,7 +220,7 @@
     K:{focus:'48% 57%'},
     L:{rows:[[0,1,2,3,4]],width:94,cap:48,scale:{0:1.75}},
     M:{rows:[[0,1,2],[3,4,5,6]],width:71,cap:29},
-    N:{rows:Array.from({length:4},(_,row)=>Array.from({length:7},(_,col)=>row*7+col)),width:86,cap:15},
+    N:{sequence:true},
     Ñ:{focus:'53% 53%'},
     O:{focus:'54% 48%'},
     P:{rows:[[1,0,2]],width:86,cap:54,scale:{0:1.45}},
@@ -266,6 +266,10 @@
       if(read)plate.classList.add('opens-reading');
       plate.setAttribute('aria-label',[read&&t('readPage'),frame.alt,frame.credit].filter(Boolean).join(' · '));
       plate.addEventListener('click',()=>{
+        if(objectSequence?.step){
+          openReading();
+          return;
+        }
         gallery.origin=i;
         if(read){
           openReading(i);
@@ -290,16 +294,107 @@
     }
     return plate;
   }
+  // Show a single print at a time. Keep the same button in focus as the
+  // image changes, and wait for the next file before removing this one.
+  function mountSequence(spread,item,frames,sample){
+    const state=sample?null:gallery;
+    let current=state?.origin??0;
+    const plate=editionPlate(frames[current],current,sample,false);
+    spread.append(plate);
+    const size=(frame,img)=>{
+      const ratio=ratioFor(frame)||img.naturalWidth/img.naturalHeight;
+      if(ratio>0)plate.style.setProperty('--ratio',String(ratio));
+    };
+    const first=plate.querySelector('img');
+    let loading=first&&!first.complete;
+    if(loading){
+      const ready=()=>{
+        loading=false;
+        if(first.parentElement!==plate||disposed)return;
+        size(frames[current],first);
+        if(!sample)sync();
+      };
+      first.addEventListener('load',ready,{once:true});
+      first.addEventListener('error',ready,{once:true});
+    }else size(frames[current],first);
+    if(sample)return;
+
+    const play=$('.slide-play');
+    play.hidden=false;
+    let timer,disposed=false,pending=0;
+    state.paused??=motionPreference.matches;
+    const active=()=>!disposed&&gallery===state&&state.intro===false&&!document.hidden&&isBrowsing();
+    const wrap=n=>(n+frames.length)%frames.length;
+    const cache=new Map();
+    function prepare(i){
+      if(!cache.has(i)){
+        const frame=frames[i],img=slideImage(frame);
+        const ready=img.decode?img.decode().then(()=>img,()=>null):new Promise(resolve=>{
+          if(img.complete)resolve(img.naturalWidth?img:null);
+          else{
+            img.onload=()=>resolve(img);
+            img.onerror=()=>resolve(null);
+          }
+        });
+        cache.set(i,ready);
+      }
+      return cache.get(i);
+    }
+    function sync(){
+      clearTimeout(timer);
+      pending++;
+      if(disposed)return;
+      play.textContent=state.paused?'▷':'Ⅱ';
+      play.setAttribute('aria-label',lang()==='es'
+        ?(state.paused?'Reproducir secuencia':'Pausar secuencia')
+        :(state.paused?'Play sequence':'Pause sequence'));
+      if(!active()||state.paused)return;
+      prepare(wrap(current+1));
+      prepare(wrap(current+2));
+      if(loading)return;
+      timer=setTimeout(()=>advance(1),item.sequenceInterval);
+    }
+    async function advance(delta){
+      clearTimeout(timer);
+      const ticket=++pending;
+      for(let n=1;n<frames.length;n++){
+        const i=wrap(current+n*delta),img=await prepare(i);
+        if(ticket!==pending||!active())return;
+        if(!img)continue;
+        const frame=frames[i],media=frame.crop?croppedImage(frame):img;
+        if(frame.whitePoint)media.style.filter=scanFilter(frame,i);
+        size(frame,img);
+        plate.replaceChildren(media);
+        plate.dataset.number=String(i);
+        plate.setAttribute('aria-label',t('readPage')+' · '+frame.alt);
+        state.origin=current=i;
+        sync();
+        return;
+      }
+      state.paused=true;
+      sync();
+    }
+    play.onclick=()=>{state.paused=!state.paused;sync();};
+    objectSequence={
+      sync,
+      step(delta){state.paused=true;sync();advance(delta);},
+      motionChanged(){if(motionPreference.matches)state.paused=true;sync();},
+      destroy(){disposed=true;pending++;clearTimeout(timer);play.onclick=null;cache.clear();}
+    };
+  }
+
   function makeSpread(item,frames,sample=false){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const spread=node('div','edition-spread '+(single?'solo':'series'));
+    const spread=node('div','edition-spread '+(layout.sequence?'sequence':single?'solo':'series'));
     spread.dataset.letter=letter;
-    if(single){
+    if(layout.sequence){
+      mountSequence(spread,item,frames,sample);
+    }else if(single){
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,sample,true));
     }else{
       const scroll=node('div','edition-scroll'),sheet=node('div','edition-sheet');
-      const gap=letter==='N' ? .4 : letter==='S' ? 1 : .65;
+      const gap=letter==='S' ? 1 : .65;
       spread.style.setProperty('--gutter',gap+'cqw');
       for(const indices of layout.rows){
         const row=node('div','edition-row');
@@ -550,7 +645,7 @@
     const offset=item.id==='liquenes'?1:0;
     const first=hasSpread&&!params.has('foto')?-1:
       (entryFrame+offset<frames.length?entryFrame+offset:0);
-    gallery={item,frames,stage,reading,hasSpread,review,index:0,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
+    gallery={item,frames,stage,reading,hasSpread,review,index:0,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
@@ -758,6 +853,7 @@
     if(gallery&&!gallery.intro&&(gallery.reading||gallery.frames.length>1)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();
       const delta=e.key==='ArrowLeft'?-1:1;
+      if(objectSequence?.step){objectSequence.step(delta);return;}
       if(gallery.index===-1){
         const choices=Array.from(gallery.stage.querySelectorAll('.edition-plate'));
         const current=choices.indexOf(document.activeElement);
