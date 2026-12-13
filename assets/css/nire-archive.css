@@ -914,7 +914,22 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   max-width:90%;
   text-align:center;
 }
-.edition-page.series .edition-scroll { top:50% }
+/* Let even a short scroll reveal the photographs directly below the cover. */
+.edition-pages[data-letter=V] {
+  scroll-snap-type:none;
+  justify-items:stretch;
+}
+.edition-pages[data-letter=V] > .edition-page { width:100% }
+.edition-pages[data-letter=V] > .series {
+  display:block;
+  height:auto;
+  padding-bottom:18cqh;
+}
+.edition-pages[data-letter=V] .edition-scroll {
+  position:static;
+  transform:none;
+  width:100%;
+}
 .edition-spread:is([data-letter=M],[data-letter=S]) { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
   color:white;
