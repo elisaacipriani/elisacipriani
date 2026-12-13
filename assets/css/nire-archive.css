@@ -589,6 +589,22 @@ button.edition-plate.opens-reading { cursor:pointer }
   object-fit:cover;
   object-position:var(--focus);
 }
+/* Varo's vertical painting sits at the centre of the viewport.
+   Match the paper overlay to the exact proportions of the original. */
+.solo[data-letter=R] .edition-plate {
+  width:min(46cqw,calc(42cqh * 800 / 1189),260px);
+  height:auto;
+  aspect-ratio:800 / 1189;
+}
+.solo[data-letter=R] .edition-plate > img {
+  position:absolute;
+  inset:0;
+  object-fit:contain;
+}
+.in-edition.edge-print .edition-spread[data-letter=R] .edition-caption {
+  color:var(--ink);
+  text-shadow:none;
+}
 /* Keep the last damaged pixel of the animation off the page. */
 .solo[data-letter=B] .edition-plate > img { width:100.8%; max-width:none }
 .edition-plate.study {

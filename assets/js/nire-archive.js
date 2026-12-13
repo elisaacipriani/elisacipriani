@@ -680,7 +680,7 @@
     const offset=item.id==='liquenes'?1:0;
     // Existing foto links refer to the original file order.
     const requested=editions[letterForItem(item)]?.order?.indexOf(entryFrame)??(entryFrame+offset);
-    const first=hasSpread&&!params.has('foto')?-1:(frames[requested]?requested:0);
+    const first=hasSpread&&(!params.has('foto')||item.id==='remedios-varo')?-1:(frames[requested]?requested:0);
     gallery={item,frames,stage,reading,hasSpread,review,index:0,inSequence:previous?.inSequence,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
