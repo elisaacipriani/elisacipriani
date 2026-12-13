@@ -211,7 +211,8 @@
     B:{focus:'50% 40%'},
     C:{focus:'50% 50%'},
     D:{rows:[[0,1,2,3,4,5,6,7,8]],width:96,cap:38},
-    E:{rows:[[0,1,2,3,4,5,6,7,8]],width:94,cap:36,scale:{0:1.55,2:1.18,3:1.18}},
+    // Calder's earrings, then two rows of archival photographs.
+    E:{calder:true,order:[0,2,3,4,5,1,6,7,8]},
     F:{rows:[[0,1,2,3]],width:85,cap:51,scale:{0:1.2}},
     G:{focus:'50% 67%'},
     H:{focus:'52% 62%'},
@@ -238,7 +239,8 @@
   function editionFrames(item){
     const frames=framesFor(item);
     if(item.id==='liquenes')frames.unshift({...frames[0],diptych:true});
-    return frames;
+    const order=editions[letterForItem(item)]?.order;
+    return order?order.map(i=>frames[i]):frames;
   }
   // Simultaneously displayed scans must not share a mutable white point.
   function scanFilter(frame,index){
@@ -385,9 +387,20 @@
 
   function makeSpread(item,frames,sample=false){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const spread=node('div','edition-spread '+(layout.sequence?'sequence':single?'solo':'series'));
+    const spread=node('div','edition-spread '+(layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series'));
     spread.dataset.letter=letter;
-    if(layout.sequence){
+    let captionParent=spread;
+    if(layout.calder){
+      const pair=node('div','calder-layout'),lead=node('div','calder-lead'),archive=node('div','calder-archive');
+      for(const [i,frame] of frames.entries()){
+        const plate=editionPlate(frame,i,sample,false);
+        plate.style.setProperty('--ratio',String(ratioFor(frame)));
+        (i===0?lead:archive).append(plate);
+      }
+      pair.append(lead,archive);
+      spread.append(pair);
+      captionParent=lead;
+    }else if(layout.sequence){
       mountSequence(spread,item,frames,sample);
     }else if(single){
       spread.style.setProperty('--focus',layout.focus);
@@ -440,7 +453,7 @@
         caption.setAttribute('aria-label',t('readPage')+' · '+copy.title);
         caption.addEventListener('click',()=>openReading());
       }
-      spread.append(caption);
+      captionParent.append(caption);
     }
     return spread;
   }
@@ -643,8 +656,9 @@
     const review=params.get('vista')==='edicion';
     const startOnPaper=reading&&params.get('vista')==='lectura';
     const offset=item.id==='liquenes'?1:0;
-    const first=hasSpread&&!params.has('foto')?-1:
-      (entryFrame+offset<frames.length?entryFrame+offset:0);
+    // Existing foto links refer to the original file order.
+    const requested=editions[letterForItem(item)]?.order?.indexOf(entryFrame)??(entryFrame+offset);
+    const first=hasSpread&&!params.has('foto')?-1:(frames[requested]?requested:0);
     gallery={item,frames,stage,reading,hasSpread,review,index:0,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
