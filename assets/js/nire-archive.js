@@ -22,7 +22,7 @@
   const origin=window.NireCommunityConfig?.apiOrigin?.replace(/\/$/,'');
   const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),endpoint=origin?origin+'/api/nire/archive':local?'/api/nire/archive':null;
   let route='home',selected=null,pendingSelection=null,cursor=0,loading=false,loadFailed=false,notice='',entryLetter='',entryFrame=0;
-  let objectSequence=null,photoObserver=null;
+  let objectSequence=null;
   const letterPortals=[
     ['A','amapola'],['B','granada'],['C','caballito'],
     ['D','dargelos'],['E','earrings-peggy-guggenheim'],
@@ -53,7 +53,6 @@
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
   function stopObjectMedia(){
     objectSequence?.destroy();objectSequence=null;
-    photoObserver?.disconnect();photoObserver=null;
   }
   function paperChannelTable(whitePoint){
     // Normalize the paper color, then roll off highlights before the channel clips.
@@ -79,8 +78,7 @@
     crop.setAttribute('overflow','hidden');
     svg.setAttribute('role','img');svg.setAttribute('aria-label',frame.alt);
     if(frame.drawing)svg.classList.add('is-drawing');
-    if(frame.deferred)image.dataset.src=frame.image;
-    else image.setAttribute('href',frame.image);
+    image.setAttribute('href',frame.image);
     image.setAttribute('width',frame.width);image.setAttribute('height',frame.height);
     if(frame.transform)image.setAttribute('transform',frame.transform);
     crop.append(image);svg.append(crop);
@@ -193,7 +191,7 @@
     stage.classList.add('has-print');
   }
   function renderStillFrame(frame,stage,compactDrawing){
-    const media=frame.crop?croppedImage(frame):slideImage(frame);
+    const media=frame.flower?flowerImage(frame):frame.crop?croppedImage(frame):slideImage(frame);
     const applyOrientation=()=>{
       if(media.parentElement!==stage||stage!==gallery?.stage)return;
       const [width,height]=frame.crop
@@ -214,7 +212,7 @@
     A:{focus:'50% 48%'},
     B:{focus:'50% 40%'},
     C:{focus:'50% 50%'},
-    D:{sequence:true,cover:8,interval:850},
+    D:{pages:true,cover:8,interval:850},
     // Calder's earrings, then two rows of archival photographs.
     E:{calder:true,order:[0,2,3,4,5,1,6,7,8]},
     F:{order:[1,2,3],rows:[[0,1,2]],width:88,cap:48},
@@ -243,7 +241,9 @@
   function editionFrames(item){
     const frames=framesFor(item);
     if(item.id==='liquenes')frames.unshift({...frames[0],diptych:true});
-    const order=editions[letterForItem(item)]?.order;
+    const layout=editions[letterForItem(item)];
+    if(layout?.flowers)frames.forEach(frame=>{frame.flower=true;});
+    const order=layout?.order;
     return order?order.map(i=>frames[i]):frames;
   }
   // Simultaneously displayed scans must not share a mutable white point.
@@ -264,20 +264,19 @@
     if(frame.width&&frame.height)return frame.width/frame.height;
     return null;
   }
-  function editionPlate(frame,i,sample,single,onSelect){
+  function editionPlate(frame,i,sample,single){
     const plate=node(sample?'span':'button','edition-plate');
     if(!sample){
       plate.type='button';
-      const read=gallery.reading&&!onSelect;
+      const read=gallery.reading;
       if(read)plate.classList.add('opens-reading');
       plate.setAttribute('aria-label',[read&&t('readPage'),frame.alt,frame.credit].filter(Boolean).join(' · '));
       plate.addEventListener('click',()=>{
-        if(onSelect){onSelect();return;}
+        gallery.origin=Number(plate.dataset.number);
         if(objectSequence?.step){
           openReading();
           return;
         }
-        gallery.origin=i;
         if(read){
           openReading(i);
           return;
@@ -291,6 +290,8 @@
     if(frame.diptych){
       plate.classList.add('study');
       for(const crop of lichenCrops)plate.append(lichenDetail(frame,crop));
+    }else if(frame.flower){
+      plate.append(flowerImage(frame,i===0));
     }else if(frame.video&&!sample){
       renderObjectVideo(gallery.item,plate,itemText(gallery.item));
     }else{
@@ -303,9 +304,9 @@
   }
   // Show a single print at a time. Keep the same button in focus as the
   // image changes, and wait for the next file before removing this one.
-  function mountSequence(spread,frames,sample,interval){
+  function mountSequence(spread,frames,sample,interval,scrollRoot=null){
     const state=sample?null:gallery;
-    let current=state?.origin??0;
+    let current=state?.sequenceIndex??0,disposed=false;
     const plate=editionPlate(frames[current],current,sample,false);
     spread.append(plate);
     const size=(frame,img)=>{
@@ -327,10 +328,17 @@
     if(sample)return;
 
     const play=$('.slide-play');
-    play.hidden=false;
-    let timer,disposed=false,pending=0;
+    let timer,observer,pending=0,inView=!scrollRoot;
+    if(scrollRoot){
+      observer=new IntersectionObserver(([entry])=>{
+        if(disposed)return;
+        inView=entry.isIntersecting&&entry.intersectionRatio>=.5;
+        sync();
+      },{root:scrollRoot,threshold:.5});
+      observer.observe(spread);
+    }
     state.paused??=motionPreference.matches;
-    const active=()=>!disposed&&gallery===state&&state.intro===false&&!document.hidden&&isBrowsing();
+    const active=()=>inView&&!disposed&&gallery===state&&state.intro===false&&!document.hidden&&isBrowsing();
     const wrap=n=>(n+frames.length)%frames.length;
     const cache=new Map();
     function prepare(i){
@@ -351,6 +359,7 @@
       clearTimeout(timer);
       pending++;
       if(disposed)return;
+      play.hidden=!inView;
       play.textContent=state.paused?'▷':'Ⅱ';
       play.setAttribute('aria-label',lang()==='es'
         ?(state.paused?'Reproducir secuencia':'Pausar secuencia')
@@ -374,7 +383,7 @@
         plate.replaceChildren(media);
         plate.dataset.number=String(i);
         plate.setAttribute('aria-label',t('readPage')+' · '+frame.alt);
-        state.origin=current=i;
+        state.sequenceIndex=current=i;
         sync();
         return;
       }
@@ -384,35 +393,45 @@
     play.onclick=()=>{state.paused=!state.paused;sync();};
     objectSequence={
       sync,
-      step(delta){state.paused=true;sync();advance(delta);},
+      step(delta){if(!inView)return false;state.paused=true;sync();advance(delta);return true;},
       motionChanged(){if(motionPreference.matches)state.paused=true;sync();},
-      destroy(){disposed=true;pending++;clearTimeout(timer);play.onclick=null;cache.clear();}
+      destroy(){disposed=true;observer?.disconnect();pending++;clearTimeout(timer);play.onclick=null;cache.clear();}
     };
   }
 
+  // Render the original files directly. Position each source inside its crop
+  // in image coordinates, including the quarter-turn on the first sheet.
+  function flowerImage(frame,eager=true){
+    const viewport=node('span','flower-image'+(frame.drawing?' is-drawing':''));
+    const crop=node('span','flower-crop'),img=node('img');
+    const [x,y,w,h]=frame.crop;
+    crop.style.setProperty('--ratio',String(w/h));
+    img.alt=frame.alt;
+    img.draggable=false;
+    img.loading=eager?'eager':'lazy';
+    if(eager)img.fetchPriority='high';
+    img.style.width=100*frame.width/w+'%';
+    img.style.height=100*frame.height/h+'%';
+    img.style.left=-100*x/w+'%';
+    img.style.top=100*((frame.transform?frame.width:0)-y)/h+'%';
+    if(frame.transform)img.style.transform='rotate(-90deg)';
+    if(frame.drawing)img.addEventListener('error',()=>{
+      img.src=frame.image.replace(/\.png$/,'.jpg');
+    },{once:true});
+    img.src=frame.image;
+    crop.append(img);viewport.append(crop);
+    return viewport;
+  }
   function flowerPages(spread,frames,sample){
-    // Only the first photograph is visible in the collection overview.
     const last=node('div','edition-page flower-drawings');
     const row=node('div','flower-row');
-    if(!sample){
-      photoObserver=new IntersectionObserver((entries,observer)=>{
-        for(const {target,isIntersecting} of entries){
-          if(!isIntersecting)continue;
-          const image=target.querySelector('image');
-          image.setAttribute('href',image.dataset.src);
-          observer.unobserve(target);
-        }
-      },{root:spread,rootMargin:'100% 0px'});
-    }
     for(const [i,frame] of frames.entries()){
-      if(frame.drawing){
-        row.append(editionPlate(frame,i,sample,false));
-      }else{
+      const plate=editionPlate(frame,i,sample,!frame.drawing);
+      if(frame.drawing)row.append(plate);
+      else{
         const page=node('div','edition-page flower-photo');
-        const plate=editionPlate(i?{...frame,deferred:true}:frame,i,sample,true);
         page.append(plate);
         spread.append(page);
-        if(i&&!sample)photoObserver.observe(plate);
       }
     }
     last.append(row);
@@ -428,6 +447,18 @@
     let captionParent=spread,referenceParent;
     if(layout.flowers){
       captionParent=flowerPages(spread,frames,sample);
+    }else if(layout.cover!=null){
+      const first=node('div','edition-page sequence sequence-cover');
+      const cover=editionPlate(frames[layout.cover],layout.cover,sample,false);
+      cover.style.setProperty('--ratio',String(ratioFor(frames[layout.cover])));
+      first.append(cover);
+      spread.append(first);
+      captionParent=first;
+      if(!sample){
+        const second=node('div','edition-page sequence');
+        spread.append(second);
+        mountSequence(second,frames.slice(0,layout.cover),false,layout.interval,spread);
+      }
     }else if(layout.pages){
       const first=node('div','edition-page'),second=node('div','edition-page');
       const photos=node('div',layout.references?'reference-photos':'lichen-photos');
@@ -450,23 +481,8 @@
       pair.append(lead,archive);
       spread.append(pair);
       captionParent=lead;
-    }else if(layout.cover!=null&&(sample||!gallery.inSequence)){
-      // The final composition stands alone. Only the preceding pages loop.
-      const frame=frames[layout.cover];
-      const cover=editionPlate(frame,layout.cover,sample,false,startSequence);
-      cover.style.setProperty('--ratio',String(ratioFor(frame)));
-      if(!sample){
-        gallery.preload=new Image();
-        gallery.preload.fetchPriority='low';
-        gallery.preload.src=frames[0].image;
-        const action=lang()==='es'?'Ver secuencia':'View sequence';
-        cover.setAttribute('aria-label',action+' · '+frame.alt);
-      }
-      spread.classList.add('sequence-cover');
-      spread.append(cover);
     }else if(layout.sequence){
-      const pages=layout.cover==null?frames:frames.slice(0,layout.cover);
-      mountSequence(spread,pages,sample,layout.interval??item.sequenceInterval);
+      mountSequence(spread,frames,sample,item.sequenceInterval);
     }else if(single){
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,sample,true));
@@ -533,7 +549,7 @@
     const view=$('#archive-object-view');
     view.classList.remove('reading','fit');
     view.classList.add('in-edition');
-    $('.archive-preview-close').setAttribute('aria-label',t(gallery.inSequence?'firstFrame':gallery.review?'backEdition':'backArchive'));
+    $('.archive-preview-close').setAttribute('aria-label',t(gallery.review?'backEdition':'backArchive'));
     view.classList.toggle('edge-print',item.id==='flores-de-mama'||(frames.length===1&&!frames[0].drawing));
     $('#reading-page').hidden=true;
     $('#archive-object-display').hidden=false;
@@ -554,11 +570,6 @@
       },{passive:false});
     }
     objectSequence?.sync();
-  }
-  function startSequence(){
-    gallery.inSequence=true;
-    gallery.origin=0;
-    returnToSpread();
   }
   function returnToSpread(){
     const origin=gallery.origin??0;
@@ -734,7 +745,7 @@
     // Existing foto links refer to the original file order.
     const requested=editions[letterForItem(item)]?.order?.indexOf(entryFrame)??(entryFrame+offset);
     const first=hasSpread&&(!params.has('foto')||item.id==='remedios-varo')?-1:(frames[requested]?requested:0);
-    gallery={item,frames,stage,reading,hasSpread,review,index:0,inSequence:previous?.inSequence,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,pageScroll:previous?.pageScroll,readingPhoto:previous?.readingPhoto};
+    gallery={item,frames,stage,reading,hasSpread,review,index:0,sequenceIndex:previous?.sequenceIndex,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,pageScroll:previous?.pageScroll,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
@@ -922,11 +933,6 @@
     if(gallery?.hasSpread&&!gallery.intro&&gallery.index!==-1){
       returnToSpread();return;
     }
-    if(gallery?.inSequence){
-      gallery.inSequence=false;
-      gallery.origin=undefined;
-      returnToSpread();return;
-    }
     if((history.state?.fromOracle||history.state?.fromEdition)&&history.length>1){
       history.back();
     }else{
@@ -947,9 +953,8 @@
     if(gallery&&!gallery.intro&&(gallery.reading||gallery.frames.length>1)&&!e.altKey&&!e.ctrlKey&&!e.metaKey&&['ArrowLeft','ArrowRight'].includes(e.key)){
       e.preventDefault();
       const delta=e.key==='ArrowLeft'?-1:1;
-      if(objectSequence?.step){objectSequence.step(delta);return;}
+      if(objectSequence?.step?.(delta))return;
       if(gallery.index===-1){
-        if(delta>0&&gallery.stage.querySelector('.sequence-cover')){startSequence();return;}
         const choices=Array.from(gallery.stage.querySelectorAll('.edition-plate'));
         const current=choices.indexOf(document.activeElement);
         const index=current<0?(delta>0?0:choices.length-1):(current+delta+choices.length)%choices.length;

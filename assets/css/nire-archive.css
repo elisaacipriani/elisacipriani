@@ -291,15 +291,15 @@ body.viewing-slide{overflow:hidden}
   max-height: min(420px, var(--crop-height, 420px));
 }
 /* The five paper records in J share the smaller drawing layout.
-   Bound the filtered SVG, grain and blur to the crop itself, without letterboxing. */
-.fit .slide-stage.has-print[data-object="flores-de-mama"] > svg,
+   Bound the image, grain and blur to the crop itself, without letterboxing. */
+.fit .slide-stage.has-print[data-object="flores-de-mama"] > .flower-image,
 .fit .slide-stage.has-print[data-object="flores-de-mama"]::before,
 .fit .slide-stage.has-print[data-object="flores-de-mama"]::after {
   width: min(58cqw, calc(min(40cqh, 420px) * var(--print-ratio)), var(--print-limit));
   height: auto;
   aspect-ratio: var(--print-ratio);
 }
-.fit .slide-stage.has-print[data-object="flores-de-mama"] > svg {
+.fit .slide-stage.has-print[data-object="flores-de-mama"] > .flower-image {
   background: transparent;
 }
 .fit .slide-stage.is-portrait > :is(img,svg) {
@@ -548,14 +548,14 @@ button.edition-plate.opens-reading { cursor:pointer }
   min-width:0;
   aspect-ratio:var(--ratio);
 }
-/* TRANSOCEANIC keeps each scan's own proportions and paper boundary. */
-.edition-spread.sequence .edition-plate {
+/* Keep the paper boundary aligned with the current frame. */
+.sequence .edition-plate {
   --ratio: .9044;
   width:min(86cqw,calc(69cqh * var(--ratio)));
   height:min(69cqh,calc(86cqw / var(--ratio)));
   transform:translateY(-2cqh);
 }
-.edition-spread.sequence .edition-caption {
+.sequence .edition-caption {
   left:50%;
   bottom:5.2cqh;
   width:max-content;
@@ -762,14 +762,14 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   .calder-archive { width:min(87cqw,43cqh); gap:min(1.2cqw,.8cqh) }
   .calder .edition-caption { left:50%; transform:translateX(-50%); text-align:center }
 }
-/* Keep the entire Dargelos print visible before opening the eight-page loop. */
-.edition-spread.sequence-cover .edition-plate {
+/* Dargelos opens on the full composition. The sequence occupies page two. */
+.edition-page.sequence-cover .edition-plate {
   width:min(94cqw,calc(87cqh * var(--ratio)));
   height:min(87cqh,calc(94cqw / var(--ratio)));
   cursor:pointer;
 }
 .sequence.sequence-cover .edition-caption { bottom:2cqh }
-.sequence[data-letter=D] .edition-plate::after { opacity:.1 }
+.edition-pages[data-letter=D] .edition-plate::after { opacity:.1 }
 
 /* Original ink drawings sit on unprinted white space. */
 .fit .slide-stage[data-object="amapola"] > .is-drawing,
@@ -785,7 +785,43 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 /* Las flores de mamá: one paper record per screen, then a single row of ink drawings. */
 .flower-photo { grid-template:minmax(0,1fr) / minmax(0,1fr) }
 .flower-photo .edition-plate { width:100%; height:100% }
-.flower-photo .edition-plate > svg { position:absolute; inset:0 }
+.flower-image {
+  position:relative;
+  display:block;
+  width:100%;
+  height:100%;
+  overflow:hidden;
+  pointer-events:none;
+  container-type:size;
+}
+.flower-crop {
+  display:block;
+  position:absolute;
+  top:50%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:max(100cqw,calc(100cqh * var(--ratio)));
+  aspect-ratio:var(--ratio);
+  overflow:hidden;
+}
+.flower-image.is-drawing .flower-crop { width:min(100cqw,calc(100cqh * var(--ratio))) }
+.flower-crop > img {
+  position:absolute;
+  max-width:none;
+  max-height:none;
+  transform-origin:0 0;
+  background:transparent;
+}
+.flower-image:not(.is-drawing) img { filter:saturate(.46) contrast(.99) }
+.slide-stage[data-object="flores-de-mama"] > .flower-image {
+  position:absolute;
+  top:44%;
+  left:50%;
+  transform:translate(-50%,-50%);
+}
+@media(max-aspect-ratio:1/1){
+  .slide-stage[data-object="flores-de-mama"] > .flower-image { top:42% }
+}
 .flower-row {
   display:grid;
   grid-template-columns:1fr 1fr 1fr 1fr 2fr;
@@ -800,7 +836,6 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 }
 .flower-row .line-art:nth-child(2) { height:min(15cqw,16cqh,134px) }
 .flower-row .line-art:nth-child(4) { height:min(18cqw,20cqh,166px) }
-.flower-row .line-art > svg { background:transparent }
 .in-edition.edge-print .flower-drawings .edition-caption {
   inset:auto auto 10cqh 50%;
   transform:translateX(-50%);
