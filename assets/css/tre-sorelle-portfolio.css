@@ -34,10 +34,15 @@
 .ts-narrow .ts-detail :is(small,span){font-size:3.8cqw;margin-top:5%}
 .ts-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
 .ts-stories img{display:block;width:100%;height:auto}
-.ts-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);align-items:start}
-.ts-scenes figure:first-child{align-self:center}
-.ts-scenes :is(img,video){display:block;width:100%;height:auto}
-.ts-scenes video{aspect-ratio:9/16}
+.ts-scenes{
+  display:grid;
+  grid-template-columns:repeat(2,minmax(0,1fr));
+  gap:var(--gutter);
+  width:min(100%, 94svh, 1040px);
+  margin-inline:auto;
+}
+.ts-scenes figure{margin:0}
+.ts-scenes img{display:block;width:100%;height:auto}
 .ts-scenes figcaption{padding-top:16px}
 @media(max-width:900px){
  .tre-sorelle-page .ts-add{padding:88px var(--pad)}
@@ -46,11 +51,15 @@
  .ts-views{font-size:12px;gap:17px}
  .ts-stories{grid-template-columns:1fr;gap:54px}
  .ts-stories img{max-width:440px;margin:auto}
- .ts-scenes{grid-template-columns:1fr 1fr;row-gap:40px}
+ /* Keep the phone around the Events film on small screens. */
+ .ts-outlet .tre-sorelle-reel-stage{margin-bottom:32px}
+ .ts-outlet .tre-sorelle-iphone{width:min(80vw,42svh);height:auto;aspect-ratio:1642/3258}
+ .ts-outlet .tre-sorelle-iphone::after,.ts-outlet .tre-sorelle-iphone-frame{display:block}
+ .ts-outlet .tre-sorelle-iphone-screen{inset:3.15% 6.9%;width:auto;height:auto;padding:1% .5%;border-radius:15% / 7%}
+ .ts-outlet .tre-sorelle-iphone-video{border-radius:14% / 6.5%}
  .ts-scenes figcaption{font-size:11px}
 }
 @media(max-width:480px){.ts-book .tre-sorelle-section-heading h2{font-size:clamp(42px,12vw,48px)}}
-.ts-scenes video{background:#f7f6f2}
 .ts-add .tre-sorelle-section-heading h2{overflow-wrap:normal}
 @media (min-width:901px) and (max-width:1250px){.ts-book .tre-sorelle-section-heading h2{font-size:5.7vw}}
 

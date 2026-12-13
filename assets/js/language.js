@@ -14,8 +14,7 @@
       "tre.collection": "Colección",
       "tre.item": "Ficha de producto",
       "tre.journal": "Para Instagram desarrollé una serie editorial sobre arte, diseño y cultura saudí. En cada entrega trabajé la investigación, la selección de imágenes, los textos y la puesta en página.",
-      "tre.event": "Tre Sorelle presentó Origine en Diriyah del 26 al 30 de noviembre de 2026. Para este primer evento de la marca diseñé y armé las bolsas con fotografías de la campaña. También diseñé la invitación y las piezas para redes, y edité el video desde la mirada de la fundadora.",
-      "tre.invite": "Invitación",
+      "tre.event": "Tre Sorelle presentó Origine en Diriyah del 26 al 30 de noviembre de 2026. Para este primer evento de la marca diseñé y armé las bolsas con fotografías de la campaña. También diseñé las piezas para redes y edité el video desde la mirada de la fundadora.",
       "tre.bags": "Bolsas",
 
       "nav.works": "TRABAJOS",
@@ -377,8 +376,7 @@
       "tre.collection": "Collection",
       "tre.item": "Product page",
       "tre.journal": "For Instagram, I developed an editorial series on Saudi art, design and culture. I researched, wrote, curated and designed each edition.",
-      "tre.event": "Tre Sorelle presented Origine in Diriyah from November 26 to 30, 2026. For the brand’s first event, I designed and assembled the shopping bags using photographs from the campaign. I also designed the invitation and social media graphics and edited the film from the founder’s perspective.",
-      "tre.invite": "Invitation",
+      "tre.event": "Tre Sorelle presented Origine in Diriyah from November 26 to 30, 2026. For the brand’s first event, I designed and assembled the shopping bags using photographs from the campaign. I also designed the social media graphics and edited the film from the founder’s perspective.",
       "tre.bags": "Shopping bags",
 
       "nav.works": "WORKS",
