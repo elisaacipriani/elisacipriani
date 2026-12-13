@@ -403,6 +403,59 @@
 
   // Draw in source pixels, independently of the viewport and the scroll position.
   // The first sheet needs a quarter turn after the camera's EXIF orientation.
+  // Sample the unmarked paper across the crop. Interpolate the white points
+  // so a shadow on one side doesn't force the pencil on the other side to clip.
+  function paperLightMap(pixels,width,height){
+    const map=node('canvas');
+    const cols=map.width=Math.ceil(width/148),rows=map.height=Math.ceil(height/148);
+    const ctx=map.getContext('2d');
+    const light=ctx.createImageData(cols,rows);
+    const bins=new Uint32Array(3*256);
+    for(let y=0;y<rows;y++){
+      for(let x=0;x<cols;x++){
+        bins.fill(0);
+        let count=0;
+        for(let j=Math.floor(y*height/rows);j<(y+1)*height/rows;j+=4){
+          for(let i=Math.floor(x*width/cols);i<(x+1)*width/cols;i+=4){
+            const k=4*(j*width+i);
+            for(let c=0;c<3;c++)bins[256*c+pixels[k+c]]++;
+            count++;
+          }
+        }
+        const dest=4*(y*cols+x);
+        for(let c=0;c<3;c++){
+          let level=0,total=0;
+          while(level<255&&(total+=bins[256*c+level])<count*.56)level++;
+          light.data[dest+c]=level;
+        }
+        light.data[dest+3]=255;
+      }
+    }
+    ctx.putImageData(light,0,0);
+    const field=node('canvas');
+    field.width=width;field.height=height;
+    const out=field.getContext('2d');
+    out.drawImage(map,0,0,width,height);
+    return out.getImageData(0,0,width,height).data;
+  }
+  function whitenFlowerPaper(ctx,width,height,frame){
+    const image=ctx.getImageData(0,0,width,height),pixels=image.data;
+    // The torn sheet sits on wood. Use just the paper's cool white point
+    // and leave the warm table and coloured ink outside the adjustment.
+    const torn=frame.file==='registro-05.jpg';
+    const light=torn?[206,213,239]:paperLightMap(pixels,width,height);
+    for(let i=0;i<pixels.length;i+=4){
+      const weight=torn?Math.min(1,Math.max(0,(pixels[i+2]-pixels[i]+8)/30)):1;
+      if(!weight)continue;
+      for(let c=0;c<3;c++){
+        const value=pixels[i+c];
+        const ratio=Math.min(1,value/Math.max(1,light[torn?c:i+c]));
+        const tone=255*ratio*(.52+.48*ratio);
+        pixels[i+c]=value+(tone-value)*weight;
+      }
+    }
+    ctx.putImageData(image,0,0);
+  }
   function paintFlower(canvas,img,frame){
     const [x,y,w,h]=frame.crop;
     const scale=Math.min(1,2048/Math.max(w,h));
@@ -411,12 +464,15 @@
     const ctx=canvas.getContext('2d');
     if(!ctx)return false;
     if(frame.transform){
+      ctx.save();
       ctx.translate(0,canvas.height);
       ctx.rotate(-Math.PI/2);
       ctx.drawImage(img,frame.width-y-h,x,h,w,0,0,canvas.height,canvas.width);
+      ctx.restore();
     }else{
       ctx.drawImage(img,x,y,w,h,0,0,canvas.width,canvas.height);
     }
+    if(!frame.drawing)whitenFlowerPaper(ctx,canvas.width,canvas.height,frame);
     return true;
   }
   function flowerPrint(img,frame){
