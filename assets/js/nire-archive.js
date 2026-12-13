@@ -220,7 +220,7 @@
     G:{focus:'50% 67%'},
     H:{focus:'52% 62%'},
     I:{pages:true,references:true},
-    J:{pages:true,flowers:true,order:[1,3,5,7,9,0,2,4,6,8]},
+    J:{pages:true,flowers:true,order:[0,2,4,6,8,1,3,5,7,9]},
     K:{focus:'48% 57%'},
     L:{pages:true},
     M:strip(7),
@@ -290,7 +290,7 @@
       plate.classList.add('study');
       for(const crop of lichenCrops)plate.append(lichenDetail(frame,crop));
     }else if(frame.flower){
-      plate.append(flowerImage(frame,!frame.drawing));
+      plate.append(flowerImage(frame,frame.drawing));
     }else if(frame.video){
       renderObjectVideo(gallery.item,plate,itemText(gallery.item));
     }else{
@@ -446,16 +446,16 @@
     return img;
   }
   function flowerPages(spread,frames,interval){
-    const first=node('div','edition-page sequence flower-photo');
-    const last=node('div','edition-page flower-drawings');
+    const drawings=node('div','edition-page flower-drawings');
+    const papers=node('div','edition-page sequence flower-photo');
     const row=node('div','flower-row');
     for(const [i,frame] of frames.entries()){
       if(frame.drawing)row.append(editionPlate(frame,i,false));
     }
-    last.append(row);
-    spread.append(first,last);
-    mountSequence(first,frames.filter(frame=>!frame.drawing),interval,spread);
-    return first;
+    drawings.append(row);
+    spread.append(drawings,papers);
+    mountSequence(papers,frames.filter(frame=>!frame.drawing),interval,spread);
+    return papers;
   }
 
   function makeSpread(item,frames){
