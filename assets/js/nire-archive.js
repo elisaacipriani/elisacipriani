@@ -216,7 +216,7 @@
     F:{order:[1,2,3],rows:[[0,1,2]],width:88,cap:48},
     G:{focus:'50% 67%'},
     H:{focus:'52% 62%'},
-    I:{rows:[[0,1,2]],width:81,cap:53,scale:{0:1.26}},
+    I:{pages:true,references:true},
     J:{rows:[[0,1,2,3,4,5,6,7,8,9]],width:94,cap:35,scale:{0:1.6,2:1.16,4:1.6,6:1.4,8:.46}},
     K:{focus:'48% 57%'},
     L:{pages:true},
@@ -224,7 +224,7 @@
     N:{sequence:true},
     Ñ:{focus:'53% 53%'},
     O:{focus:'54% 48%'},
-    P:{rows:[[1,0,2]],width:86,cap:54,scale:{0:1.45}},
+    P:{pages:true,references:true},
     Q:{focus:'67% 34%'},
     R:{focus:'49% 48%'},
     S:{rows:[[0,1,2,3,4]],width:100,cap:34},
@@ -388,13 +388,17 @@
 
   function makeSpread(item,frames,sample=false){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const type=layout.pages?'lichen-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
+    const type=layout.pages?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
     const spread=node('div','edition-spread '+type);
     spread.dataset.letter=letter;
-    let captionParent=spread;
+    let captionParent=spread,referenceParent;
     if(layout.pages){
-      const first=node('div','lichen-page'),second=node('div','lichen-page');
-      const photos=node('div','lichen-photos');
+      const first=node('div','edition-page'),second=node('div','edition-page');
+      const photos=node('div',layout.references?'reference-photos':'lichen-photos');
+      if(layout.references){
+        spread.classList.add('with-references');
+        referenceParent=second;
+      }
       first.append(editionPlate(frames[0],0,sample,false));
       for(let i=1;i<frames.length;i++)photos.append(editionPlate(frames[i],i,sample,false));
       second.append(photos);
@@ -472,7 +476,7 @@
       caption.append(node('span','',copy.title));
       const reference=frames.find(frame=>frame.credit)?.credit.split('\n')[0];
       const byline=copy.artworkCredit||item.raw?.author||(reference?(lang()==='es'?'Referencia · ':'Reference · ')+reference:'');
-      if(byline)caption.append(node('span','edition-author',byline));
+      if(byline)(referenceParent||caption).append(node('span','edition-author',byline));
       if(gallery.reading){
         caption.type='button';
         caption.setAttribute('aria-label',t('readPage')+' · '+copy.title);
@@ -574,7 +578,7 @@
   function showFrame(index){
     const previousRow=gallery.stage.querySelector('.edition-scroll');
     if(previousRow)gallery.offset=previousRow.scrollLeft;
-    const pages=gallery.stage.querySelector('.lichen-pages');
+    const pages=gallery.stage.querySelector('.edition-pages');
     if(pages)gallery.pageScroll=pages.scrollTop;
     const view=$('#archive-object-view');
     view.classList.remove('in-edition','edge-print');
@@ -914,7 +918,7 @@
         const current=choices.indexOf(document.activeElement);
         const index=current<0?(delta>0?0:choices.length-1):(current+delta+choices.length)%choices.length;
         choices[index].focus({preventScroll:true});
-        const page=choices[index].closest('.lichen-page');
+        const page=choices[index].closest('.edition-page');
         (page||choices[index]).scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
       }else showFrame(gallery.index+delta);
       return;

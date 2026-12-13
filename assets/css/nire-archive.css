@@ -643,27 +643,62 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   top:var(--caption-top,75%);
   text-align:center;
 }
-/* Two viewport-height pages: the diptych, then the four field photographs. */
-.edition-spread.lichen-pages {
+/* Two pages: the opening work and its supporting material. */
+.edition-spread.edition-pages {
   display:block;
   overflow-y:auto;
   overscroll-behavior-y:contain;
   scroll-snap-type:y proximity;
   scrollbar-width:none;
 }
-.lichen-pages::-webkit-scrollbar { display:none }
-.lichen-page {
+.edition-pages::-webkit-scrollbar { display:none }
+.edition-page {
   position:relative;
   display:grid;
   place-items:center;
   height:100%;
   scroll-snap-align:start;
 }
-.lichen-page .study {
+/* Centre the opening photograph in the full viewport beneath the transparent navigation. */
+#archive-object-view.in-edition #archive-object-display:has(.with-references) {
+  top:0;
+}
+.with-references[data-letter=I] {
+  --original-ratio:calc(30 / 19);
+  --pair-height:min(50cqw,44cqh);
+}
+.with-references[data-letter=P] {
+  --original-ratio:calc(4 / 3);
+  --pair-height:min(31.5cqw,40cqh);
+}
+.with-references .edition-page:first-child > .edition-plate {
+  width:min(86cqw,calc(51cqh * var(--original-ratio)));
+  aspect-ratio:var(--original-ratio);
+}
+.with-references .edition-plate > img { position:absolute; inset:0 }
+.reference-photos {
+  display:flex;
+  gap:min(1.5cqw,1.7cqh);
+}
+.reference-photos .edition-plate { height:var(--pair-height) }
+.with-references[data-letter=I] .reference-photos .edition-plate:first-child { aspect-ratio:604 / 799 }
+.with-references[data-letter=I] .reference-photos .edition-plate:last-child { aspect-ratio:1000 / 1013 }
+.with-references[data-letter=P] .reference-photos .edition-plate:first-child { aspect-ratio:1500 / 1002 }
+.with-references[data-letter=P] .reference-photos .edition-plate:last-child { aspect-ratio:959 / 720 }
+.with-references :is(.edition-caption,.edition-author) {
+  position:absolute;
+  inset:auto auto 10cqh 50%;
+  transform:translateX(-50%);
+  text-align:center;
+  width:max-content;
+  max-width:90%;
+  font:400 clamp(11px,.87cqw,14px)/1.22 var(--archive-font);
+}
+.edition-page .study {
   width:min(88cqw,78.2cqh);
   height:min(76.522cqw,68cqh);
 }
-.lichen-page .edition-caption {
+.edition-pages[data-letter=L] .edition-caption {
   inset:calc(50% + min(38.261cqw,34cqh) + 3cqh) auto auto 50%;
   transform:translateX(-50%);
   text-align:center;
@@ -772,7 +807,6 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 .slide-stage.has-print[data-object="fernanda-laguna"]::after { opacity:.065 }
 .edition-spread[data-letter=F] .edition-caption { top:calc(48% + min(24cqh,19.27cqw,var(--photo-limit) / 2) + 2.5cqh) }
 .edition-spread[data-letter=J] { --caption-top:71% }
-.edition-spread[data-letter=I],.edition-spread[data-letter=P] { --caption-top:81% }
 .edition-spread[data-letter=M],.edition-spread[data-letter=V] { --caption-top:84% }
 .edition-spread[data-letter=S] { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
