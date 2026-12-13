@@ -2,14 +2,12 @@
 .tre-sorelle-page .ts-add{display:block;padding:clamp(100px,12vw,180px) var(--pad)}
 .tre-sorelle-page .ts-book,.tre-sorelle-page .ts-outlet{background:#f7f6f2}
 .tre-sorelle-page .ts-store{background:#fff}
-.ts-add [hidden],#ts-reader[hidden]{display:none!important}
-.ts-add button,#ts-reader button{color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:40px;cursor:pointer}
-.ts-add button:focus-visible,#ts-reader button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
-.ts-add :is(button[aria-pressed=true],a),.ts-add button:hover,#ts-reader button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
-.ts-line,.ts-scenes figcaption,.ts-stories button>span,.ts-add .ts-toggle{font-size:13px;letter-spacing:.045em;line-height:1.15;text-transform:uppercase}
+.ts-add [hidden]{display:none!important}
+.ts-add button{color:inherit;font:inherit;letter-spacing:inherit;text-transform:inherit;background:none;border:0;padding:0;min-height:40px;cursor:pointer}
+.ts-add button:focus-visible{outline:1px solid currentColor;outline-offset:3px}
+.ts-add :is(button[aria-pressed=true],a),.ts-add button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
+.ts-line,.ts-scenes figcaption{font-size:13px;letter-spacing:.045em;line-height:1.15;text-transform:uppercase}
 .ts-line{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.5vw,40px)}
-.ts-toggle{display:block;margin:6px auto 0}
-.ts-nav{width:min(100%,480px);margin:12px auto 0;justify-content:space-between}
 .ts-devices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
 .ts-screen{container-type:inline-size;position:relative;overflow:hidden;color:#fff;background:white}
 .ts-screen.light{color:#131313;outline:1px solid #0002;outline-offset:-1px}
@@ -35,20 +33,9 @@
 .ts-narrow .ts-detail div{width:100%;font-size:5.5cqw;margin:5% 0 0}
 .ts-narrow .ts-detail :is(small,span){font-size:3.8cqw;margin-top:5%}
 .ts-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
-.ts-stories button img{width:100%;aspect-ratio:4/5;object-fit:contain}
-.ts-stories button>span{display:flex;justify-content:space-between;align-items:start;gap:10px;margin-top:16px;text-align:left}
-.ts-stories span span{white-space:nowrap}
-.ts-help{margin-top:clamp(42px,5vw,82px);color:#fff;text-transform:none;letter-spacing:.01em;font-size:16px;font-weight:200;text-align:center}
-#ts-reader{position:fixed;inset:0;background:#080808;color:white;z-index:5000;padding:3svh var(--pad);display:flex;flex-direction:column;justify-content:center;align-items:center;gap:1svh}
-#ts-reader .ts-line{justify-content:space-between;width:100%;margin-top:0}
-#ts-reader .ts-nav{max-width:480px}
-#ts-reader img{max-height:calc(92svh - 90px);width:auto;max-width:100%;object-fit:contain;touch-action:pan-y pinch-zoom;cursor:pointer}
-#ts-reader span{color:inherit}
-html:has(#ts-reader:not([hidden])){overflow:hidden}
-.ts-scenes{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
-.ts-scenes figure:first-child{grid-column:1/span 4}
-.ts-scenes figure:nth-child(2){grid-column:5/span 4;justify-self:center;width:min(100%,43svh)}
-.ts-scenes figure:last-child{grid-column:10/-1}
+.ts-stories img{display:block;width:100%;height:auto}
+.ts-scenes{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:var(--gutter);align-items:start}
+.ts-scenes figure:first-child{align-self:center}
 .ts-scenes :is(img,video){display:block;width:100%;height:auto}
 .ts-scenes video{aspect-ratio:9/16}
 .ts-scenes figcaption{padding-top:16px}
@@ -58,24 +45,34 @@ html:has(#ts-reader:not([hidden])){overflow:hidden}
  .ts-wide{width:100%}.ts-narrow{width:min(72%,34svh)}
  .ts-views{font-size:12px;gap:17px}
  .ts-stories{grid-template-columns:1fr;gap:54px}
- .ts-stories button{width:min(100%,440px);margin:auto}
- .ts-scenes{grid-template-columns:1fr 1fr;row-gap:48px;align-items:center}
- .ts-scenes figure:first-child{grid-column:1}
- .ts-scenes figure:last-child{grid-column:2}
- .ts-scenes figure:nth-child(2){grid-column:1/-1;grid-row:2;width:min(100%,43svh)}
+ .ts-stories img{max-width:440px;margin:auto}
+ .ts-scenes{grid-template-columns:1fr 1fr;row-gap:40px}
  .ts-scenes figcaption{font-size:11px}
 }
-@media(max-width:480px){.ts-book .tre-sorelle-section-heading h2{font-size:clamp(42px,12vw,48px)}.ts-scenes figure:last-child{width:87%;justify-self:end}}
-body:has(#ts-reader:not([hidden])) .custom-cursor{z-index:5020;filter:invert(1)}
+@media(max-width:480px){.ts-book .tre-sorelle-section-heading h2{font-size:clamp(42px,12vw,48px)}}
 .ts-scenes video{background:#f7f6f2}
 .ts-add .tre-sorelle-section-heading h2{overflow-wrap:normal}
 @media (min-width:901px) and (max-width:1250px){.ts-book .tre-sorelle-section-heading h2{font-size:5.7vw}}
 
-.tre-sorelle-page .ts-book .ts-origine-still{
+.ts-origine-film{
+  display:block;
+  width:min(100%,52svh,560px);
+  height:auto;
+  margin:0 auto clamp(58px,8vw,120px);
+}
+.ts-origine-still{
+  overflow:clip;
   position:relative;
   width:min(100%,103svh,1100px);
   aspect-ratio:1402 / 1122;
   margin:0 auto;
+}
+@media(min-width:901px){
+  .ts-origine-still{
+    width:auto;
+    margin-inline:calc(-1 * var(--pad));
+  }
+  .tre-sorelle-page .ts-book{padding-bottom:0}
 }
 .ts-origine-still img{
   position:absolute;
