@@ -373,6 +373,7 @@ body.viewing-slide{overflow:hidden}
 }
 .reading-paper {
   --punch-x:clamp(18px,4.1vw,74px);
+  --punch-inset:31%;
   --diameter:clamp(11px,1.3vw,22px);
   position:relative;
   min-height:100%;
@@ -389,9 +390,9 @@ body.viewing-slide{overflow:hidden}
   background-color:#000;
   border-radius:50% 49% 51% 48% / 49% 51% 48% 51%;
 }
-.reading-paper::before { top:max(74px,11.6%); transform:translate(-50%,-50%); }
+.reading-paper::before { top:var(--punch-inset); transform:translate(-50%,-50%); }
 .reading-paper::after {
-  bottom:16.5%;
+  bottom:var(--punch-inset);
   transform:translate(-50%,50%);
   border-radius:49% 51% 48% 51% / 51% 49% 51% 48%;
 }
