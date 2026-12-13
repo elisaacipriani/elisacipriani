@@ -29,17 +29,17 @@
       ]}
   ];
   window.NireArchiveItems.push(
-    {id:"flores-de-mama",letter:"F",number:"08",image:root+"archive/flores-de-mama/flor-01.jpg",imageStatus:"sequence",related:[],sequenceInterval:700,sequenceBase:root+"archive/flores-de-mama/",
+    {id:"flores-de-mama",letter:"F",number:"08",image:root+"archive/flores-de-mama/flor-01.png",imageStatus:"sequence",related:[],sequenceInterval:700,sequenceBase:root+"archive/flores-de-mama/",
       sequence:[
-        {file:"flor-02.jpg",drawing:true,width:665,height:1182,crop:[215,220,205,670],es:"Dibujo de un tallo con flores pequeñas.",en:"A drawing of a stem with small flowers."},
+        {file:"flor-02.png",drawing:true,width:665,height:1182,crop:[215,220,205,670],es:"Dibujo de un tallo con flores pequeñas.",en:"A drawing of a stem with small flowers."},
         {file:"registro-01.jpg",width:3024,height:4032,transform:"translate(0 3024) rotate(-90)",crop:[430,590,3500,2080],es:"Recorte de una hoja con flores dibujadas a lapicera y lápiz.",en:"A detail of a sheet of paper with flowers drawn in pen and pencil."},
-        {file:"flor-01.jpg",drawing:true,width:665,height:1182,crop:[205,425,245,375],es:"Dibujo de un tallo con tres flores abiertas.",en:"A drawing of a stem with three open flowers."},
+        {file:"flor-01.png",drawing:true,width:665,height:1182,crop:[205,425,245,375],es:"Dibujo de un tallo con tres flores abiertas.",en:"A drawing of a stem with three open flowers."},
         {file:"registro-03.jpg",width:3024,height:4032,crop:[270,830,2380,2590],es:"Flores dibujadas a lápiz sobre una hoja de papel.",en:"Flowers drawn in pencil on a sheet of paper."},
-        {file:"flor-05.jpg",drawing:true,width:665,height:1182,crop:[215,260,255,740],es:"Dibujo de un tallo con flores y capullos.",en:"A drawing of a stem with flowers and buds."},
+        {file:"flor-05.png",drawing:true,width:665,height:1182,crop:[215,260,255,740],es:"Dibujo de un tallo con flores y capullos.",en:"A drawing of a stem with flowers and buds."},
         {file:"registro-04.jpg",width:3024,height:4032,crop:[110,950,2800,1630],es:"Recorte de una hoja con grupos de flores y anotaciones manuscritas.",en:"A detail of a sheet of paper with groups of flowers and handwritten notes."},
-        {file:"flor-03.jpg",drawing:true,width:665,height:1182,crop:[210,310,245,515],es:"Dibujo de un tallo con flores y pétalos sueltos.",en:"A drawing of a stem with flowers and scattered petals."},
+        {file:"flor-03.png",drawing:true,width:665,height:1182,crop:[210,310,245,515],es:"Dibujo de un tallo con flores y pétalos sueltos.",en:"A drawing of a stem with flowers and scattered petals."},
         {file:"registro-02.jpg",width:3024,height:4032,crop:[120,1190,2820,1030],es:"Una hilera de flores a lápiz, conservando la textura y las notas de la hoja.",en:"A row of pencil flowers, with the texture and notes of the paper preserved."},
-        {file:"flor-04.jpg",drawing:true,width:638,height:360,crop:[105,105,445,135],es:"Dibujo de una hilera de flores pequeñas.",en:"A drawing of a row of small flowers."},
+        {file:"flor-04.png",drawing:true,width:638,height:360,crop:[105,105,445,135],es:"Dibujo de una hilera de flores pequeñas.",en:"A drawing of a row of small flowers."},
         {file:"registro-05.jpg",width:768,height:1024,crop:[100,295,510,680],es:"Papel rasgado con flores rosas, naranjas y violetas sobre una mesa de madera.",en:"Torn paper with pink, orange and violet flowers on a wooden table."}
       ],
       es:{word:"Flores",title:"Las flores de mamá",medium:"",imageNote:"",imageAlt:"Secuencia de los dibujos de flores de mamá y sus registros en papel.",tags:["flores","mamá","jardín"],paragraphs:["Alguien tenía que ocuparse de armar un jardín con todas las flores que dibuja mamá cuando habla por teléfono."]},

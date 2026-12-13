@@ -22,7 +22,7 @@
   const origin=window.NireCommunityConfig?.apiOrigin?.replace(/\/$/,'');
   const local=['127.0.0.1','localhost','[::1]'].includes(location.hostname),endpoint=origin?origin+'/api/nire/archive':local?'/api/nire/archive':null;
   let route='home',selected=null,pendingSelection=null,cursor=0,loading=false,loadFailed=false,notice='',entryLetter='',entryFrame=0;
-  let objectSequence=null;
+  let objectSequence=null,photoObserver=null;
   const letterPortals=[
     ['A','amapola'],['B','granada'],['C','caballito'],
     ['D','dargelos'],['E','earrings-peggy-guggenheim'],
@@ -51,7 +51,10 @@
   function objectHref(id,letter=letterForItem(items().find(i=>i.id===id))){return '#objeto='+encodeURIComponent(id)+(letter?'&letra='+encodeURIComponent(letter):'');}
   const isBrowsing=()=>route==='object';
   const motionPreference=matchMedia('(prefers-reduced-motion: reduce)');
-  function stopObjectMedia(){objectSequence?.destroy();objectSequence=null;}
+  function stopObjectMedia(){
+    objectSequence?.destroy();objectSequence=null;
+    photoObserver?.disconnect();photoObserver=null;
+  }
   function paperChannelTable(whitePoint){
     // Normalize the paper color, then roll off highlights before the channel clips.
     const knee=0.83,headroom=1-knee,steps=32;
@@ -76,7 +79,8 @@
     crop.setAttribute('overflow','hidden');
     svg.setAttribute('role','img');svg.setAttribute('aria-label',frame.alt);
     if(frame.drawing)svg.classList.add('is-drawing');
-    image.setAttribute('href',frame.image);
+    if(frame.deferred)image.dataset.src=frame.image;
+    else image.setAttribute('href',frame.image);
     image.setAttribute('width',frame.width);image.setAttribute('height',frame.height);
     if(frame.transform)image.setAttribute('transform',frame.transform);
     crop.append(image);svg.append(crop);
@@ -217,7 +221,7 @@
     G:{focus:'50% 67%'},
     H:{focus:'52% 62%'},
     I:{pages:true,references:true},
-    J:{rows:[[0,1,2,3,4,5,6,7,8,9]],width:94,cap:35,scale:{0:1.6,2:1.16,4:1.6,6:1.4,8:.46}},
+    J:{pages:true,flowers:true,order:[1,3,5,7,9,0,2,4,6,8]},
     K:{focus:'48% 57%'},
     L:{pages:true},
     M:{rows:[[0,1,2],[3,4,5,6]],width:71,cap:29},
@@ -386,13 +390,45 @@
     };
   }
 
+  function flowerPages(spread,frames,sample){
+    // Only the first photograph is visible in the collection overview.
+    const last=node('div','edition-page flower-drawings');
+    const row=node('div','flower-row');
+    if(!sample){
+      photoObserver=new IntersectionObserver((entries,observer)=>{
+        for(const {target,isIntersecting} of entries){
+          if(!isIntersecting)continue;
+          const image=target.querySelector('image');
+          image.setAttribute('href',image.dataset.src);
+          observer.unobserve(target);
+        }
+      },{root:spread,rootMargin:'100% 0px'});
+    }
+    for(const [i,frame] of frames.entries()){
+      if(frame.drawing){
+        row.append(editionPlate(frame,i,sample,false));
+      }else{
+        const page=node('div','edition-page flower-photo');
+        const plate=editionPlate(i?{...frame,deferred:true}:frame,i,sample,true);
+        page.append(plate);
+        spread.append(page);
+        if(i&&!sample)photoObserver.observe(plate);
+      }
+    }
+    last.append(row);
+    spread.append(last);
+    return last;
+  }
+
   function makeSpread(item,frames,sample=false){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
     const type=layout.pages?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
     const spread=node('div','edition-spread '+type);
     spread.dataset.letter=letter;
     let captionParent=spread,referenceParent;
-    if(layout.pages){
+    if(layout.flowers){
+      captionParent=flowerPages(spread,frames,sample);
+    }else if(layout.pages){
       const first=node('div','edition-page'),second=node('div','edition-page');
       const photos=node('div',layout.references?'reference-photos':'lichen-photos');
       if(layout.references){
@@ -498,7 +534,7 @@
     view.classList.remove('reading','fit');
     view.classList.add('in-edition');
     $('.archive-preview-close').setAttribute('aria-label',t(gallery.inSequence?'firstFrame':gallery.review?'backEdition':'backArchive'));
-    view.classList.toggle('edge-print',frames.length===1&&!frames[0].drawing);
+    view.classList.toggle('edge-print',item.id==='flores-de-mama'||(frames.length===1&&!frames[0].drawing));
     $('#reading-page').hidden=true;
     $('#archive-object-display').hidden=false;
     $('.slide-play').hidden=true;
