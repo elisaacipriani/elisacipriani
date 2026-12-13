@@ -914,21 +914,17 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   max-width:90%;
   text-align:center;
 }
-/* Let even a short scroll reveal the photographs directly below the cover. */
+/* Sistema Nervioso: keep the nine landscape photographs at a steady height on page two. */
 .edition-pages[data-letter=V] {
   scroll-snap-type:none;
   justify-items:stretch;
 }
 .edition-pages[data-letter=V] > .edition-page { width:100% }
-.edition-pages[data-letter=V] > .series {
-  display:block;
-  height:auto;
-  padding-bottom:18cqh;
-}
-.edition-pages[data-letter=V] .edition-scroll {
-  position:static;
+.edition-pages[data-letter=V] .sequence .edition-plate {
+  --frame-height:min(62cqh,56cqw,680px);
+  width:calc(var(--frame-height) * var(--ratio));
+  height:var(--frame-height);
   transform:none;
-  width:100%;
 }
 .edition-spread:is([data-letter=M],[data-letter=S]) { --caption-top:70% }
 .in-edition.edge-print .edition-caption {

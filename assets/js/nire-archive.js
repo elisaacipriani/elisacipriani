@@ -233,7 +233,7 @@
     S:strip(5),
     T:{focus:'52% 45%'},
     U:{rows:[[0,1,2,3,4,5,6]],width:96,cap:38,scale:{1:1.48,3:1.48}},
-    V:{lead:0,rows:[[1,2,3,4,5,6,7,8,9]],width:96,cap:17},
+    V:{pages:true,cover:0,interval:850},
     W:{focus:'50% 62%'},
     X:{focus:'51% 64%'},
     Y:{focus:'50% 56%'},
@@ -306,7 +306,7 @@
   function mountSequence(spread,frames,interval,scrollRoot=null){
     const state=gallery;
     let current=state?.sequenceIndex??0,disposed=false;
-    const plate=editionPlate(frames[current],current,false);
+    const plate=editionPlate(frames[current],state.frames.indexOf(frames[current]),false);
     spread.append(plate);
     const size=(frame,img)=>{
       const ratio=ratioFor(frame)||img.naturalWidth/img.naturalHeight;
@@ -379,7 +379,7 @@
         if(frame.whitePoint)media.style.filter=scanFilter(frame,i);
         size(frame,img);
         plate.replaceChildren(media);
-        plate.dataset.number=String(i);
+        plate.dataset.number=String(state.frames.indexOf(frame));
         plate.setAttribute('aria-label',t('readPage')+' · '+frame.alt);
         state.sequenceIndex=current=i;
         sync();
@@ -455,14 +455,14 @@
 
   function makeSpread(item,frames){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const type=layout.pages||layout.lead!=null?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
+    const type=layout.pages?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
     const spread=node('div','edition-spread '+type);
     spread.dataset.letter=letter;
     let captionParent=spread,referenceParent;
     if(layout.flowers){
       captionParent=flowerPages(spread,frames);
     }else if(layout.cover!=null){
-      const first=node('div','edition-page sequence sequence-cover');
+      const first=node('div',letter==='V'?'edition-page series-cover':'edition-page sequence sequence-cover');
       const cover=editionPlate(frames[layout.cover],layout.cover,false);
       cover.style.setProperty('--ratio',String(ratioFor(frames[layout.cover])));
       first.append(cover);
@@ -470,7 +470,7 @@
       captionParent=first;
       const second=node('div','edition-page sequence');
       spread.append(second);
-      mountSequence(second,frames.slice(0,layout.cover),layout.interval,spread);
+      mountSequence(second,frames.filter((_,i)=>i!==layout.cover),layout.interval,spread);
     }else if(layout.pages){
       const first=node('div','edition-page'),second=node('div','edition-page');
       const photos=node('div',layout.references?'reference-photos':'lichen-photos');
@@ -499,15 +499,6 @@
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,true));
     }else{
-      let stripParent=spread;
-      if(layout.lead!=null){
-        const frame=frames[layout.lead],lead=editionPlate(frame,layout.lead,false);
-        lead.style.setProperty('--ratio',String(ratioFor(frame)));
-        captionParent=node('div','edition-page series-cover');
-        captionParent.append(lead);
-        stripParent=node('div','edition-page series');
-        spread.append(captionParent,stripParent);
-      }
       const scroll=node('div','edition-scroll'),sheet=node('div','edition-sheet');
       const gap=layout.gap??.65;
       spread.style.setProperty('--gutter',gap+'cqw');
@@ -542,7 +533,7 @@
         row.style.setProperty('--peak',String(Math.max(...scales)));
         sheet.append(row);
       }
-      scroll.append(sheet);stripParent.append(scroll);
+      scroll.append(sheet);spread.append(scroll);
     }
     const copy=itemText(item),caption=node(gallery.reading?'button':'div','edition-caption');
     caption.append(node('span','',copy.title));
@@ -582,8 +573,7 @@
     const scroller=stage.querySelector('.edition-scroll');
     if(scroller){
       scroller.scrollLeft=gallery.offset||0;
-      // In a paged composition the wheel must still scroll back to the cover.
-      if(!stage.querySelector('.edition-pages'))scroller.addEventListener('wheel',event=>{
+      scroller.addEventListener('wheel',event=>{
         if(event.ctrlKey||event.deltaX||!event.deltaY||scroller.scrollWidth<=scroller.clientWidth)return;
         event.preventDefault();
         scroller.scrollLeft+=event.deltaY*(event.deltaMode===1?16:1);
