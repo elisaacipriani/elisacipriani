@@ -1,6 +1,6 @@
 (()=>{
   const section=document.querySelector('#notas'), viewer=document.querySelector('#nota-view');
-  const items=[...section.querySelectorAll('button')], photo=viewer.querySelector('img');
+  const items=[...section.querySelectorAll('.notas-grid button')], photo=viewer.querySelector('img');
   const art=viewer.querySelector('.nota-art'),counter=viewer.querySelector('output');
   const close=viewer.querySelector('.nota-close'), prev=viewer.querySelector('.nota-prev'),next=viewer.querySelector('.nota-next');
   const reduced=matchMedia('(prefers-reduced-motion: reduce)');
@@ -18,6 +18,21 @@
     viewer.ariaLabel=section.querySelector('h2').textContent;
   }
   translate();
+  if (location.hash === '#notas') {
+    // Keep the anchor aligned while earlier lazy images acquire their final size.
+    let pending = true;
+    const stop = () => { pending = false; observer.disconnect(); };
+    const align = () => {
+      if (pending && !viewer.open && Math.abs(section.getBoundingClientRect().top - 60) > 3)
+        section.scrollIntoView({behavior:'instant'});
+    };
+    const observer = new ResizeObserver(align);
+    observer.observe(section.parentElement);
+    for (const event of ['wheel','touchstart','pointerdown','keydown']) {
+      window.addEventListener(event,stop,{once:true,passive:true});
+    }
+    setTimeout(stop,5000);
+  }
   new MutationObserver(translate).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
   function display(n){
     index=(n+items.length)%items.length;
