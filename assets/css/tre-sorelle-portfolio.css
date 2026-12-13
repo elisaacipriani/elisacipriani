@@ -86,32 +86,62 @@
   max-height:none;
   transform:translate(-50%,-50%) rotate(-90deg);
 }
+/* Use the original printed landscape, inside the margins of the photographed book. */
+.ts-origine-landscape{
+  position:absolute;
+  z-index:2;
+  top:7.98%;
+  left:50%;
+  transform:translateX(-50%);
+  width:100%;
+  height:62.55%;
+  pointer-events:none;
+}
+.ts-origine-landscape::before,.ts-origine-landscape::after{
+  content:"";
+  position:absolute;
+  inset-block:0;
+  background-repeat:no-repeat;
+}
+.ts-origine-landscape::before{
+  left:3.44%;
+  width:46.45%;
+  background-image:linear-gradient(90deg,transparent 91%,#1d130a14 98%,#180f0738),url("../images/tre-sorelle/portfolio/origine-07.jpg");
+  background-size:100% 100%,100.4% 133.1%;
+  background-position:center,center 1%;
+}
+.ts-origine-landscape::after{
+  left:50.04%;
+  width:19.29%;
+  background-image:linear-gradient(90deg,#19110b47,#19110b0f 6%,transparent 14%),url("../images/tre-sorelle/portfolio/origine-08.jpg");
+  background-size:100% 100%,207% 133.1%;
+  background-position:center,.22% 1%;
+}
 @media(min-width:901px){
   /* Keep the spread at its reading size and extend only the tabletop. */
   .ts-origine-still{
     --spread-width:min(80vw,98svh,1100px);
-    --table-grain:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.52' numOctaves='3' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' opacity='.22' filter='url(%23n)'/%3E%3C/svg%3E");
     width:auto;
     height:calc(var(--spread-width) * 1122 / 1402);
     aspect-ratio:auto;
     margin-inline:calc(-1 * var(--pad));
   }
+  .ts-origine-landscape{width:var(--spread-width)}
   .ts-origine-still::before,.ts-origine-still::after{
     content:"";
     position:absolute;
     inset-block:0;
     width:50%;
-    background-blend-mode:soft-light,normal,normal;
   }
   .ts-origine-still::before{
     left:0;
-    background-image:var(--table-grain),
+    background-image:
       linear-gradient(90deg,#25190e1c,transparent calc(100% - var(--spread-width) / 2)),
       linear-gradient(#c6b39d,#c0ad96 5%,#b4a089 10%,#988671 20%,#887764 26%,#837361 33%,#746655 41%,#695c4d 50%,#64584b 60%,#53493e 68%,#51473c 75%,#584e44 81%,#4d4339 90%,#4f463c);
   }
   .ts-origine-still::after{
     right:0;
-    background-image:var(--table-grain),
+    background-image:
       linear-gradient(90deg,transparent calc(var(--spread-width) / 2),#edcfa610 calc(25% + var(--spread-width) * .375),#281c1014),
       linear-gradient(#8b7d71,#86786b 5%,#7e7063 10%,#6d6157 20%,#61564c 25%,#594e44 30%,#5b5147 40%,#50473e 48%,#4d433a 60%,#484035 70%,#4b4138 81%,#493f34 90%,#443a31 94%,#4b4137);
   }
