@@ -74,73 +74,38 @@
   position:relative;
   isolation:isolate;
   overflow:clip;
-  height:calc(var(--spread-width) * 1122 / 1402);
+  height:calc(var(--spread-width) * 1.06);
   margin:0 calc(-1 * var(--pad));
-  background-color:#eeede9;
+  background-color:#e9e9e7;
   background-image:
-    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='640' height='640'%3E%3Cfilter id='cement'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.009 .014' numOctaves='5' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cement)' opacity='.16'/%3E%3C/svg%3E"),
-    radial-gradient(ellipse at 15% 0%,#fafaf8,transparent 74%),
-    linear-gradient(155deg,#f1f1ef,#e3e3e0);
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='768' height='768'%3E%3Cfilter id='cement'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.008 .012' numOctaves='6' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23cement)' opacity='.235'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='216' height='216'%3E%3Cfilter id='mineral'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.46' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23mineral)' opacity='.12'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 18% 0%,#fafaf9,transparent 78%),
+    linear-gradient(155deg,#f3f3f1,#e1e2e0);
 }
 @media(min-width:901px){
   .ts-origine-still{--spread-width:min(80vw,98svh,1100px)}
 }
-/* Shadow follows the dimensions of the paper, independent of the viewport width. */
-.ts-origine-still::before{
-  content:"";
+.ts-origine-still > img,.ts-origine-still canvas{
   position:absolute;
-  left:50%;
-  top:8.2%;
-  transform:translateX(-50%);
-  width:calc(var(--spread-width) * .932);
-  height:83.3%;
-  font-size:calc(var(--spread-width) * .01);
-  background:#cfcdc9;
-  box-shadow:
-    .03em .25em .32em #24211b40,
-    .3em .95em 1.2em -.5em #2c282351,
-    .6em 1.6em 2.7em -.9em #3936322e;
-}
-.ts-origine-still img{
-  position:absolute;
-  top:50%;
+  top:52.8%;
   left:50%;
   display:block;
-  width:calc(var(--spread-width) * 1122 / 1402);
   height:auto;
   max-height:none;
-  transform:translate(-50%,-50%) rotate(-90deg);
-  /* Trace the outer paper edge in the portrait source. */
-  clip-path:polygon(91.65% 3.09%,92% 3.45%,92% 25%,92.06% 45%,91.87% 50%,92.05% 54%,92.05% 96.45%,91.88% 96.78%,8.4% 96.78%,8.24% 96.52%,8.24% 53%,8.4% 50%,8.1% 47%,8.08% 3.58%,8.25% 3.2%);
-}
-/* Use the original printed landscape, inside the margins of the photographed book. */
-.ts-origine-landscape{
-  position:absolute;
-  z-index:2;
-  top:8.08%;
-  left:50%;
-  transform:translateX(-50%);
-  width:var(--spread-width);
-  height:62.45%;
   pointer-events:none;
 }
-.ts-origine-landscape::before,.ts-origine-landscape::after{
-  content:"";
-  position:absolute;
-  inset-block:0;
-  background-repeat:no-repeat;
+.ts-origine-still > img{
+  width:calc(var(--spread-width) * 1122 / 1402);
+  transform:translate(-50%,-50%) rotate(-90deg);
+  clip-path:inset(8.15% 3.3%);
 }
-.ts-origine-landscape::before{
-  left:3.44%;
-  width:46.45%;
-  background-image:linear-gradient(90deg,transparent 91%,#1d130a14 98%,#180f0738),url("../images/tre-sorelle/portfolio/origine-07.jpg");
-  background-size:100% 100%,100.4% 133.1%;
-  background-position:center,center 1%;
-}
-.ts-origine-landscape::after{
-  left:50.04%;
-  width:19.29%;
-  background-image:linear-gradient(90deg,#19110b47,#19110b0f 6%,transparent 14%),url("../images/tre-sorelle/portfolio/origine-08.jpg");
-  background-size:100% 100%,207% 133.1%;
-  background-position:center,.22% 1%;
+.ts-origine-still.is-bound > img{opacity:0}
+.ts-origine-still canvas{
+  width:calc(var(--spread-width) * .931);
+  transform:translate(-50%,-50%);
+  font-size:calc(var(--spread-width) * .01);
+  filter:drop-shadow(.05em .24em .21em #201c183d)
+    drop-shadow(.32em .85em .85em #24201b42)
+    drop-shadow(.8em 1.75em 1.85em #312c281e);
 }
