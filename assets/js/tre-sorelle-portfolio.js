@@ -10,72 +10,60 @@
     });
   }));
 
-  // Project the two printed pages onto a shallow arch on each side of the binding.
-  // Render once at print resolution. CSS handles resizing without a frame loop.
+  // Flat, overhead view of the printed spread. The paper stack is visible at the fore-edges.
   function renderLookbook(cover, left, right) {
-    const width = 1908, height = 1376;
-    const flat = document.createElement('canvas');
-    flat.width = width;
-    flat.height = height;
-    const art = flat.getContext('2d');
-    art.save();
-    art.translate(0, height);
-    art.rotate(-Math.PI / 2);
-    art.drawImage(cover, 94, 49, 936, 1302, 0, 0, height, width);
-    art.restore();
-
-    // Align the two original meadow panels with the portrait and captions.
-    art.drawImage(left, 2, 3, 952, 1014, 0, 0, width / 2, 1028);
-    art.drawImage(right, 0, 3, 468, 1014, width / 2, 0, 399, 1028);
-
+    const trim = 36, width = 1908, height = 1458;
     const book = document.createElement('canvas');
-    book.width = width;
-    book.height = height + 100;
+    book.width = width + 2 * trim;
+    book.height = height;
     book.setAttribute('aria-hidden', 'true');
     const ctx = book.getContext('2d');
-    const mid = width / 2;
-    for (let x = 0; x < width; x++) {
-      const u = Math.abs(x - mid) / mid;
-      const arch = 1.56 * (1 - Math.exp(-23 * u)) * Math.exp(-3.65 * u);
-      const lift = x < mid ? arch : arch * .92;
-      const top = 42 - 32 * lift + 7 * Math.exp(-45 * u);
-      const bottom = 42 + height + 15 * lift - 9 * Math.exp(-29 * u);
+    ctx.translate(trim, 0);
 
-      // A few visible leaves beneath the printed surface.
-      const depth = 12 + 9 * lift - 7 * Math.exp(-17 * u);
-      ctx.fillStyle = '#bdb9b4';
-      ctx.fillRect(x, bottom - 2, 1, depth + 2);
-      ctx.fillStyle = '#e4e0db';
-      for (let i = 0; i < 3; i++) {
-        ctx.fillRect(x, bottom + i * depth / 3, 1, depth / 3 - 1.3);
-      }
-      ctx.drawImage(flat, x, 0, 1, height, x, top, 1, bottom - top);
-    }
+    // Keep the photographs and captions at their printed proportions.
+    ctx.save();
+    ctx.translate(0, height);
+    ctx.rotate(-Math.PI / 2);
+    ctx.drawImage(cover, 94, 49, 136, 1302, 0, 0, 282, width);
+    ctx.drawImage(cover, 230, 49, 800, 1302, 282, 0, 1176, width);
+    ctx.restore();
+    ctx.drawImage(left, 2, 3, 952, 1014, 0, 0, width / 2, 1028);
+    ctx.drawImage(right, 0, 3, 468, 1014, width / 2, 0, 399, 1028);
 
-    // The same paper finish covers the images, the captions and the white margins.
-    ctx.globalCompositeOperation = 'source-atop';
+    // Window light from the right. Keep the gutter thin and the top and bottom straight.
     const light = ctx.createLinearGradient(0, 0, width, 0);
     for (const [stop, color] of [
-      [0,'#fff9ee06'],[.31,'#fff9ee00'],[.438,'#fff9ee14'],
-      [.474,'#36291405'],[.494,'#261f1936'],[.500,'#1f191365'],
-      [.504,'#20191147'],[.526,'#4133220c'],[.57,'#fffaf112'],
-      [.72,'#fffaf100'],[1,'#423b3205']
+      [0,'#18181828'],[.07,'#1919190a'],[.26,'#ffffff08'],
+      [.42,'#ffffff17'],[.485,'#ffffff30'],[.498,'#ffffff40'],
+      [.5,'#ffffff00'],[.502,'#1d1d1d15'],[.56,'#ffffff16'],
+      [.84,'#ffffff26'],[1,'#ffffff30']
     ]) light.addColorStop(stop, color);
     ctx.fillStyle = light;
-    ctx.fillRect(0, 0, width, book.height);
-    const paper = document.createElement('canvas');
-    paper.width = 384;
-    paper.height = 308;
-    const surface = paper.getContext('2d');
-    const grain = surface.createImageData(paper.width, paper.height);
-    for (let i = 0; i < grain.data.length; i += 4) {
-      const tone = Math.random() + Math.random() - 1;
-      grain.data.fill(tone < 0 ? 0 : 255, i, i + 3);
-      grain.data[i + 3] = Math.abs(tone) * 22;
+    ctx.globalAlpha = .62;
+    ctx.fillRect(0, 0, width, 1028);
+    ctx.globalAlpha = 1;
+    ctx.fillRect(0, 1028, width, height - 1028);
+    ctx.fillStyle = '#1a19195c';
+    ctx.fillRect(width / 2 - 1, 0, 3, height);
+    ctx.fillStyle = '#ffffff63';
+    ctx.fillRect(width / 2 - 3, 0, 2, height);
+
+    // Fine, irregular edges of the pages catch more light on the right.
+    const leaves = [0, 2, 7, 9, 10, 14, 19, 21, 25, 28, 29, 34];
+    for (const isLeft of [true, false]) {
+      const x = isLeft ? -trim : width;
+      const edge = ctx.createLinearGradient(x, 0, x + trim, 0);
+      edge.addColorStop(0, isLeft ? '#8b8a89' : '#e5e4e3');
+      edge.addColorStop(1, isLeft ? '#cfcecd' : '#f4f3f1');
+      ctx.fillStyle = edge;
+      ctx.fillRect(x, 1, trim, height - 2);
+      for (const dx of leaves) {
+        ctx.fillStyle = isLeft ? '#16141282' : '#29282740';
+        ctx.fillRect(x + dx, 1, 1, height - 2);
+        ctx.fillStyle = '#fff9';
+        ctx.fillRect(x + dx + 1, 1, 1, height - 2);
+      }
     }
-    surface.putImageData(grain, 0, 0);
-    ctx.fillStyle = ctx.createPattern(paper, 'repeat');
-    ctx.fillRect(0, 0, width, book.height);
     return book;
   }
 
