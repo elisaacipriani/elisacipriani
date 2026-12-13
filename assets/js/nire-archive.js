@@ -273,7 +273,7 @@
     plate.setAttribute('aria-label',[read&&t('readPage'),frame.alt,frame.credit].filter(Boolean).join(' · '));
     plate.addEventListener('click',()=>{
       gallery.origin=Number(plate.dataset.number);
-      if(objectSequence?.step){
+      if(objectSequence?.step&&!frame.drawing){
         openReading();
         return;
       }
@@ -290,7 +290,7 @@
       plate.classList.add('study');
       for(const crop of lichenCrops)plate.append(lichenDetail(frame,crop));
     }else if(frame.flower){
-      plate.append(flowerImage(frame,i===0));
+      plate.append(flowerImage(frame,!frame.drawing));
     }else if(frame.video){
       renderObjectVideo(gallery.item,plate,itemText(gallery.item));
     }else{
@@ -313,11 +313,14 @@
       if(ratio>0)plate.style.setProperty('--ratio',String(ratio));
     };
     const first=plate.querySelector('img');
+    // A flower replaces its source image with a canvas in its load handler.
+    const initial=current;
+    if(frames[current].flower)size(frames[current],first);
     let loading=first&&!first.complete;
     if(loading){
       const ready=()=>{
         loading=false;
-        if(first.parentElement!==plate||disposed)return;
+        if(disposed||current!==initial)return;
         size(frames[current],first);
         sync();
       };
@@ -349,7 +352,8 @@
             img.onerror=()=>resolve(null);
           }
         });
-        cache.set(i,ready);
+        // Cache the small rendered sheets instead of keeping all camera originals decoded.
+        cache.set(i,frame.flower?ready.then(source=>source&&flowerPrint(source,frame)):ready);
       }
       return cache.get(i);
     }
@@ -375,7 +379,7 @@
         const i=wrap(current+n*delta),img=await prepare(i);
         if(ticket!==pending||!active())return;
         if(!img)continue;
-        const frame=frames[i],media=frame.crop?croppedImage(frame):img;
+        const frame=frames[i],media=frame.crop&&!frame.flower?croppedImage(frame):img;
         if(frame.whitePoint)media.style.filter=scanFilter(frame,i);
         size(frame,img);
         plate.replaceChildren(media);
@@ -415,6 +419,14 @@
     }
     return true;
   }
+  function flowerPrint(img,frame){
+    img.className='flower-image'+(frame.drawing?' is-drawing':'');
+    const canvas=node('canvas',img.className);
+    if(!paintFlower(canvas,img,frame))return img;
+    canvas.setAttribute('role','img');
+    canvas.setAttribute('aria-label',frame.alt);
+    return canvas;
+  }
   function flowerImage(frame,eager=true){
     const img=node('img','flower-image'+(frame.drawing?' is-drawing':''));
     img.alt=frame.alt;
@@ -424,11 +436,8 @@
     // Leave the native image visible until the cropped version is ready.
     img.addEventListener('load',()=>{
       if(!img.isConnected||!img.naturalWidth)return;
-      const canvas=node('canvas',img.className);
-      if(!paintFlower(canvas,img,frame))return;
-      canvas.setAttribute('role','img');
-      canvas.setAttribute('aria-label',frame.alt);
-      img.replaceWith(canvas);
+      const print=flowerPrint(img,frame);
+      if(print!==img)img.replaceWith(print);
     },{once:true});
     if(frame.drawing)img.addEventListener('error',()=>{
       img.src=frame.image.replace(/\.png$/,'.jpg');
@@ -436,20 +445,16 @@
     img.src=frame.image;
     return img;
   }
-  function flowerPages(spread,frames){
+  function flowerPages(spread,frames,interval){
+    const first=node('div','edition-page sequence flower-photo');
     const last=node('div','edition-page flower-drawings');
     const row=node('div','flower-row');
     for(const [i,frame] of frames.entries()){
-      const plate=editionPlate(frame,i,!frame.drawing);
-      if(frame.drawing)row.append(plate);
-      else{
-        const page=node('div','edition-page flower-photo');
-        page.append(plate);
-        spread.append(page);
-      }
+      if(frame.drawing)row.append(editionPlate(frame,i,false));
     }
     last.append(row);
-    spread.append(last);
+    spread.append(first,last);
+    mountSequence(first,frames.filter(frame=>!frame.drawing),interval,spread);
     return last;
   }
 
@@ -460,7 +465,7 @@
     spread.dataset.letter=letter;
     let captionParent=spread,referenceParent;
     if(layout.flowers){
-      captionParent=flowerPages(spread,frames);
+      captionParent=flowerPages(spread,frames,item.sequenceInterval);
     }else if(layout.cover!=null){
       const first=node('div',letter==='V'?'edition-page series-cover':'edition-page sequence sequence-cover');
       const cover=editionPlate(frames[layout.cover],layout.cover,false);
