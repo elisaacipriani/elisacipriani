@@ -210,10 +210,10 @@
     A:{focus:'50% 48%'},
     B:{focus:'50% 40%'},
     C:{focus:'50% 50%'},
-    D:{rows:[[0,1,2,3,4,5,6,7,8]],width:96,cap:38},
+    D:{sequence:true,cover:8,interval:850},
     // Calder's earrings, then two rows of archival photographs.
     E:{calder:true,order:[0,2,3,4,5,1,6,7,8]},
-    F:{rows:[[0,1,2,3]],width:85,cap:51,scale:{0:1.2}},
+    F:{order:[1,2,3],rows:[[0,1,2]],width:88,cap:48},
     G:{focus:'50% 67%'},
     H:{focus:'52% 62%'},
     I:{rows:[[0,1,2]],width:81,cap:53,scale:{0:1.26}},
@@ -260,14 +260,15 @@
     if(frame.width&&frame.height)return frame.width/frame.height;
     return null;
   }
-  function editionPlate(frame,i,sample,single){
+  function editionPlate(frame,i,sample,single,onSelect){
     const plate=node(sample?'span':'button','edition-plate');
     if(!sample){
       plate.type='button';
-      const read=gallery.reading;
+      const read=gallery.reading&&!onSelect;
       if(read)plate.classList.add('opens-reading');
       plate.setAttribute('aria-label',[read&&t('readPage'),frame.alt,frame.credit].filter(Boolean).join(' · '));
       plate.addEventListener('click',()=>{
+        if(onSelect){onSelect();return;}
         if(objectSequence?.step){
           openReading();
           return;
@@ -298,7 +299,7 @@
   }
   // Show a single print at a time. Keep the same button in focus as the
   // image changes, and wait for the next file before removing this one.
-  function mountSequence(spread,item,frames,sample){
+  function mountSequence(spread,frames,sample,interval){
     const state=sample?null:gallery;
     let current=state?.origin??0;
     const plate=editionPlate(frames[current],current,sample,false);
@@ -354,7 +355,7 @@
       prepare(wrap(current+1));
       prepare(wrap(current+2));
       if(loading)return;
-      timer=setTimeout(()=>advance(1),item.sequenceInterval);
+      timer=setTimeout(()=>advance(1),interval);
     }
     async function advance(delta){
       clearTimeout(timer);
@@ -400,8 +401,23 @@
       pair.append(lead,archive);
       spread.append(pair);
       captionParent=lead;
+    }else if(layout.cover!=null&&(sample||!gallery.inSequence)){
+      // The final composition stands alone. Only the preceding pages loop.
+      const frame=frames[layout.cover];
+      const cover=editionPlate(frame,layout.cover,sample,false,startSequence);
+      cover.style.setProperty('--ratio',String(ratioFor(frame)));
+      if(!sample){
+        gallery.preload=new Image();
+        gallery.preload.fetchPriority='low';
+        gallery.preload.src=frames[0].image;
+        const action=lang()==='es'?'Ver secuencia':'View sequence';
+        cover.setAttribute('aria-label',action+' · '+frame.alt);
+      }
+      spread.classList.add('sequence-cover');
+      spread.append(cover);
     }else if(layout.sequence){
-      mountSequence(spread,item,frames,sample);
+      const pages=layout.cover==null?frames:frames.slice(0,layout.cover);
+      mountSequence(spread,pages,sample,layout.interval??item.sequenceInterval);
     }else if(single){
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,sample,true));
@@ -468,7 +484,7 @@
     const view=$('#archive-object-view');
     view.classList.remove('reading','fit');
     view.classList.add('in-edition');
-    $('.archive-preview-close').setAttribute('aria-label',t(gallery.review?'backEdition':'backArchive'));
+    $('.archive-preview-close').setAttribute('aria-label',t(gallery.inSequence?'firstFrame':gallery.review?'backEdition':'backArchive'));
     view.classList.toggle('edge-print',frames.length===1&&!frames[0].drawing);
     $('#reading-page').hidden=true;
     $('#archive-object-display').hidden=false;
@@ -488,10 +504,16 @@
     }
     objectSequence?.sync();
   }
+  function startSequence(){
+    gallery.inSequence=true;
+    gallery.origin=0;
+    returnToSpread();
+  }
   function returnToSpread(){
     const origin=gallery.origin??0;
     showSpread();
-    gallery.stage.querySelector('[data-number="'+origin+'"]')?.focus({preventScroll:true});
+    const target=gallery.stage.querySelector('[data-number="'+origin+'"]')||gallery.stage.querySelector('.edition-plate');
+    target?.focus({preventScroll:true});
   }
 
   // A direct review link, separate from the random letter on the cover.
@@ -659,7 +681,7 @@
     // Existing foto links refer to the original file order.
     const requested=editions[letterForItem(item)]?.order?.indexOf(entryFrame)??(entryFrame+offset);
     const first=hasSpread&&!params.has('foto')?-1:(frames[requested]?requested:0);
-    gallery={item,frames,stage,reading,hasSpread,review,index:0,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
+    gallery={item,frames,stage,reading,hasSpread,review,index:0,inSequence:previous?.inSequence,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
@@ -847,6 +869,11 @@
     if(gallery?.hasSpread&&!gallery.intro&&gallery.index!==-1){
       returnToSpread();return;
     }
+    if(gallery?.inSequence){
+      gallery.inSequence=false;
+      gallery.origin=undefined;
+      returnToSpread();return;
+    }
     if((history.state?.fromOracle||history.state?.fromEdition)&&history.length>1){
       history.back();
     }else{
@@ -869,6 +896,7 @@
       const delta=e.key==='ArrowLeft'?-1:1;
       if(objectSequence?.step){objectSequence.step(delta);return;}
       if(gallery.index===-1){
+        if(delta>0&&gallery.stage.querySelector('.sequence-cover')){startSequence();return;}
         const choices=Array.from(gallery.stage.querySelectorAll('.edition-plate'));
         const current=choices.indexOf(document.activeElement);
         const index=current<0?(delta>0?0:choices.length-1):(current+delta+choices.length)%choices.length;

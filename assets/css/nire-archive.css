@@ -305,10 +305,9 @@ body.viewing-slide{overflow:hidden}
 .fit .slide-stage.is-portrait > :is(img,svg) {
   background: transparent;
 }
-.fit .slide-stage[data-object="caballito"] > .is-drawing {
-  width: clamp(165px, 28%, 430px);
-  max-width: 65%;
-  height: 28%;
+.fit .slide-stage[data-object="flores-de-mama"] > .is-drawing {
+  width:min(34%,270px);
+  height:min(22%,220px);
 }
 /* Normalize the scanned sheet before applying the collection's ink and palette. */
 #archive-main .slide-stage.paper-scan > :is(img,svg):not(.is-drawing) {
@@ -670,9 +669,52 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   .calder-archive { width:min(87cqw,43cqh); gap:min(1.2cqw,.8cqh) }
   .calder .edition-caption { left:50%; transform:translateX(-50%); text-align:center }
 }
-.edition-spread[data-letter=D] { --caption-top:69% }
+/* Keep the entire Dargelos print visible before opening the eight-page loop. */
+.edition-spread.sequence-cover .edition-plate {
+  width:min(94cqw,calc(87cqh * var(--ratio)));
+  height:min(87cqh,calc(94cqw / var(--ratio)));
+  cursor:pointer;
+}
+.sequence.sequence-cover .edition-caption { bottom:2cqh }
+.sequence[data-letter=D] .edition-plate::after { opacity:.1 }
+
+/* Original ink drawings sit on unprinted white space. */
+.fit .slide-stage[data-object="amapola"] > .is-drawing,
+.solo .edition-plate.line-art {
+  width:min(38cqw,26cqh,235px);
+  height:min(30cqh,260px);
+}
+.fit .slide-stage[data-object="caballito"] > .is-drawing,
+.solo[data-letter=C] .edition-plate.line-art {
+  width:min(44cqw,32cqh,270px);
+  height:min(19cqh,160px);
+}
+.series[data-letter=J] .line-art > svg {
+  position:absolute;
+  inset:0;
+  margin:auto;
+  width:52%;
+  height:52%;
+}
+
+/* The smallest photograph in the triptych measures 360 by 480 pixels. */
+.edition-spread[data-letter=F] { --photo-limit:380px }
+@media (min-resolution:1.5dppx) {
+  .edition-spread[data-letter=F] { --photo-limit:308px }
+}
+.edition-spread[data-letter=F] .edition-row {
+  --unit:min(var(--ideal),var(--cap),var(--photo-limit));
+  gap:1cqw;
+}
+.edition-spread[data-letter=F] .edition-plate > img,
+#archive-main .slide-stage[data-object="fernanda-laguna"] > img:not(.is-drawing) {
+  filter:saturate(.48) contrast(1.06);
+}
+.edition-spread[data-letter=F] .edition-plate::after,
+.slide-stage.has-print[data-object="fernanda-laguna"]::after { opacity:.065 }
+.edition-spread[data-letter=F] .edition-caption { top:calc(48% + min(24cqh,19.27cqw,var(--photo-limit) / 2) + 2.5cqh) }
 .edition-spread[data-letter=J] { --caption-top:71% }
-.edition-spread[data-letter=F],.edition-spread[data-letter=I],.edition-spread[data-letter=P] { --caption-top:81% }
+.edition-spread[data-letter=I],.edition-spread[data-letter=P] { --caption-top:81% }
 .edition-spread[data-letter=M],.edition-spread[data-letter=V] { --caption-top:84% }
 .edition-spread[data-letter=S] { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
@@ -701,7 +743,7 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   .showing-edition .edition-scroll { scroll-snap-type:x proximity }
   .showing-edition .edition-plate { scroll-snap-align:center }
   .showing-edition .edition-sheet { padding-inline:4cqw }
-  .showing-edition .series .edition-caption { top:82%; }
+  .showing-edition .series:not([data-letter=F]) .edition-caption { top:82%; }
   .showing-edition .series:is([data-letter=M],[data-letter=V]) .edition-caption { top:84% }
   .showing-edition .series[data-letter=S] .edition-caption { top:67% }
   .showing-edition .edition-row, .showing-edition .edition-sheet { gap:1.6cqw }
