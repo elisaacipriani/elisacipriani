@@ -455,7 +455,7 @@
     last.append(row);
     spread.append(first,last);
     mountSequence(first,frames.filter(frame=>!frame.drawing),interval,spread);
-    return last;
+    return first;
   }
 
   function makeSpread(item,frames){

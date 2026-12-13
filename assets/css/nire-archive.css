@@ -825,8 +825,14 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   height:100dvh;
   container-type:normal;
 }
+/* Reserve the tallest frame so the title stays still as photographs change. */
+.flower-photo.sequence {
+  --flower-height:min(42vh,360px,calc(74vw * 4 / 3));
+  grid-template-rows:1fr var(--flower-height) 1fr;
+}
 .flower-photo.sequence .edition-plate {
-  width:min(74vw,calc(min(42vh,360px) * var(--ratio)),560px);
+  grid-row:2;
+  width:min(74vw,calc(var(--flower-height) * var(--ratio)),560px);
   height:auto;
   aspect-ratio:var(--ratio);
   transform:none;
@@ -871,10 +877,12 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 }
 .flower-row .line-art:nth-child(2) { height:min(15vw,16vh,134px) }
 .flower-row .line-art:nth-child(4) { height:min(18vw,20vh,166px) }
-.in-edition.edge-print .flower-drawings .edition-caption {
-  inset:auto auto 10vh 50%;
-  transform:translateX(-50%);
-  width:max-content;
+.in-edition.edge-print .flower-photo .edition-caption {
+  position:static;
+  grid-row:3;
+  align-self:start;
+  margin-top:clamp(16px,3vh,32px);
+  transform:none;
   color:var(--ink);
   text-shadow:none;
 }
