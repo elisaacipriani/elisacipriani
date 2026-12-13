@@ -6,7 +6,7 @@
 #notas p{text-align:right}
 #notas .notas-window{overflow:hidden;overflow:clip;margin-inline:-4vw}
 #notas .notas-grid{transform-origin:0 0;padding-inline:4vw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:clamp(36px,4.1vw,80px);align-items:center;justify-items:center;margin:0 auto}
-#notas .notas-grid img{
+#notas .notas-grid > :is(img,.nota-sheet){
   width:40.7%;height:auto;max-width:114px;display:block;min-width:0;
   user-select:none;-webkit-user-drag:none;
 }
@@ -16,5 +16,29 @@
  #notas p{margin-top:12px;text-align:left;font-size:11px}
  #notas .notas-window{margin-inline:-3vw}
  #notas .notas-grid{padding-inline:3vw;grid-template-columns:repeat(4,minmax(0,1fr));row-gap:8vw}
- #notas .notas-grid img{width:43.66%}
+ #notas .notas-grid > :is(img,.nota-sheet){width:43.66%}
+}
+
+/* Preserve the print area. Only the rounded viewer corners are outside the artwork. */
+#notas .nota-sheet {
+  position:relative;
+  background:linear-gradient(var(--paper-top) 50%,var(--paper-bottom) 50%);
+}
+#notas .nota-sheet > img {
+  display:block;
+  width:100%;
+  height:auto;
+  clip-path:polygon(2% 0,100% 0,100% 100%,2% 100%,0 98.4%,0 1.6%);
+  -webkit-user-drag:none;
+}
+#notas .nota-sheet > svg {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  pointer-events:none;
+}
+/* A thumbnail blends the rim into a few more pixels when downsampled. */
+#notas .nota-sheet > img[src$="-sm.webp"] {
+  clip-path:polygon(2.6% 0,100% 0,100% 100%,2.6% 100%,0 97.9%,0 2.1%);
 }
