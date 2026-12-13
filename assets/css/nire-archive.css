@@ -896,18 +896,25 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 .edition-spread[data-letter=F] .edition-plate::after,
 .slide-stage.has-print[data-object="fernanda-laguna"]::after { opacity:.065 }
 .edition-spread[data-letter=F] .edition-caption { top:calc(48% + min(24cqh,19.27cqw,var(--photo-limit) / 2) + 2.5cqh) }
-/* Sistema Nervioso: the Brändli print above a single strip of nine photographs. */
-.edition-spread[data-letter=V] { --caption-top:78% }
-.series[data-letter=V] > .edition-plate {
-  position:absolute;
-  top:29%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:min(52cqw,calc(39cqh * var(--ratio)),350px);
-  height:auto;
+/* Keep the opening print and its credit together on the first screen. */
+.series-cover {
+  display:flex;
+  flex-direction:column;
+  align-items:center;
+  justify-content:center;
+  gap:3cqh;
 }
-.series[data-letter=V] > .edition-plate > img { position:absolute; inset:0 }
-.series[data-letter=V] .edition-scroll { top:62% }
+.series-cover .edition-plate {
+  width:min(80cqw,calc(76cqh * var(--ratio)));
+  aspect-ratio:var(--ratio);
+}
+.series-cover .edition-plate > img { position:absolute; inset:0 }
+.series-cover .edition-caption {
+  position:static;
+  max-width:90%;
+  text-align:center;
+}
+.edition-page.series .edition-scroll { top:50% }
 .edition-spread:is([data-letter=M],[data-letter=S]) { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
   color:white;

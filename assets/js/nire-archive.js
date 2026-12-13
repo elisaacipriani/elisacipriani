@@ -455,7 +455,7 @@
 
   function makeSpread(item,frames){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const type=layout.pages?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
+    const type=layout.pages||layout.lead!=null?'edition-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
     const spread=node('div','edition-spread '+type);
     spread.dataset.letter=letter;
     let captionParent=spread,referenceParent;
@@ -499,11 +499,14 @@
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,true));
     }else{
-      // Keep the opening print centred when the strip scrolls on narrow screens.
+      let stripParent=spread;
       if(layout.lead!=null){
         const frame=frames[layout.lead],lead=editionPlate(frame,layout.lead,false);
         lead.style.setProperty('--ratio',String(ratioFor(frame)));
-        spread.append(lead);
+        captionParent=node('div','edition-page series-cover');
+        captionParent.append(lead);
+        stripParent=node('div','edition-page series');
+        spread.append(captionParent,stripParent);
       }
       const scroll=node('div','edition-scroll'),sheet=node('div','edition-sheet');
       const gap=layout.gap??.65;
@@ -539,7 +542,7 @@
         row.style.setProperty('--peak',String(Math.max(...scales)));
         sheet.append(row);
       }
-      scroll.append(sheet);spread.append(scroll);
+      scroll.append(sheet);stripParent.append(scroll);
     }
     const copy=itemText(item),caption=node(gallery.reading?'button':'div','edition-caption');
     caption.append(node('span','',copy.title));
@@ -579,7 +582,8 @@
     const scroller=stage.querySelector('.edition-scroll');
     if(scroller){
       scroller.scrollLeft=gallery.offset||0;
-      scroller.addEventListener('wheel',event=>{
+      // In a paged composition the wheel must still scroll back to the cover.
+      if(!stage.querySelector('.edition-pages'))scroller.addEventListener('wheel',event=>{
         if(event.ctrlKey||event.deltaX||!event.deltaY||scroller.scrollWidth<=scroller.clientWidth)return;
         event.preventDefault();
         scroller.scrollLeft+=event.deltaY*(event.deltaMode===1?16:1);
