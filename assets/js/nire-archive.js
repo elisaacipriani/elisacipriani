@@ -219,7 +219,7 @@
     I:{rows:[[0,1,2]],width:81,cap:53,scale:{0:1.26}},
     J:{rows:[[0,1,2,3,4,5,6,7,8,9]],width:94,cap:35,scale:{0:1.6,2:1.16,4:1.6,6:1.4,8:.46}},
     K:{focus:'48% 57%'},
-    L:{rows:[[0,1,2,3,4]],width:94,cap:48,scale:{0:1.75}},
+    L:{pages:true},
     M:{rows:[[0,1,2],[3,4,5,6]],width:71,cap:29},
     N:{sequence:true},
     Ñ:{focus:'53% 53%'},
@@ -388,10 +388,19 @@
 
   function makeSpread(item,frames,sample=false){
     const letter=letterForItem(item),layout=editions[letter],single=frames.length===1;
-    const spread=node('div','edition-spread '+(layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series'));
+    const type=layout.pages?'lichen-pages':layout.calder?'calder':layout.sequence?'sequence':single?'solo':'series';
+    const spread=node('div','edition-spread '+type);
     spread.dataset.letter=letter;
     let captionParent=spread;
-    if(layout.calder){
+    if(layout.pages){
+      const first=node('div','lichen-page'),second=node('div','lichen-page');
+      const photos=node('div','lichen-photos');
+      first.append(editionPlate(frames[0],0,sample,false));
+      for(let i=1;i<frames.length;i++)photos.append(editionPlate(frames[i],i,sample,false));
+      second.append(photos);
+      spread.append(first,second);
+      captionParent=first;
+    }else if(layout.calder){
       const pair=node('div','calder-layout'),lead=node('div','calder-lead'),archive=node('div','calder-archive');
       for(const [i,frame] of frames.entries()){
         const plate=editionPlate(frame,i,sample,false);
@@ -492,7 +501,9 @@
     $('.slide-caption').hidden=true;
     $('#slide-letter').hidden=true;
     $('#slide-status').textContent=itemText(item).title;
-    stage.append(makeSpread(item,frames));
+    const spread=makeSpread(item,frames);
+    stage.append(spread);
+    if(gallery.pageScroll)spread.scrollTop=gallery.pageScroll;
     const scroller=stage.querySelector('.edition-scroll');
     if(scroller){
       scroller.scrollLeft=gallery.offset||0;
@@ -563,6 +574,8 @@
   function showFrame(index){
     const previousRow=gallery.stage.querySelector('.edition-scroll');
     if(previousRow)gallery.offset=previousRow.scrollLeft;
+    const pages=gallery.stage.querySelector('.lichen-pages');
+    if(pages)gallery.pageScroll=pages.scrollTop;
     const view=$('#archive-object-view');
     view.classList.remove('in-edition','edge-print');
     gallery.stage.classList.remove('showing-edition');
@@ -681,7 +694,7 @@
     // Existing foto links refer to the original file order.
     const requested=editions[letterForItem(item)]?.order?.indexOf(entryFrame)??(entryFrame+offset);
     const first=hasSpread&&(!params.has('foto')||item.id==='remedios-varo')?-1:(frames[requested]?requested:0);
-    gallery={item,frames,stage,reading,hasSpread,review,index:0,inSequence:previous?.inSequence,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,readingPhoto:previous?.readingPhoto};
+    gallery={item,frames,stage,reading,hasSpread,review,index:0,inSequence:previous?.inSequence,paused:previous?.paused,origin:previous?.origin,offset:previous?.offset,pageScroll:previous?.pageScroll,readingPhoto:previous?.readingPhoto};
     $('#archive-object-display').replaceChildren(stage);
     $('#archive-object-title').textContent=copy.title;
     const label=$('#slide-letter');
@@ -901,7 +914,8 @@
         const current=choices.indexOf(document.activeElement);
         const index=current<0?(delta>0?0:choices.length-1):(current+delta+choices.length)%choices.length;
         choices[index].focus({preventScroll:true});
-        choices[index].scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
+        const page=choices[index].closest('.lichen-page');
+        (page||choices[index]).scrollIntoView({block:'nearest',inline:'nearest',behavior:'instant'});
       }else showFrame(gallery.index+delta);
       return;
     }

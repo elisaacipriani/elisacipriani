@@ -643,6 +643,46 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   top:var(--caption-top,75%);
   text-align:center;
 }
+/* Two viewport-height pages: the diptych, then the four field photographs. */
+.edition-spread.lichen-pages {
+  display:block;
+  overflow-y:auto;
+  overscroll-behavior-y:contain;
+  scroll-snap-type:y proximity;
+  scrollbar-width:none;
+}
+.lichen-pages::-webkit-scrollbar { display:none }
+.lichen-page {
+  position:relative;
+  display:grid;
+  place-items:center;
+  height:100%;
+  scroll-snap-align:start;
+}
+.lichen-page .study {
+  width:min(88cqw,78.2cqh);
+  height:min(76.522cqw,68cqh);
+}
+.lichen-page .edition-caption {
+  inset:calc(50% + min(38.261cqw,34cqh) + 3cqh) auto auto 50%;
+  transform:translateX(-50%);
+  text-align:center;
+}
+.lichen-photos {
+  display:grid;
+  grid-template-columns:repeat(4,minmax(0,1fr));
+  gap:.8cqw;
+  width:min(94cqw,288cqh);
+}
+.lichen-photos .edition-plate { width:100%; aspect-ratio:4 / 3 }
+.lichen-photos img { position:absolute; inset:0 }
+@container (max-aspect-ratio:11/10) {
+  .lichen-photos {
+    grid-template-columns:repeat(2,minmax(0,1fr));
+    width:min(92cqw,104cqh);
+    gap:1.5cqw;
+  }
+}
 .calder-layout {
   position:relative;
   top:-1.7cqh;
@@ -667,6 +707,8 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   aspect-ratio:var(--ratio);
 }
 .calder .edition-plate > img { position:absolute; inset:0 }
+.calder-archive .edition-plate { aspect-ratio:4 / 5 }
+.calder-archive .edition-plate > img { object-fit:cover }
 .calder .edition-caption {
   inset:calc(100% + 1em) auto auto 0;
   width:max-content;
