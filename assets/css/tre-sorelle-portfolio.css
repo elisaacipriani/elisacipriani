@@ -76,7 +76,12 @@
   overflow:clip;
   height:calc(var(--book-width) * 1.127);
   margin:0 calc(-1 * var(--pad));
-  background:radial-gradient(ellipse at 52% 49%,#dbdbda 0%,#cececd 55%,#c5c5c5 100%);
+  /* Smooth concrete with broad trowel marks and small mineral pores. */
+  background-color:#d9d9d6;
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='340' height='340'%3E%3Cfilter id='pores'%3E%3CfeTurbulence baseFrequency='.36' numOctaves='2' type='fractalNoise' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .13 0 0 0 0 .12 0 0 0 0 .1 5 0 0 0 -3.54'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23pores)' opacity='.42'/%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='840' height='840'%3E%3Cfilter id='mortar'%3E%3CfeTurbulence baseFrequency='.009 .014' numOctaves='6' type='fractalNoise' stitchTiles='stitch'/%3E%3CfeColorMatrix values='.55 .35 .1 0 0 .55 .35 .1 0 0 .55 .35 .1 0 0 0 0 0 0 1'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23mortar)' opacity='.245'/%3E%3C/svg%3E"),
+    radial-gradient(ellipse at 60% 35%,#f7f7f4 0%,#eeefed 52%,#dbdcda 100%);
 }
 @media(max-width:900px){
   .ts-origine-still{--book-width:min(87vw,92svh)}
@@ -113,10 +118,10 @@
   height:calc(var(--book-width) * .2);
   transform:translate(-50%,-50%);
   background:
-    radial-gradient(ellipse 46% 11% at 50% 50%,#111111a6,transparent 100%),
-    radial-gradient(ellipse 24% 30% at 34% 48%,#151516a6,transparent 98%),
-    radial-gradient(ellipse 32% 26% at 29% 53%,#15151555,transparent 100%),
-    radial-gradient(ellipse 25% 21% at 72% 46%,#171717a3,transparent 100%);
+    radial-gradient(ellipse 46% 7% at 50% 50%,#111111a6,transparent 100%),
+    radial-gradient(ellipse 20% 30% at 33% 48%,#151516a6,transparent 98%),
+    radial-gradient(ellipse 28% 26% at 29% 53%,#15151555,transparent 100%),
+    radial-gradient(ellipse 23% 22% at 73% 46%,#171717a3,transparent 100%);
 }
 .ts-origine-still::after{
   content:"";

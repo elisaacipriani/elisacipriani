@@ -20,6 +20,28 @@ h1:focus,h2:focus{outline:none}
  color:var(--lime);font:400 clamp(16px,1.25vw,20px)/1.14 var(--archive-font);
  text-wrap:balance;
 }
+/* Keep the Piedra introduction and its credit in the same reading flow. */
+#archive-object-view:has(.slide-stage[data-object="piedra"]) #work-intro {
+  grid-template-rows: minmax(min-content, 1fr) auto;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+}
+#archive-object-view:has(.slide-stage[data-object="piedra"]) .intro-text {
+  width: min(100%, 40ch);
+  overflow: visible;
+  font-size: clamp(16px, min(max(21px, 2.5vw), 3.85svh), 44px);
+}
+@media (max-width: 540px) {
+  #archive-object-view:has(.slide-stage[data-object="piedra"]) .intro-text {
+    font-size: clamp(16px, min(5.5vw, 2.85svh), 21px);
+  }
+}
+@media (max-height: 600px) {
+  #archive-object-view:has(.slide-stage[data-object="piedra"]) .intro-text {
+    width: min(100%, 64ch);
+    font-size: 16px;
+  }
+}
 @media(prefers-contrast:more){.archive-cover-note{color:#007322}}
 @media(max-height:440px) and (orientation:landscape){
  .archive-cover-note{max-width:29vw;font-size:14px;bottom:16px}

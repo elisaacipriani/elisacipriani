@@ -27,26 +27,31 @@
     ctx.drawImage(cover, 94, 49, 136, 1302, 0, 0, 282, width);
     ctx.drawImage(cover, 230, 49, 800, 1302, 282, 0, 1176, width);
     ctx.restore();
-    ctx.drawImage(left, 2, 3, 952, 1014, 0, 0, width / 2, 1028);
-    ctx.drawImage(right, 0, 3, 468, 1014, width / 2, 0, 399, 1028);
+    ctx.drawImage(left, 2, 3, 950, 1014, 0, 0, width / 2, 1028);
+    ctx.drawImage(right, 2, 3, 466, 1014, width / 2, 0, 399, 1028);
 
-    // Window light from the right. Keep the gutter thin and the top and bottom straight.
-    const light = ctx.createLinearGradient(0, 0, width, 0);
-    for (const [stop, color] of [
+    // Reflected light on the left leaf and a narrow recess on the right.
+    // Let the photograph run through the fold without a ruled line over it.
+    function shade(top, bottom, stops) {
+      const light = ctx.createLinearGradient(0, 0, width, 0);
+      for (const [stop, color] of stops) light.addColorStop(stop, color);
+      ctx.fillStyle = light;
+      ctx.fillRect(0, top, width, bottom - top);
+    }
+    shade(0, 1028, [
+      [0,'#18181819'],[.07,'#19191906'],[.26,'#ffffff05'],
+      [.435,'#ffffff09'],[.485,'#ffffff0c'],[.498,'#ffffff08'],
+      [.5,'#1313130e'],[.514,'#13131306'],[.58,'#ffffff0c'],
+      [.84,'#ffffff18'],[1,'#ffffff1e']
+    ]);
+    shade(1028, height, [
       [0,'#18181828'],[.07,'#1919190a'],[.26,'#ffffff08'],
-      [.42,'#ffffff17'],[.485,'#ffffff30'],[.498,'#ffffff40'],
-      [.5,'#ffffff00'],[.502,'#1d1d1d15'],[.56,'#ffffff16'],
+      [.355,'#ffffff0e'],[.406,'#ffffff3c'],[.455,'#ffffff91'],
+      [.487,'#ffffffe1'],[.497,'#fdfdfdff'],[.4985,'#f2f2f2ff'],
+      [.5,'#a3a3a2ff'],[.5015,'#b9b9b9ff'],[.505,'#dbdbdaff'],
+      [.522,'#e1e1e0eb'],[.56,'#eeeeeecc'],[.64,'#ffffff63'],
       [.84,'#ffffff26'],[1,'#ffffff30']
-    ]) light.addColorStop(stop, color);
-    ctx.fillStyle = light;
-    ctx.globalAlpha = .62;
-    ctx.fillRect(0, 0, width, 1028);
-    ctx.globalAlpha = 1;
-    ctx.fillRect(0, 1028, width, height - 1028);
-    ctx.fillStyle = '#1a19195c';
-    ctx.fillRect(width / 2 - 1, 0, 3, height);
-    ctx.fillStyle = '#ffffff63';
-    ctx.fillRect(width / 2 - 3, 0, 2, height);
+    ]);
 
     // Fine, irregular edges of the pages catch more light on the right.
     const leaves = [0, 2, 7, 9, 10, 14, 19, 21, 25, 28, 29, 34];
