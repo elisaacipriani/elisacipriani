@@ -70,61 +70,35 @@
   margin:0 auto clamp(58px,8vw,120px);
 }
 .ts-origine-still{
-  --book-width:min(59vw,96svh,1120px);
-  position:relative;
-  isolation:isolate;
-  overflow:clip;
-  height:calc(var(--book-width) * 1.127);
   margin:0 calc(-1 * var(--pad));
-  background:
-    linear-gradient(115deg,#fffef787,#fffef675),
-    #d9d8d4 url("../images/tre-sorelle/portfolio/origine-cement.webp") center / cover no-repeat;
+  overflow:clip;
 }
-@media(max-width:900px){
-  .ts-origine-still{--book-width:min(87vw,92svh)}
+.ts-origine-print{
+  position:relative;
+  --stock-size:384px;
 }
-.ts-origine-still > img,.ts-origine-still canvas{
-  position:absolute;
-  top:50%;
-  left:50%;
+.ts-origine-print > img{
   display:block;
+  width:100%;
   height:auto;
   max-height:none;
-  pointer-events:none;
 }
-.ts-origine-still > img{
-  width:calc(var(--book-width) * .857);
-  transform:translate(-50%,-50%) rotate(-90deg);
-  clip-path:inset(8.15% 3.3%);
-}
-.ts-origine-still.is-bound > img{opacity:0}
-.ts-origine-still canvas{
-  width:var(--book-width);
-  transform:translate(-50%,-50%);
-  font-size:calc(var(--book-width) * .01);
-  filter:drop-shadow(-.2em .22em .26em #11111157)
-    drop-shadow(-1.14em .35em .96em #15151538);
-}
-/* A sheet stack casts a longer shadow beneath each half, fading at the spine. */
-.ts-origine-still.is-bound::before{
-  content:"";
-  position:absolute;
-  left:50%;
-  top:calc(50% + var(--book-width) * .368);
-  width:calc(var(--book-width) * 1.08);
-  height:calc(var(--book-width) * .2);
-  transform:translate(-50%,-50%);
-  background:
-    radial-gradient(ellipse 46% 7% at 50% 50%,#111111a6,transparent 100%),
-    radial-gradient(ellipse 20% 30% at 33% 48%,#151516a6,transparent 98%),
-    radial-gradient(ellipse 28% 26% at 29% 53%,#15151555,transparent 100%),
-    radial-gradient(ellipse 23% 22% at 73% 46%,#171717a3,transparent 100%);
-}
-.ts-origine-still::after{
+/* Same stock as Colección. Follow the leaves of the 1536 × 1024 spread. */
+.ts-origine-print::after{
   content:"";
   position:absolute;
   inset:0;
   pointer-events:none;
-  opacity:.085;
-  background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='grain'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.65' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23grain)'/%3E%3C/svg%3E");
+  background:url("../images/coleccion-fibra.png") 0 0 / var(--stock-size) repeat;
+  opacity:.11;
+  clip-path:polygon(19.8% 14.6%,43% 14.15%,48.3% 14.35%,50% 14.9%,
+    52% 14.4%,56% 14.25%,80.1% 14.6%,80.25% 84.4%,
+    52% 84.6%,50% 84.4%,48% 84.7%,19.75% 84.6%);
+}
+@media(min-resolution:1.5dppx),(-webkit-min-device-pixel-ratio:1.5){
+  .ts-origine-print{--stock-size:192px}
+}
+@media(max-width:900px) and (orientation:portrait){
+  /* Keep both page edges and shadows while cropping the concrete. */
+  .ts-origine-print{margin-inline:-18%}
 }
