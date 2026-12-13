@@ -1,4 +1,4 @@
-#notas {background:white;color:#111; padding:clamp(56px,9vw,150px) 4vw;scroll-margin-top:60px}
+#notas {--notas-paper:#f1f1f1;background:var(--notas-paper);color:#111; padding:clamp(56px,9vw,150px) 4vw;scroll-margin-top:60px}
 #notas *,#nota-view *{box-sizing:border-box}
 #notas header{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 1.6vw clamp(58px,6.5vw,104px)}
 #notas h2,#notas p,#nota-view{font:400 clamp(11px,.9vw,14px)/1.24 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.018em;margin:0;text-transform:none}
@@ -9,7 +9,7 @@
 #notas .notas-grid button{min-width:0;width:74%;height:100%;cursor:zoom-in}
 #notas .notas-grid img{width:55%;height:auto;max-width:114px;display:block}
 #notas :focus-visible,#nota-view :focus-visible{outline:1px solid;outline-offset:5px}
-#nota-view{position:fixed;inset:0;border:0;padding:0;background:#fff;color:#111;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;overscroll-behavior:contain}
+#nota-view{position:fixed;inset:0;border:0;padding:0;background:var(--notas-paper);color:#111;width:100%;height:100%;max-width:none;max-height:none;overflow:hidden;overscroll-behavior:contain}
 #nota-view[open]{display:grid;place-items:center}
 #nota-view::backdrop{background:transparent}
 html:has(#nota-view[open]){overflow:hidden}
