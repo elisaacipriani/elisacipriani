@@ -620,18 +620,18 @@ button.edition-plate.opens-reading { cursor:pointer }
   height:auto;
   aspect-ratio:800 / 1189;
 }
-.solo[data-letter=T] .edition-plate {
+.solo:is([data-letter=T],[data-letter=Z]) .edition-plate {
   width:min(56cqw,36cqh,332px);
   height:auto;
   aspect-ratio:3 / 4;
 }
-.solo:is([data-letter=Q],[data-letter=R],[data-letter=T]) .edition-plate:not(.line-art) > img {
+.solo:is([data-letter=Q],[data-letter=R],[data-letter=T],[data-letter=Z]) .edition-plate:not(.line-art) > img {
   position:absolute;
   inset:0;
   object-fit:contain;
   object-position:center;
 }
-.in-edition.edge-print .edition-spread:is([data-letter=Q],[data-letter=R],[data-letter=T]) .edition-caption {
+.in-edition.edge-print .edition-spread:is([data-letter=Q],[data-letter=R],[data-letter=T],[data-letter=Z]) .edition-caption {
   color:var(--ink);
   text-shadow:none;
 }
