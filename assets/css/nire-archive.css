@@ -609,19 +609,24 @@ button.edition-plate.opens-reading { cursor:pointer }
   object-fit:cover;
   object-position:var(--focus);
 }
-/* Varo's vertical painting sits at the centre of the viewport.
-   Match the paper overlay to the exact proportions of the original. */
+/* Small centred prints. Keep the grain inside each original aspect ratio. */
+.solo[data-letter=Q] .edition-plate {
+  width:min(54cqw,calc(32cqh * 4 / 3),352px);
+  height:auto;
+  aspect-ratio:4 / 3;
+}
 .solo[data-letter=R] .edition-plate {
   width:min(46cqw,calc(42cqh * 800 / 1189),260px);
   height:auto;
   aspect-ratio:800 / 1189;
 }
-.solo[data-letter=R] .edition-plate > img {
+.solo:is([data-letter=Q],[data-letter=R]) .edition-plate:not(.line-art) > img {
   position:absolute;
   inset:0;
   object-fit:contain;
+  object-position:center;
 }
-.in-edition.edge-print .edition-spread[data-letter=R] .edition-caption {
+.in-edition.edge-print .edition-spread:is([data-letter=Q],[data-letter=R]) .edition-caption {
   color:var(--ink);
   text-shadow:none;
 }
@@ -896,7 +901,6 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   color:white;
   mix-blend-mode:difference;
 }
-.in-edition.edge-print .edition-spread[data-letter=Q] .edition-caption,
 .in-edition.edge-print .edition-spread[data-letter=H] .edition-caption,
 .in-edition.edge-print .edition-spread[data-letter=O] .edition-caption,
 .in-edition.edge-print .edition-spread[data-letter=Y] .edition-caption {
