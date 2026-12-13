@@ -31,7 +31,7 @@
     ctx.drawImage(right, 2, 3, 466, 1014, width / 2, 0, 399, 1028);
 
     // Reflected light on the left leaf and a narrow recess on the right.
-    // Let the photograph run through the fold without a ruled line over it.
+    // Match the crease across the photograph and the paper, keeping the ink visible.
     function shade(top, bottom, stops) {
       const light = ctx.createLinearGradient(0, 0, width, 0);
       for (const [stop, color] of stops) light.addColorStop(stop, color);
@@ -40,8 +40,9 @@
     }
     shade(0, 1028, [
       [0,'#18181819'],[.07,'#19191906'],[.26,'#ffffff05'],
-      [.435,'#ffffff09'],[.485,'#ffffff0c'],[.498,'#ffffff08'],
-      [.5,'#1313130e'],[.514,'#13131306'],[.58,'#ffffff0c'],
+      [.435,'#ffffff09'],[.485,'#ffffff16'],[.497,'#ffffff1f'],
+      [.4985,'#ffffff13'],[.5,'#0b0a0962'],[.5015,'#0f0e0d47'],
+      [.505,'#1211101c'],[.522,'#1313130b'],[.58,'#ffffff0c'],
       [.84,'#ffffff18'],[1,'#ffffff1e']
     ]);
     shade(1028, height, [
