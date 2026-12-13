@@ -72,7 +72,18 @@ body:has(#ts-reader:not([hidden])) .custom-cursor{z-index:5020;filter:invert(1)}
 @media (min-width:901px) and (max-width:1250px){.ts-book .tre-sorelle-section-heading h2{font-size:5.7vw}}
 
 .tre-sorelle-page .ts-book .ts-origine-still{
-  width:min(100%,66svh,760px);
+  position:relative;
+  width:min(100%,103svh,1100px);
+  aspect-ratio:1402 / 1122;
   margin:0 auto;
 }
-.ts-origine-still img{display:block;width:100%;height:auto}
+.ts-origine-still img{
+  position:absolute;
+  top:50%;
+  left:50%;
+  display:block;
+  width:calc(100% * 1122 / 1402);
+  height:auto;
+  max-height:none;
+  transform:translate(-50%,-50%) rotate(-90deg);
+}
