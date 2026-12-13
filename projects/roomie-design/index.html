@@ -230,7 +230,7 @@
         </div>
       </section>
 
-      <section id="notas" aria-labelledby="notas-title">
+      <div role="region" id="notas" style="display:block;width:100%" aria-labelledby="notas-title">
         <header>
           <h2 id="notas-title">Notas de Roomie</h2>
           <p><span class="design">Diseño editorial y curaduría visual por Elisa Cipriani</span><br><span class="texts">Textos de Valentina Preiti</span></p>
@@ -297,7 +297,7 @@
           <button type="button" class="nota-close" autofocus>Grilla −</button>
           <nav><button type="button" class="nota-prev">←</button><output aria-live="polite"></output><button type="button" class="nota-next">→</button></nav>
         </dialog>
-      </section>
+      </div>
 
       <section class="roomie-chapter roomie-academy" aria-labelledby="roomie-academy-title">
         <header class="roomie-chapter-heading">
@@ -342,5 +342,12 @@
     <script src="/assets/js/site.js?v=27"></script>
     <script src="/assets/js/language.js?v=86"></script>
     <script src="./notas.js"></script>
+    <script>
+      if (location.hash === "#notas") {
+        window.addEventListener("load", () => requestAnimationFrame(() => {
+          document.getElementById("notas").scrollIntoView({behavior: "instant"});
+        }), {once:true});
+      }
+    </script>
   </body>
 </html>
