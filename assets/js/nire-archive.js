@@ -233,7 +233,7 @@
     S:strip(5),
     T:{focus:'52% 45%'},
     U:{rows:[[0,1,2,3,4,5,6]],width:96,cap:38,scale:{1:1.48,3:1.48}},
-    V:{rows:[[0,1,2,3,4],[5,6,7,8,9]],width:86,cap:26},
+    V:{lead:0,rows:[[1,2,3,4,5,6,7,8,9]],width:96,cap:17},
     W:{focus:'50% 62%'},
     X:{focus:'51% 64%'},
     Y:{focus:'50% 56%'},
@@ -499,6 +499,12 @@
       spread.style.setProperty('--focus',layout.focus);
       spread.append(editionPlate(frames[0],0,true));
     }else{
+      // Keep the opening print centred when the strip scrolls on narrow screens.
+      if(layout.lead!=null){
+        const frame=frames[layout.lead],lead=editionPlate(frame,layout.lead,false);
+        lead.style.setProperty('--ratio',String(ratioFor(frame)));
+        spread.append(lead);
+      }
       const scroll=node('div','edition-scroll'),sheet=node('div','edition-sheet');
       const gap=layout.gap??.65;
       spread.style.setProperty('--gutter',gap+'cqw');
