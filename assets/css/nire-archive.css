@@ -486,9 +486,7 @@ body.viewing-slide{overflow:hidden}
 @media(prefers-contrast:more) { #work-intro { background: #000a; } }
 
 
-/* Series are sized in the space below the portfolio navigation. The same
-   rules compose the smaller pages of the comparison sheet. */
-body[data-archive-view=edicion] .archive-footer { display:none }
+/* Series are sized in the space below the portfolio navigation. */
 .edition-spread {
   position:relative;
   display:grid;
@@ -782,69 +780,73 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   width:min(44cqw,32cqh,270px);
   height:min(19cqh,160px);
 }
-/* Las flores de mamá: one paper record per screen, then a single row of ink drawings. */
-.flower-photo { grid-template:minmax(0,1fr) / minmax(0,1fr) }
-.flower-photo .edition-plate { width:100%; height:100% }
-.flower-image {
-  position:relative;
+/* Las flores de mamá: full viewport sheets followed by five ink drawings. */
+#archive-object-view.in-edition #archive-object-display:has([data-object="flores-de-mama"]) {
+  position:absolute;
+  inset:0;
+}
+.showing-edition[data-object="flores-de-mama"],
+.edition-pages[data-letter=J],
+.edition-pages[data-letter=J] > .edition-page {
+  width:100%;
+  height:100vh;
+  height:100dvh;
+  container-type:normal;
+}
+.flower-photo { display:block }
+.flower-photo .edition-plate {
+  position:absolute;
+  inset:0;
+  width:100%;
+  height:100%;
+  background:white url("../images/nire/archive/flores-de-mama/flor-02.png") center / auto 45% no-repeat;
+}
+.edition-spread[data-letter=J] .edition-plate > .flower-image {
   display:block;
   width:100%;
   height:100%;
-  overflow:hidden;
-  pointer-events:none;
-  container-type:size;
-}
-.flower-crop {
-  display:block;
-  position:absolute;
-  top:50%;
-  left:50%;
-  transform:translate(-50%,-50%);
-  width:max(100cqw,calc(100cqh * var(--ratio)));
-  aspect-ratio:var(--ratio);
-  overflow:hidden;
-}
-.flower-image.is-drawing .flower-crop { width:min(100cqw,calc(100cqh * var(--ratio))) }
-.flower-crop > img {
-  position:absolute;
-  max-width:none;
-  max-height:none;
-  transform-origin:0 0;
+  object-fit:cover;
   background:transparent;
+  pointer-events:none;
 }
-.flower-image:not(.is-drawing) img { filter:saturate(.46) contrast(.99) }
+.flower-photo .edition-plate > .flower-image,
+#archive-main .slide-stage[data-object="flores-de-mama"] > .flower-image:not(.is-drawing) {
+  filter:saturate(.46) contrast(.99);
+}
+.edition-spread[data-letter=J] .line-art > .flower-image { object-fit:contain }
 .slide-stage[data-object="flores-de-mama"] > .flower-image {
   position:absolute;
   top:44%;
   left:50%;
   transform:translate(-50%,-50%);
+  object-fit:contain;
 }
 @media(max-aspect-ratio:1/1){
   .slide-stage[data-object="flores-de-mama"] > .flower-image { top:42% }
 }
 .flower-row {
   display:grid;
-  grid-template-columns:1fr 1fr 1fr 1fr 2fr;
-  gap:min(3.5cqw,5cqh);
-  width:min(86cqw,113cqh,940px);
+  grid-template-columns:repeat(4,minmax(0,1fr)) minmax(0,2fr);
+  gap:min(3.5vw,5vh);
+  width:min(86vw,113vh,940px);
   align-items:center;
 }
 .flower-row .line-art {
   width:100%;
-  height:min(22cqw,24cqh,200px);
+  height:min(22vw,24vh,200px);
   background:transparent;
 }
-.flower-row .line-art:nth-child(2) { height:min(15cqw,16cqh,134px) }
-.flower-row .line-art:nth-child(4) { height:min(18cqw,20cqh,166px) }
+.flower-row .line-art:nth-child(2) { height:min(15vw,16vh,134px) }
+.flower-row .line-art:nth-child(4) { height:min(18vw,20vh,166px) }
 .in-edition.edge-print .flower-drawings .edition-caption {
-  inset:auto auto 10cqh 50%;
+  inset:auto auto 10vh 50%;
   transform:translateX(-50%);
   width:max-content;
   color:var(--ink);
   text-shadow:none;
 }
-@container (max-aspect-ratio:3/4) {
-  .flower-row { width:92cqw; gap:2cqw }
+@media (max-aspect-ratio:3/4) {
+  .flower-row { width:92vw; gap:2vw }
 }
 /* The smallest photograph in the triptych measures 360 by 480 pixels. */
 .edition-spread[data-letter=F] { --photo-limit:380px }
@@ -862,8 +864,8 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
 .edition-spread[data-letter=F] .edition-plate::after,
 .slide-stage.has-print[data-object="fernanda-laguna"]::after { opacity:.065 }
 .edition-spread[data-letter=F] .edition-caption { top:calc(48% + min(24cqh,19.27cqw,var(--photo-limit) / 2) + 2.5cqh) }
-.edition-spread[data-letter=M],.edition-spread[data-letter=V] { --caption-top:84% }
-.edition-spread[data-letter=S] { --caption-top:70% }
+.edition-spread[data-letter=V] { --caption-top:84% }
+.edition-spread:is([data-letter=M],[data-letter=S]) { --caption-top:70% }
 .in-edition.edge-print .edition-caption {
   color:white;
   text-shadow:0 1px 5px #000b;
@@ -891,49 +893,11 @@ button.edition-caption:hover { text-decoration:underline; text-underline-offset:
   .showing-edition .edition-plate { scroll-snap-align:center }
   .showing-edition .edition-sheet { padding-inline:4cqw }
   .showing-edition .series:not([data-letter=F]) .edition-caption { top:82%; }
-  .showing-edition .series:is([data-letter=M],[data-letter=V]) .edition-caption { top:84% }
-  .showing-edition .series[data-letter=S] .edition-caption { top:67% }
+  .showing-edition .series[data-letter=V] .edition-caption { top:84% }
+  .showing-edition .series:is([data-letter=M],[data-letter=S]) .edition-caption { top:67% }
   .showing-edition .edition-row, .showing-edition .edition-sheet { gap:1.6cqw }
 }
 @media(max-height:470px) {
   .edition-caption { font-size:10px; gap:2px; max-width:80%; }
-  .edition-spread:is([data-letter=M],[data-letter=V]) .edition-caption { top:83% }
+  .edition-spread[data-letter=V] .edition-caption { top:83% }
 }
-/* The comparison view has its own address. It never interrupts a draw. */
-#edition-index {
-  padding:clamp(34px,6vh,84px) var(--edge) 12vh;
-  color:var(--ink);
-}
-.edition-head {
-  display:flex;
-  align-items:baseline;
-  justify-content:space-between;
-  margin-bottom:clamp(28px,4vw,68px);
-}
-.edition-head h1 {
-  font:400 clamp(28px,3.6vw,64px)/1 var(--archive-font);
-  letter-spacing:-.055em;
-}
-.edition-head a { font-size:12px }
-#edition-grid {
-  display:grid;
-  grid-template-columns:repeat(3,minmax(0,1fr));
-  gap:clamp(42px,5vw,88px) clamp(14px,2vw,36px);
-}
-.edition-link { display:block; min-width:0 }
-.edition-sample { aspect-ratio:1.6; overflow:hidden; pointer-events:none }
-.edition-sample .edition-plate::after { opacity:.09 }
-.edition-sample .edition-scroll { top:50%;overflow:hidden; }
-.edition-key {
-  display:grid;
-  grid-template-columns:2em 1fr;
-  align-items:baseline;
-  margin-top:12px;
-  font:400 clamp(11px,.87vw,14px)/1.16 var(--archive-font);
-  letter-spacing:-.012em;
-}
-.edition-key > span:first-child { font-size:1.28em }
-.edition-link:hover .edition-key > span:last-child,
-.edition-head a:hover { text-decoration:underline; text-underline-offset:3px }
-@media(max-width:960px) { #edition-grid { grid-template-columns:repeat(2,minmax(0,1fr)) } }
-@media(max-width:580px) { #edition-grid { grid-template-columns:1fr } }
