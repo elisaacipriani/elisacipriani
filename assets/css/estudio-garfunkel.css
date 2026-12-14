@@ -112,16 +112,12 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 
 .legend{justify-content:center;margin-top:clamp(42px,7svh,86px)}
 
-.sheet.window{padding:var(--pad);min-height:100svh;background:var(--paper)}
-.layouts{width:100%;display:grid;gap:clamp(68px,10vw,180px)}
-.duo{display:grid;grid-template-columns:43% 1fr 17%;grid-template-rows:1fr;gap:2.6vw;min-height:85svh}
-.leadpic{grid-row:1;grid-column:1;position:relative;min-height:52vw}
-.leadpic .shot,.leadpic img{position:absolute;inset:0;height:100%;object-fit:cover}
-.leadpic .shot img{height:100%}
-.inset{grid-area:1/3;display:grid;align-items:start;gap:6px;grid-template-columns:1fr 1fr}
-.inset .shot:first-child{grid-column:1/-1}
-.inset .shot:nth-child(2){grid-column:2/3}
-.duo .note{grid-area:1/2;align-self:end;max-width:18em}
+#fiestas{min-height:76svh;padding:clamp(72px,12svh,155px) 5vw}
+#fiestas figure{width:min(100%,77vw,114svh,1060px);min-width:0}
+#fiestas .window-row{display:grid;grid-template-columns:108fr repeat(3,81fr) 256fr;gap:clamp(3px,.65vw,12px);filter:grayscale(1)}
+#fiestas .shot img{width:100%;height:auto}
+#fiestas figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-top:16px;font-size:var(--small)}
+#fiestas figcaption p{max-width:44ch;text-wrap:pretty}
 .note h2{font-size:clamp(19px,1.6vw,28px);letter-spacing:-.045em;margin-bottom:12px}
 .note .tag{margin-bottom:20px}
 
@@ -134,7 +130,6 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .camarin .note{grid-column:4/10}
 .desk{width:min(95vw,119svh)}
 
-.duo{min-height:70svh}
 }
 @media(max-width:760px){
 :where(.eg){--head:48px;--small:11px;--body:12px}
@@ -170,11 +165,9 @@ h1{font-size:clamp(28px,7vw,35px)}
 .legend{margin-top:28px;align-items:center;gap:.55em;flex-direction:column}
 .single+.legend,#unicenter .legend{margin-top:55px}
 .single .phone{width:min(62vw,35svh)}
-.duo{grid-template-columns:2.45fr 1fr;grid-template-rows:auto auto;min-height:0;gap:16px}
-.leadpic{grid-area:1/1;min-height:95vw}
-.inset{grid-area:1/2}
-.inset .shot:nth-child(2){grid-column:1/-1}
-.duo .note{grid-area:2/1/3/-1;max-width:24em;padding:12px 0 8px}
+#fiestas{min-height:52svh}
+#fiestas figure{width:100%}
+#fiestas figcaption{display:grid;gap:10px;margin-top:12px}
 
 .composition{width:min(100%,440px)}
 .sheet .composition .note{grid-column:2/20;grid-row:1;margin:0 0 38px;max-width:18em}
