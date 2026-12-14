@@ -146,7 +146,7 @@ function syncStories(){
   const next=(active+1)%slides.length;
   const image=slides[next].firstElementChild;
   if(image.complete && image.naturalWidth)displayStory(next);
- },3000);
+ },2500);
 }
 new IntersectionObserver(([entry])=>{
  inView=entry.intersectionRatio>=.4;
