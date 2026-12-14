@@ -56,7 +56,7 @@ dialog[open]{display:grid;grid-template-rows:54px minmax(0,1fr) 62px;padding:0 v
 :where(.eg, #directory, #viewer){--blue:#222;--small:clamp(11px,.8vw,13px);--body:clamp(12px,.96vw,15px)}
 button{border-radius:0;-webkit-appearance:none;appearance:none}
 .bar .browse{order:2}.langs{order:3}
-:is(.browse,.switch button,.tools button,.firstpage,.movieplay):hover,.switch [aria-pressed=true]{text-decoration:underline;text-underline-offset:.32em;text-decoration-thickness:1px}
+:is(.browse,.switch button,.tools button,.firstpage,.movieplay):hover,.switch [aria-pressed=true]{color:#000}
 .titlepage{align-items:end}
 .cover{min-height:calc(86svh - var(--head))}
 .sheet{min-height:92svh;padding-block:clamp(58px,10svh,156px);scroll-margin-top:calc(-1 * var(--head))}
@@ -76,7 +76,8 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .under>span:last-child{text-align:right}
 .switch{flex-wrap:wrap;text-align:left;gap:.3em 1.55em}
 .switch button{padding:6px 0;text-align:left}
-.switch [aria-pressed=false]{color:#686868}
+.switch [aria-pressed=false]{color:#747474}
+.switch [aria-pressed=true]{font-weight:500;color:#111}
 .switch button:only-child{text-decoration:none;cursor:default}
 .sheet.strip{min-height:81svh;padding-inline:5vw}
 .album{width:100%;min-width:0}
@@ -85,9 +86,9 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .rowfilm::-webkit-scrollbar,.roll::-webkit-scrollbar{display:none}
 .rowfilm .shot{flex:0 0 calc((100% - 6vw)/9);scroll-snap-align:start;aspect-ratio:4/5}
 .rowfilm .shot img{width:100%;height:100%;object-fit:cover}
-.nautica .rowfilm{justify-content:center}
-.nautica .rowfilm .shot{flex-basis:13.4%}
-.portsaid .rowfilm .shot,.nautica .panel:last-child .rowfilm .shot{aspect-ratio:3/4}
+:is(.hunter,.nautica) .rowfilm{justify-content:center}
+:is(.hunter,.nautica) .rowfilm .shot{flex-basis:13.4%}
+.portsaid .rowfilm .shot{aspect-ratio:3/4}
 .under .arrows,.stepper .arrows{gap:10px}
 .arrows button{font-size:17px;line-height:1;min-width:32px;min-height:28px}
 .rowfilm .shot:focus-visible,.roll .shot:focus-visible{outline-offset:-3px}
@@ -119,12 +120,10 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .glass video,.glass .shot,.glass .shot img{display:block;width:100%;height:100%;border-radius:14% / 6.5%;object-fit:cover;background:#000}
 .glass .shot{padding:0;overflow:hidden}
 .glass .shot:focus-visible{outline:2px solid white;outline-offset:-4px}
-#invitacion .devices:not(.single) .glass img{object-position:left center}
 #hunter-stories .phone:first-child .glass img{object-position:10% center}
 #hunter-stories .phone:last-child .glass img{object-fit:contain;background:#fff}
 #unicenter .devices:not(.single) .phone:last-child .glass img{object-fit:contain;background:#0a1b2b}
 .single .phone{width:min(65vw,36svh,430px)}
-#invitacion .single img{object-fit:contain;background:#e9dcc4}
 .movieplay{position:absolute;top:100%;margin-top:12px;font-size:var(--small);padding:4px 14px}
 .legend{justify-content:center;margin-top:clamp(42px,7svh,86px)}
 .legend .switch{justify-content:center}
@@ -200,15 +199,14 @@ h1{font-size:clamp(28px,7vw,35px)}
 .sheet.strip{min-height:68svh}
 .album .spreadhead{margin-bottom:9svh;flex-wrap:wrap;gap:8px}
 .rowfilm{gap:6px}
-.rowfilm .shot,.nautica .rowfilm .shot{flex-basis:30.5%}
-.nautica .rowfilm{justify-content:start}
+.rowfilm .shot,:is(.hunter,.nautica) .rowfilm .shot{flex-basis:30.5%}
+:is(.hunter,.nautica) .rowfilm{justify-content:start}
 .under{gap:10px;flex-wrap:wrap}
 .hunter .under>span:last-child{max-width:17em;text-align:left}
 .sheet.digital{min-height:75svh}
 .desk{width:97vw}
 .lid{box-shadow:inset 0 0 0 1px #888}
 .deskbar{grid-template-columns:1fr auto;max-width:89vw;gap:14px}
-.chooser{grid-column:1/3;grid-row:2}
 .deskbar .switch{gap:3px 16px}
 .screen .mail{width:74%}
 .sheet.phones{min-height:70svh;overflow:hidden;padding:65px 0}
@@ -255,17 +253,29 @@ h1{font-size:clamp(28px,7vw,35px)}
 .laptop .lid{position:absolute;inset:0 6% 2.5%;aspect-ratio:auto;margin:0;min-height:0}
 .deskbar{grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;gap:16px;max-width:95%;margin-top:clamp(26px,4svh,60px)}
 .deskbar .tools{justify-self:end}
-.deskbar .chooser{position:relative;min-width:0;display:flex;align-items:baseline;gap:1.6em}
-.chooser .switch{display:none;position:absolute;z-index:2;bottom:calc(100% + 8px);left:0;background:white;width:max-content;max-width:85vw;padding:12px 20px 16px;box-shadow:0 2px 24px #0001}
-.chooser .switch.visible{display:grid;grid-template-columns:1fr}
-.chooser .chosen{min-width:0;text-align:left;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.chosen:after{content:" ⌄";margin-left:4px}
-.deskbar .arrows{align-items:center;gap:.8em}
-.deskbar output{font-variant-numeric:tabular-nums}
-.deskbar .arrows button{padding:0}
+#camarin-redes .phone img{object-fit:contain;background:#ececed}
+#camarin-redes .phone:nth-child(2) img{object-fit:cover}
+#camarin-redes .devices{gap:min(3.5vw,6svh)}
+#camarin-redes .composition{max-width:100%}
+#camarin-redes .studio{min-width:0}
+#camarin-redes:has(.devices:not([hidden])){padding-inline:0}
+#demaria-stories .phone:first-child img{object-position:20% center}
+#demaria-redes .feature img{object-fit:contain}
+#demaria-redes .feature{background:#fff}
+#demaria-redes .negative{width:min(42%,15svh)}
+#demaria-redes .negative:nth-child(even){width:min(33%,12svh)}
+.deskbar .switch{align-items:center;justify-content:center}
+.deskbar .switch button,.legend button{padding:9px 0}
+.deskbar .switch [aria-pressed=true],.legend [aria-pressed=true],.layouts [aria-pressed=true]{font-weight:500;color:#111}
+.deskbar .switch [aria-pressed=false],.legend [aria-pressed=false],.layouts [aria-pressed=false]{color:#737373}
 @media(max-width:760px){
- .deskbar{grid-template-columns:1fr auto;gap:10px;max-width:88vw}
- .deskbar .chooser{grid-row:1;grid-column:1/-1;justify-content:space-between}
- .deskbar .arrows{margin-left:-8px}
- .chooser .switch{left:auto;right:0}
+ .deskbar{grid-template-columns:1fr auto;gap:6px 12px;max-width:88vw}
+ .deskbar .switch{grid-column:1/3;grid-row:1;justify-content:flex-start;gap:24px}
+ .deskbar .tools{grid-column:2;grid-row:2}
+ #camarin-redes .devices:not(.single){gap:4.5vw}
+ .deskbar>span{grid-row:1;grid-column:1/-1}
+ #demaria-redes .negative{width:60%}
+ #demaria-redes .negative:nth-child(even){width:48%}
 }
+
+#invitacion .devices .glass img{object-position:left center}

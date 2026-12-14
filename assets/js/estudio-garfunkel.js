@@ -127,33 +127,6 @@ const dialogs=$$('dialog');
 for(const modal of dialogs)new MutationObserver(syncFilm).observe(modal,{attributes:true,attributeFilter:['open']});
 for(const desk of $$('.desk')){
  const screen=$('.screen',desk),control=$('.play',desk),zoom=$('.enlarge',desk);
- const chooser=$('.chooser',desk),list=$('.switch',chooser),choices=$$('[data-pick]',list);
- const caption=document.createElement('button');
- caption.className='chosen';
- const count=document.createElement('output'),arrows=document.createElement('div');
- arrows.className='arrows';
- arrows.innerHTML=$('.stepper .arrows').innerHTML;
- arrows.insertBefore(count,arrows.lastElementChild);
- chooser.after(arrows);
- chooser.prepend($('h2',desk),caption);
- const selected=()=>choices.findIndex(n=>n.getAttribute('aria-pressed')==='true');
- function expand(on){
-  list.classList.toggle('visible',on);caption.setAttribute('aria-expanded',String(on));
- }
- function currentName(){
-  const j=selected();
-  caption.innerHTML=choices[j].innerHTML;
-  count.textContent=String(j+1).padStart(2,'0')+' / '+String(choices.length).padStart(2,'0');
-  expand(false);
- }
- caption.onclick=()=>{const on=!list.classList.contains('visible');expand(on);if(on)choices[selected()].focus({preventScroll:true})};
- list.addEventListener('click',()=>{expand(false);caption.focus({preventScroll:true})});
- document.addEventListener('click',e=>{if(!chooser.contains(e.target))expand(false)});
- document.addEventListener('keydown',e=>{if(e.key==='Escape'&&list.classList.contains('visible')){expand(false);caption.focus({preventScroll:true})}});
- chooser.addEventListener('focusout',e=>{if(e.relatedTarget&&!chooser.contains(e.relatedTarget))expand(false)});
- buttons(arrows,d=>choices[(selected()+choices.length+d)%choices.length].click());
- currentName();
- desk.addEventListener('selected',currentName);
  let auto=!reduced,onScreen=false,pos=0,stamp=0,raf=0,delay=0;
  const max=()=>screen.scrollHeight-screen.clientHeight;
  function label(){
@@ -186,6 +159,7 @@ for(const desk of $$('.desk')){
  screen.addEventListener('scroll',()=>{if(!auto)label()},{passive:true});
  desk.addEventListener('selected',()=>{screen.scrollTop=0;auto=!reduced;run(1550)});
  document.addEventListener('translation',label);
+ for(const image of $$('img',screen))image.addEventListener('load',()=>{if(show(image))run(1200)});
  new ResizeObserver(()=>run(800)).observe(screen);
  new IntersectionObserver(([e])=>{onScreen=e.intersectionRatio>=.54;run(1500)},{threshold:[0,.54]}).observe(screen);
  run();
@@ -196,9 +170,10 @@ for(const entry of $$('.entry')){
  const sheet=$(entry.hash);
  if(filter==='letters'||filter==='web'){
   const pos=$$('.screen .panel',sheet).findIndex(el=>el.classList.contains(filter==='letters'?'mail':'web'));
-  if(pos>=0)$$('[data-pick]',sheet)[pos].click();
+  if(pos>=0&&sheet.querySelector("[data-pick]"))$$('[data-pick]',sheet)[pos].click();
  }
  if(sheet.id==='unicenter')$$('[data-pick]',sheet)[filter==='social'?1:0].click();
  });
 }
 })();
+
