@@ -27,6 +27,9 @@ function step(delta){
  const target=group[current];
  const reading=target.classList.contains('tall');
  stage.classList.toggle('reading',reading);v.classList.toggle('reading',reading);
+ const pack=!!target.closest('#packaging');
+ v.classList.toggle('pack-view',pack);
+ img.parentElement.style.cssText=pack?target.style.cssText:'';
  img.src=target.firstElementChild.src;img.alt=target.dataset[lang];
  stage.scrollTop=0;
  q('#caption').textContent=img.alt;
@@ -39,7 +42,6 @@ function openShot(el){
  current=group.indexOf(el);v.classList.toggle('solo',group.length===1);step(0);v.showModal();stage.focus({preventScroll:true});
 }
 shots.forEach(el=>el.onclick=()=>openShot(el));
-q('.firstpage').onclick=()=>openShot(q('.pages .shot'));
 
 q('#close').onclick=()=>v.close();
 q('#prev').onclick=()=>step(-1);
@@ -177,3 +179,101 @@ for(const entry of $$('.entry')){
 }
 })();
 
+
+// Navegación de las piezas de packaging, como en la grilla editorial de Roomie.
+(()=>{
+  const grid=document.querySelector('#packaging .pages');
+  const reduced=matchMedia('(prefers-reduced-motion: reduce)');
+  const viewport=grid.parentElement;
+  const clamp=(n,min,max)=>Math.min(max,Math.max(min,n));
+  const camera={scale:1,x:0,y:0};
+  const target={...camera};
+  let frame=0,previous=0;
+
+  // Interpolate the entire transform together so the focal point stays still.
+  function draw(time){
+    const dt=previous?Math.min(64,time-previous):16;
+    previous=time;
+    const ease=reduced.matches?1:1-Math.exp(-dt/44);
+    for(const key of ['scale','x','y'])camera[key]+=(target[key]-camera[key])*ease;
+    const done=Math.abs(target.scale-camera.scale)<0.00005 &&
+      Math.hypot(target.x-camera.x,target.y-camera.y)<0.06;
+    if(done)Object.assign(camera,target);
+    const {scale,x,y}=camera;
+    grid.style.transform=scale===1?'':'translate('+x+'px,'+y+'px) scale('+scale+')';
+    if(done)frame=previous=0;
+    else frame=requestAnimationFrame(draw);
+  }
+  function move(box,scale,x,y){
+    x=clamp(x,box.width*(1-scale),0);
+    y=clamp(y,box.height*(1-scale),0);
+    if(scale===target.scale && x===target.x && y===target.y)return false;
+    Object.assign(target,{scale,x,y});
+    if(!frame)frame=requestAnimationFrame(draw);
+    return true;
+  }
+  function zoom(value,clientX,clientY){
+    const box=viewport.getBoundingClientRect();
+    const px=clamp(clientX-box.left,0,box.width);
+    const py=clamp(clientY-box.top,0,box.height);
+    const scale=clamp(value,1,5);
+    const ratio=scale/target.scale;
+    // Recompute the point beneath the pointer for every pinch, including at 2x+.
+    move(box,scale,px-(px-target.x)*ratio,py-(py-target.y)*ratio);
+  }
+
+  let gestureBase=0,touchBase=0,startDistance=0,lastWheel=-Infinity;
+  viewport.addEventListener('wheel',e=>{
+    if(e.metaKey)return;
+    const unit=e.deltaMode===1?16:e.deltaMode===2?innerHeight:1;
+    if(e.ctrlKey){
+      e.preventDefault();
+      if(gestureBase||touchBase)return;
+      lastWheel=performance.now();
+      zoom(target.scale*Math.exp(-e.deltaY*unit*0.01),e.clientX,e.clientY);
+    }else if(target.scale>1 && !gestureBase && !touchBase){
+      // At either edge normal page scrolling resumes.
+      if(move(viewport.getBoundingClientRect(),target.scale,
+        target.x-e.deltaX*unit,target.y-e.deltaY*unit))e.preventDefault();
+    }
+  },{passive:false});
+
+  // Safari on macOS reports cumulative magnification and may omit coordinates.
+  let pointer,focus;
+  viewport.addEventListener('mousemove',e=>{pointer={x:e.clientX,y:e.clientY}});
+  viewport.addEventListener('gesturestart',e=>{
+    e.preventDefault();
+    if(touchBase||performance.now()-lastWheel<120)return;
+    focus=pointer||{x:e.clientX,y:e.clientY};
+    gestureBase=target.scale;
+  },{passive:false});
+  viewport.addEventListener('gesturechange',e=>{
+    e.preventDefault();
+    if(gestureBase && e.scale>0)zoom(gestureBase*e.scale,focus.x,focus.y);
+  },{passive:false});
+  viewport.addEventListener('gestureend',()=>{gestureBase=0});
+
+  const distance=(a,b)=>Math.hypot(a.clientX-b.clientX,a.clientY-b.clientY);
+  viewport.addEventListener('touchstart',e=>{
+    if(e.touches.length!==2||gestureBase)return;
+    startDistance=distance(...e.touches);
+    if(startDistance)touchBase=target.scale;
+  },{passive:true});
+  viewport.addEventListener('touchmove',e=>{
+    if(!touchBase||e.touches.length!==2)return;
+    if(e.cancelable)e.preventDefault();
+    const [a,b]=e.touches;
+    zoom(touchBase*distance(a,b)/startDistance,(a.clientX+b.clientX)/2,(a.clientY+b.clientY)/2);
+  },{passive:false});
+  function release(){touchBase=gestureBase=0}
+  viewport.addEventListener('touchend',release);
+  viewport.addEventListener('touchcancel',release);
+  window.addEventListener('blur',release);
+  let width=viewport.clientWidth;
+  new ResizeObserver(()=>{
+    if(viewport.clientWidth===width)return;
+    width=viewport.clientWidth;
+    release();
+    move(viewport.getBoundingClientRect(),1,0,0);
+  }).observe(viewport);
+})();
