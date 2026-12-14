@@ -65,7 +65,8 @@ button{border-radius:0;-webkit-appearance:none;appearance:none}
 .bleed.hunter .shot img{width:116%;left:-5.5%;object-position:50% 17%}
 .bleed.demaria .shot img{width:111.2%;left:-5.6%;object-position:50% 33%}
 .bleed.nautica img{object-position:50% 37%}
-.bleed.camarin img{object-position:50% 10%}
+.bleed.camarin{min-height:53vw}
+.bleed.camarin img{object-position:72% 57%}
 .bleed.portsaid{height:52.72vw}
 .bleed .shot:focus-visible{outline:1px solid white;outline-offset:-6px}
 .folio,.legend,.switch,.tools,.under,.spreadhead,.stepper,.arrows{display:flex;align-items:baseline;gap:1.65em}
@@ -194,7 +195,7 @@ h1{font-size:clamp(28px,7vw,35px)}
 .bleed{height:min(115vw,84svh)}
 .bleed.portsaid{height:65vw}.bleed.portsaid img{object-position:26% center}
 .bleed.demaria{height:89vw}.bleed.demaria .shot img{object-position:33% center}
-.bleed.camarin{height:93vw}.bleed.camarin img{object-position:30% top}
+.bleed.camarin{height:93vw}
 .bleed.hunter .shot img{object-position:54% 30%}
 .sheet.strip{min-height:68svh}
 .album .spreadhead{margin-bottom:9svh;flex-wrap:wrap;gap:8px}
