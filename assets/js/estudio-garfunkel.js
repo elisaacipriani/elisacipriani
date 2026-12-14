@@ -30,7 +30,7 @@ function step(delta){
  const pack=!!target.closest('#packaging');
  v.classList.toggle('pack-view',pack);
  img.parentElement.style.cssText=pack?target.style.cssText:'';
- v.classList.toggle('story-view',target.matches('#camarin-stories .phone:first-child .shot'));
+ v.classList.toggle('story-view',target.matches('#camarin-stories .blue-story'));
  img.src=target.firstElementChild.src;img.alt=target.dataset[lang];
  stage.scrollTop=0;
  q('#caption').textContent=img.alt;
@@ -128,6 +128,38 @@ document.addEventListener('visibilitychange',syncFilm);
 new IntersectionObserver(([e])=>{visible=e.intersectionRatio>=.28;syncFilm()},{threshold:[0,.28]}).observe(studio);
 const dialogs=$$('dialog');
 for(const modal of dialogs)new MutationObserver(syncFilm).observe(modal,{attributes:true,attributeFilter:['open']});
+{
+// El Camarín shares one iPhone across the three stories.
+const phone=$('#camarin-stories .phone');
+const slides=$$('.shot',phone);
+const motion=matchMedia('(prefers-reduced-motion: reduce)');
+let active=0, timer=0, inView=false;
+function displayStory(index){
+ slides[active].hidden=true;
+ active=index;
+ slides[active].hidden=false;
+}
+function syncStories(){
+ clearInterval(timer);
+ if(!inView || motion.matches || document.hidden || $('dialog[open]') || phone.querySelector(':focus-visible'))return;
+ timer=setInterval(()=>{
+  const next=(active+1)%slides.length;
+  const image=slides[next].firstElementChild;
+  if(image.complete && image.naturalWidth)displayStory(next);
+ },3000);
+}
+new IntersectionObserver(([entry])=>{
+ inView=entry.intersectionRatio>=.4;
+ if(inView)slides.forEach(slide=>slide.firstElementChild.loading='eager');
+ if(!entry.isIntersecting && !phone.querySelector(':focus-visible'))displayStory(0);
+ syncStories();
+},{threshold:[0,.4]}).observe(phone);
+phone.addEventListener('focusin',syncStories);
+phone.addEventListener('focusout',()=>requestAnimationFrame(syncStories));
+document.addEventListener('visibilitychange',syncStories);
+motion.addEventListener('change',syncStories);
+for(const modal of dialogs)new MutationObserver(syncStories).observe(modal,{attributes:true,attributeFilter:['open']});
+}
 for(const desk of $$('.desk')){
  const screen=$('.screen',desk),control=$('.play',desk),zoom=$('.enlarge',desk);
  let auto=!reduced,onScreen=false,pos=0,stamp=0,raf=0,delay=0;
