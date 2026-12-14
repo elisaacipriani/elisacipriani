@@ -254,7 +254,6 @@ h1{font-size:clamp(28px,7vw,35px)}
 #camarin-redes .composition{max-width:100%}
 #camarin-redes .studio{min-width:0}
 #camarin-redes:has(.devices:not([hidden])){padding-inline:0}
-#demaria-stories .phone:first-child img{object-position:20% center}
 #demaria-redes .feature img{object-fit:contain}
 #demaria-redes .feature{background:#fff}
 #demaria-redes .negative{width:min(42%,15svh)}
@@ -273,7 +272,6 @@ h1{font-size:clamp(28px,7vw,35px)}
  #demaria-redes .negative:nth-child(even){width:48%}
 }
 
-#invitacion .devices .glass img{object-position:left center}
 
 .eg #packaging{display:block;min-height:0;overflow:clip;padding:clamp(64px,9vw,150px) 0;scroll-margin-top:54px;color:#111}
 #packaging .pack-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 5.6vw clamp(58px,6.5vw,104px)}
