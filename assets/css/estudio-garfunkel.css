@@ -287,11 +287,13 @@ h1{font-size:clamp(28px,7vw,35px)}
 #packaging .shot.portrait{width:63%;max-width:160px}
 #packaging img{-webkit-user-drag:none}
 #viewer.pack-view{background:#f1f1f1}
-#viewer.pack-view .stage{align-items:center}
+#viewer.pack-view .stage,#viewer.story-view .stage{align-items:center}
 .view-frame{display:contents}
 #viewer.pack-view .view-frame{display:block;width:min(100%,calc(var(--w)*1px),calc((100svh - 116px)*var(--w)/var(--h)))}
 #packaging .shot,#viewer.pack-view .view-frame,.entry .pack-thumb{display:block;position:relative;aspect-ratio:var(--w)/var(--h);overflow:hidden}
 #packaging .shot img,#viewer.pack-view #view,.entry .pack-thumb img{position:absolute;width:var(--size);max-width:none;left:var(--left);top:var(--top);height:auto;aspect-ratio:1800/1283}
+#camarin-stories .phone:first-child img{transform:scale(1.03)}
+#viewer.story-view #view{width:auto;max-width:100%;height:auto;max-height:100%;clip-path:inset(1.22% 2.35% 1.15% 1.7%)}
 @media(max-width:760px){
  #packaging .pack-head{margin:0 5vw 48px;display:block}
  #packaging p{margin-top:12px;text-align:left;max-width:40ch;text-wrap:pretty}

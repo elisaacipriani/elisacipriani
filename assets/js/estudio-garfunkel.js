@@ -30,6 +30,7 @@ function step(delta){
  const pack=!!target.closest('#packaging');
  v.classList.toggle('pack-view',pack);
  img.parentElement.style.cssText=pack?target.style.cssText:'';
+ v.classList.toggle('story-view',target.matches('#camarin-stories .phone:first-child .shot'));
  img.src=target.firstElementChild.src;img.alt=target.dataset[lang];
  stage.scrollTop=0;
  q('#caption').textContent=img.alt;
