@@ -247,13 +247,21 @@ h1{font-size:clamp(28px,7vw,35px)}
 .screen .mail + .web{margin-top:5%}
 
 #demaria-redes{padding:0;min-height:0;display:block}
-#demaria-redes .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr))}
-#demaria-redes .proofs{display:grid;align-content:center;justify-items:center;padding:8svh 0}
-#demaria-redes .folio,#demaria-redes .mosaic{width:min(37vw,55svh,590px)}
-#demaria-redes .folio{justify-content:space-between;margin-bottom:16px}
-#demaria-redes .feature img{display:block;width:100%;height:auto}
+#demaria-redes .split{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));height:min(100svh,62.39vw);grid-template-rows:minmax(0,1fr)}
+#demaria-redes .proofs{position:relative;min-height:0}
+#demaria-redes .folio{position:absolute;left:var(--pad);top:var(--pad);flex-direction:column;gap:2px;pointer-events:none}
+#demaria-redes .roll{height:100%;overflow-y:auto;scrollbar-width:none;scroll-snap-type:y proximity;counter-reset:frame}
+#demaria-redes .roll::-webkit-scrollbar{display:none}
+#demaria-redes .shot{position:relative;width:min(24%,15svh);margin-inline:auto;counter-increment:frame;scroll-snap-align:center}
+#demaria-redes .shot+.shot{margin-top:clamp(5px,.6vw,12px)}
+#demaria-redes .shot:nth-child(even){width:min(19%,12svh)}
+#demaria-redes .shot::before{content:counter(frame,decimal-leading-zero);position:absolute;right:calc(100% + 6px);bottom:0;font-size:10px;line-height:1;font-variant-numeric:tabular-nums}
+#demaria-redes .feature img{display:block;width:100%;height:100%;object-fit:cover}
 @media(max-width:760px){
-  #demaria-redes .split{display:block}
-  #demaria-redes .feature{display:none}
-  #demaria-redes .folio,#demaria-redes .mosaic{width:min(90vw,470px)}
+  #demaria-redes .split{grid-template-columns:28% 72%;height:min(90svh,89.84vw)}
+  #demaria-redes .proofs{display:grid;grid-template-rows:60px minmax(0,1fr)}
+  #demaria-redes .folio{position:static;align-self:center;align-items:center}
+  #demaria-redes .shot{width:min(60%,22svh)}
+  #demaria-redes .shot:nth-child(even){width:min(48%,18svh)}
+  #demaria-redes .shot::before{content:none}
 }
