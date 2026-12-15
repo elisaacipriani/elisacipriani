@@ -201,29 +201,28 @@ h1{font-size:clamp(28px,7vw,35px)}
 
 }
 
-.eg #packaging{display:block;place-items:normal;min-height:0;overflow:clip;padding:clamp(64px,9vw,150px) 0;scroll-margin-top:54px;color:#111}
-#packaging .pack-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin:0 5.6vw clamp(58px,6.5vw,104px)}
+.eg #packaging{display:grid;grid-template-columns:46% minmax(0,1fr);align-items:center;justify-items:stretch;min-height:0;padding:0;scroll-margin-top:var(--home-header);color:#111}
+#packaging img{-webkit-user-drag:none}
+#packaging .gift-guide{display:block;width:100%;height:auto}
+#packaging .pack-window{min-width:0;padding:3.5vw}
+#packaging .pack-head{margin:0 0 clamp(28px,3.4vw,80px) 1.25vw}
 #packaging h2,#packaging p{font:400 clamp(11px,.9vw,14px)/1.24 "Helvetica Neue",Helvetica,Arial,sans-serif;letter-spacing:-.018em;margin:0;text-transform:none}
 #packaging h2{font-size:clamp(16px,1.35vw,22px);letter-spacing:-.04em}
-#packaging p{width:auto;max-width:46ch;text-align:right;text-wrap:balance}
-#packaging .pack-window{width:100%;overflow:hidden;overflow:clip}
-#packaging .pages{width:100%;box-sizing:border-box;padding:1.25vw 4vw;display:grid;grid-template-columns:repeat(7,minmax(0,1fr));row-gap:clamp(36px,4.1vw,80px);place-items:center}
-#packaging .shot{width:74%;max-width:188px;user-select:none}
-#packaging .shot.wide{width:84%;max-width:216px}
-#packaging .shot.portrait{width:63%;max-width:160px}
-#packaging img{-webkit-user-drag:none}
-
-#packaging .shot{display:block;position:relative;aspect-ratio:var(--w)/var(--h);overflow:hidden}
+#packaging p{width:auto;max-width:46ch;margin-top:12px;text-wrap:pretty}
+#packaging .pages{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:2.25vw;place-items:center}
+#packaging .shot{grid-column:span 2;display:block;position:relative;aspect-ratio:var(--w)/var(--h);overflow:hidden;width:78%;user-select:none}
+#packaging .shot:nth-child(5),#packaging .shot:nth-child(12){grid-column:2/span 2}
+#packaging .shot.wide{width:90%}
+#packaging .shot.portrait{width:66%}
 #packaging .shot img{position:absolute;width:var(--size);max-width:none;left:var(--left);top:var(--top);height:auto;aspect-ratio:1800/1283}
 #camarin-stories .blue-story img{transform:scale(1.03)}
 
 @media(max-width:760px){
- #packaging .pack-head{margin:0 5vw 48px;display:block}
- #packaging p{margin-top:12px;text-align:left;max-width:40ch;text-wrap:pretty}
- #packaging .pages{padding:2vw 3vw;grid-template-columns:repeat(8,minmax(0,1fr));row-gap:8vw}
- #packaging .shot{grid-column:span 2}
- #packaging .shot:nth-child(5),#packaging .shot:nth-child(12){grid-column:2/span 2}
- #packaging .shot.wide{width:90%}
+ .eg #packaging{grid-template-columns:minmax(0,1fr)}
+ #packaging .pack-window{padding:48px 3vw 64px}
+ #packaging .pack-head{margin:0 2vw 44px}
+ #packaging p{max-width:40ch}
+ #packaging .pages{row-gap:8vw}
 }
 
 .eg .backstage{min-height:74svh;padding:clamp(76px,12svh,160px) 0;background:#fff}
