@@ -105,7 +105,7 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .glass video,.glass .shot,.glass .shot img{display:block;width:100%;height:100%;border-radius:14% / 6.5%;object-fit:cover;background:#000}
 .glass .shot{padding:0;overflow:hidden}
 
-#hunter-stories .phone:first-child .glass img{object-position:10% center}
+#hunter-stories .phone:first-child .glass img{object-position:center center}
 #hunter-stories .phone:last-child .glass img{object-fit:contain;background:#fff}
 #nautica-stories .devices .phone:last-child .glass img{object-fit:contain;background:#0a1b2b}
 .single .phone{width:min(65vw,36svh,430px)}
