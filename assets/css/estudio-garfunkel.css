@@ -116,6 +116,9 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 #fiestas figure{width:min(100%,77vw,114svh,1060px);min-width:0}
 #fiestas .window-row{display:grid;grid-template-columns:108fr repeat(3,81fr) 256fr;gap:clamp(3px,.65vw,12px);filter:grayscale(1)}
 #fiestas .shot img{width:100%;height:auto}
+/* Frame the 1344 × 756 photo inside the 1600 × 900 presentation board. */
+#fiestas .gift-bag{position:relative;overflow:hidden;aspect-ratio:16/9}
+#fiestas .gift-bag img{position:absolute;width:119.05%;left:-10.86%;top:-6.35%}
 #fiestas figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-top:16px;font-size:var(--small)}
 #fiestas figcaption p{max-width:44ch;text-wrap:pretty}
 .note h2{font-size:clamp(19px,1.6vw,28px);letter-spacing:-.045em;margin-bottom:12px}
