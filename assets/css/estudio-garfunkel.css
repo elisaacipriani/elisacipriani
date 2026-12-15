@@ -14,15 +14,21 @@ html[lang=es] body [lang=en],html[lang=en] body [lang=es],[hidden],.eg .menu{dis
 :where(.eg) a{font:inherit;letter-spacing:inherit;color:inherit;cursor:pointer;background:none;border:0;text-decoration:none;padding:0}
 .eg a:hover{color:var(--blue);text-decoration:underline;text-underline-offset:3px}
 :where(.eg) :focus-visible{outline:1px solid var(--blue);outline-offset:4px}
-.cover,.sheet{display:grid;place-items:center;padding:clamp(70px,10svh,150px) var(--pad)}
-.cover{min-height:calc(88svh - var(--head));background:#fff}
-.titlepage{width:min(62vw,760px);display:grid;grid-template-columns:2fr 1fr;gap:10%;align-items:baseline}
+.sheet{display:grid;place-items:center;padding:clamp(70px,10svh,150px) var(--pad)}
+/* Use the portfolio grid on main > section, with the shared project details at right. */
+.garfunkel-hero{min-height:calc(100svh - var(--home-header));padding-block:clamp(70px,10svh,150px) clamp(56px,7vw,110px);row-gap:clamp(36px,6svh,64px)}
+.garfunkel-hero .titlepage{grid-column:3 / 8;align-self:center;display:grid;row-gap:inherit;max-width:360px}
+.garfunkel-meta{grid-column:9 / -1;align-self:end}
+@media(max-width:900px){
+  .garfunkel-hero .titlepage,.garfunkel-meta{grid-column:1 / -1}
+  .garfunkel-hero{min-height:auto;padding-block:70px 56px}
+}
 .intro{position:relative}
 .meta,.tag,.num{font-size:var(--small);color:var(--blue);line-height:1.18;letter-spacing:0}
 .meta{margin-bottom:clamp(42px,7svh,78px)}
 h1{font-size:clamp(30px,3vw,48px);letter-spacing:-.058em;line-height:1.06;margin:0 0 17px -.045em}
 .lead{max-width:25em;text-wrap:pretty}
-.index{display:grid;align-self:end;justify-self:end;min-width:11em;margin-bottom:-4px}
+.index{display:grid;align-self:end;justify-self:start;min-width:11em;margin-bottom:-4px}
 .index a{display:grid;grid-template-columns:32px 1fr;align-items:baseline;line-height:1.15;padding:4px 0}
 .num{font-variant-numeric:tabular-nums}
 .sheet{min-height:clamp(580px,87svh,1000px)}
@@ -45,8 +51,6 @@ h2{font-size:clamp(18px,1.5vw,25px);line-height:1.08;letter-spacing:-.044em;marg
 
 :where(.eg){--blue:#222;--small:clamp(11px,.8vw,13px);--body:clamp(12px,.96vw,15px)}
 
-.titlepage{align-items:end}
-.cover{min-height:calc(86svh - var(--head))}
 .sheet{min-height:92svh;padding-block:clamp(58px,10svh,156px);scroll-margin-top:calc(-1 * var(--head))}
 .bleed{position:relative;isolation:isolate;overflow:hidden;width:100%;height:min(100svh,73vw);scroll-margin-top:calc(-1 * var(--head));background:#f1f1f1}
 .bleed .shot,.bleed .shot img{position:absolute;top:0;left:0;width:100%;height:100%;display:block;object-fit:cover}
@@ -129,17 +133,13 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 
 @media(max-width:1000px){
 .composition{width:min(92vw,820px)}
-.titlepage{width:72vw}
 .camarin .note{grid-column:4/10}
 .desk{width:min(95vw,119svh)}
 
 }
 @media(max-width:760px){
 :where(.eg){--head:48px;--small:11px;--body:12px}
-.cover{min-height:calc(90svh - var(--head))}
-.titlepage{width:min(80vw,430px);grid-template-columns:1fr;gap:50px}
 h1{font-size:clamp(28px,7vw,35px)}
-.index{justify-self:start}
 .index a{padding:6px 0}
 .meta{margin-bottom:40px}
 .sheet{min-height:auto;padding:80px var(--pad) 92px}
