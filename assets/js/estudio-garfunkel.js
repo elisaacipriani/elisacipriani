@@ -21,11 +21,12 @@
     document.addEventListener('visibilitychange',sync);
   }
 
-  const movie=document.querySelector('#unicenter video');
-  observe(movie,.28,playing=>{
-    if(playing)movie.play().catch(()=>{});
-    else movie.pause();
-  });
+  for(const movie of document.querySelectorAll('#unicenter video, #hunter-lluvia video')){
+    observe(movie,.28,playing=>{
+      if(playing)movie.play().catch(()=>{});
+      else movie.pause();
+    });
+  }
 
   const phone=document.querySelector('#camarin-stories .phone');
   const slides=phone.querySelectorAll('.shot');
