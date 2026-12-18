@@ -17,11 +17,15 @@
   /* Nautica — Unicenter opening */
 .eg .opening {
   isolation:isolate;
-  background:#84b6ef;
-  color:#06192f;
+  --nautica-navy:#071c33;
+  background:var(--nautica-navy);
+  color:#fff;
   padding:clamp(84px,8vw,152px) var(--pad);
   font:300 16px/1.25 "Neue Haas Grotesk Display","Helvetica Neue",Helvetica,Arial,sans-serif;
 }
+.eg .opening :is(p,h2,h3) {color:inherit}
+.garfunkel-page > .savia-back {mix-blend-mode:difference}
+.garfunkel-page > .savia-back::before {filter:invert(1)}
 .opening-head,.opening-grid {
   display:grid;
   grid-template-columns:repeat(12,minmax(0,1fr));
@@ -43,13 +47,20 @@
 .opening .opening-label {
   padding-bottom:12px;
   margin-bottom:clamp(58px,7.8vw,126px);
-  border-bottom:1px solid rgb(6 25 47 / .46);
+  border-bottom:1px solid rgb(255 255 255 / .46);
 }
 .opening-notes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3vw}
 .opening-notes h3 {font-size:13px;line-height:1.15;margin:0 0 12px;letter-spacing:0}
 .opening-notes p {line-height:1.22;letter-spacing:0}
 .opening-board {position:relative;grid-column:8/-1;width:86%;justify-self:center;margin:2.7vw 0 0;aspect-ratio:660/480}
-.opening-board img {position:absolute;height:auto;mix-blend-mode:multiply;pointer-events:none}
+/* Multiply against a lighter tint of the navy to retain detail in the night shots. */
+.opening-board > span {
+  position:absolute;
+  isolation:isolate;
+  background:#bfcee0;
+  background:color-mix(in srgb, var(--nautica-navy) 24%, #f2f8ff);
+}
+.opening-board img {display:block;width:100%;height:auto;mix-blend-mode:multiply;pointer-events:none}
 .opening-board .laugh {left:0;top:14%;width:29.7%}
 .opening-board .entrance {left:34.8%;top:0;width:17.6%}
 .opening-board .look {left:56.5%;top:2.4%;width:15.7%}
@@ -65,7 +76,10 @@
 }
 @media (max-width:900px) {
   .eg .opening {padding-block:84px}
-  .opening-head,.opening-grid {display:block}
+  .eg .opening :is(p,h2,h3) {color:inherit}
+.garfunkel-page > .savia-back {mix-blend-mode:difference}
+.garfunkel-page > .savia-back::before {filter:invert(1)}
+.opening-head,.opening-grid {display:block}
   .opening-head {margin-bottom:54px}
   .opening-head h2 {margin:22px 0 26px;font-size:7.03vw}
   .opening .opening-label {margin-bottom:38px}
@@ -166,14 +180,14 @@
     </div>
     <figure class="opening-board">
       <figcaption class="sr-only"><span lang="es">Referencias visuales para la cobertura de la apertura de Nautica en Unicenter</span><span lang="en">Visual references for the Nautica store opening at Unicenter</span></figcaption>
-      <img class="laugh" src="/assets/images/estudio-garfunkel/unicenter/laugh.webp" width="680" height="453" alt="" loading="lazy" decoding="async">
-      <img class="entrance" src="/assets/images/estudio-garfunkel/unicenter/entrance.webp" width="624" height="780" alt="" loading="lazy" decoding="async">
-      <img class="look" src="/assets/images/estudio-garfunkel/unicenter/look.webp" width="520" height="780" alt="" loading="lazy" decoding="async">
-      <img class="light" src="/assets/images/estudio-garfunkel/unicenter/light.webp" width="520" height="780" alt="" loading="lazy" decoding="async">
-      <img class="flash" src="/assets/images/estudio-garfunkel/unicenter/flash.webp" width="680" height="453" alt="" loading="lazy" decoding="async">
-      <img class="lounge" src="/assets/images/estudio-garfunkel/unicenter/lounge.webp" width="680" height="483" alt="" loading="lazy" decoding="async">
-      <img class="glasses" src="/assets/images/estudio-garfunkel/unicenter/glasses.webp" width="624" height="780" alt="" loading="lazy" decoding="async">
-      <img class="dinner" src="/assets/images/estudio-garfunkel/unicenter/dinner.webp" width="493" height="780" alt="" loading="lazy" decoding="async">
+      <span class="laugh"><img src="/assets/images/estudio-garfunkel/unicenter/laugh.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></span>
+      <span class="entrance"><img src="/assets/images/estudio-garfunkel/unicenter/entrance.webp" width="624" height="780" alt="" loading="lazy" decoding="async"></span>
+      <span class="look"><img src="/assets/images/estudio-garfunkel/unicenter/look.webp" width="520" height="780" alt="" loading="lazy" decoding="async"></span>
+      <span class="light"><img src="/assets/images/estudio-garfunkel/unicenter/light.webp" width="520" height="780" alt="" loading="lazy" decoding="async"></span>
+      <span class="flash"><img src="/assets/images/estudio-garfunkel/unicenter/flash.webp" width="680" height="453" alt="" loading="lazy" decoding="async"></span>
+      <span class="lounge"><img src="/assets/images/estudio-garfunkel/unicenter/lounge.webp" width="680" height="483" alt="" loading="lazy" decoding="async"></span>
+      <span class="glasses"><img src="/assets/images/estudio-garfunkel/unicenter/glasses.webp" width="624" height="780" alt="" loading="lazy" decoding="async"></span>
+      <span class="dinner"><img src="/assets/images/estudio-garfunkel/unicenter/dinner.webp" width="493" height="780" alt="" loading="lazy" decoding="async"></span>
     </figure>
   </div>
 </section>
