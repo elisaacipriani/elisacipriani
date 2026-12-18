@@ -14,7 +14,70 @@
     .garfunkel-project .chosen::after{content:none}
     .eg .studio-logo{display:grid;align-items:center;width:min(100%,clamp(128px,12vw,172px));aspect-ratio:190/48;margin:0 0 17px}
     .eg .studio-logo img{display:block;width:100%;height:auto}
-  </style>
+  /* Nautica — Unicenter opening */
+.eg .opening {
+  isolation:isolate;
+  background:#84b6ef;
+  color:#06192f;
+  padding:clamp(84px,8vw,152px) var(--pad);
+  font:300 16px/1.25 "Neue Haas Grotesk Display","Helvetica Neue",Helvetica,Arial,sans-serif;
+}
+.opening-head,.opening-grid {
+  display:grid;
+  grid-template-columns:repeat(12,minmax(0,1fr));
+  column-gap:var(--gutter);
+  align-items:start;
+}
+.opening-head {margin-bottom:clamp(84px,9vw,150px)}
+.opening-number {grid-column:1;font-weight:200}
+.opening-head h2 {
+  grid-column:2/9;
+  font-size:min(4.1vw,84px);
+  line-height:.96;
+  letter-spacing:-.045em;
+  word-spacing:.065em;
+  margin:0;
+}
+.opening-head p {grid-column:9/-1;line-height:1.32;max-width:30em;letter-spacing:.01em;text-wrap:pretty}
+.opening-guide {grid-column:2/7}
+.opening .opening-label {
+  padding-bottom:12px;
+  margin-bottom:clamp(58px,7.8vw,126px);
+  border-bottom:1px solid rgb(6 25 47 / .46);
+}
+.opening-notes {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:1.3vw}
+.opening-notes h3 {font-size:13px;line-height:1.15;margin:0 0 12px;letter-spacing:0}
+.opening-notes p {line-height:1.22;letter-spacing:0}
+.opening-board {position:relative;grid-column:8/-1;width:86%;justify-self:center;margin:2.7vw 0 0;aspect-ratio:660/480}
+.opening-board img {position:absolute;height:auto;mix-blend-mode:multiply;pointer-events:none}
+.opening-board .laugh {left:0;top:14%;width:29.7%}
+.opening-board .entrance {left:34.8%;top:0;width:17.6%}
+.opening-board .look {left:56.5%;top:2.4%;width:15.7%}
+.opening-board .light {left:16.5%;top:46.5%;width:15.8%}
+.opening-board .flash {left:36.5%;top:37.6%;width:29.6%}
+.opening-board .lounge {right:0;top:36.8%;width:29.7%}
+.opening-board .glasses {left:37.4%;bottom:0;width:17.5%}
+.opening-board .dinner {left:61.5%;bottom:0;width:14%}
+@media (min-width:901px) and (max-width:1200px) {
+  .opening-guide {grid-column:2/8}
+  .opening-board {width:100%}
+  .opening p {font-size:14px!important}
+}
+@media (max-width:900px) {
+  .eg .opening {padding-block:84px}
+  .opening-head,.opening-grid {display:block}
+  .opening-head {margin-bottom:54px}
+  .opening-head h2 {margin:22px 0 26px;font-size:7.03vw}
+  .opening .opening-label {margin-bottom:38px}
+  .opening-notes {gap:12px}
+  .opening-board {width:100%;max-width:540px;margin:58px auto 0}
+}
+@media (max-width:560px) {
+  .opening-notes h3 {font-size:11px}
+  .opening .opening-label,.opening-notes p {font-size:13px!important}
+  .opening-notes {gap:8px}
+}
+</style>
 </head>
 <body class="garfunkel-project">
   <header class="site-header" aria-label="Main navigation">
@@ -80,6 +143,40 @@
   </figure>
 </section>
 <div class="bleed nautica" id="nautica"><div class="shot" data-es="Nautica — Ocean Blue" data-en="Nautica — Ocean Blue"><img width="2084" height="1842" alt="Nautica — Ocean Blue" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/f52d5217bdfbd3.webp"></div></div><section class="sheet nautica phones" id="unicenter" aria-label="Nautica — Pantallas de local"><div class="studio"><div class="panel devices single"><div class="phone"><div class="glass"><video muted playsinline loop disablepictureinpicture disableremoteplayback preload="metadata" aria-label="Nautica — Video para local / In-store film" poster="/assets/images/estudio-garfunkel/d01b0fe5f72397.jpg" src="/assets/videos/estudio-garfunkel/nautica-local.mp4"></video></div></div></div><div class="legend"><h2>Nautica</h2><span lang="es">Pantallas de local</span><span lang="en">In-store screens</span></div></div></section>
+<section class="nautica opening" id="nautica-opening" aria-labelledby="opening-title">
+  <div class="opening-head">
+    <span class="opening-number">02</span>
+    <h2 id="opening-title">UNICENTER OPENING<br>/ PHOTOGRAPHY DIRECTION</h2>
+    <p lang="es">Dirigí la fotografía de la apertura de Nautica en Unicenter. Quise contar la fiesta desde la mirada de un invitado. Propuse retratos con flash, barridos entre la gente y primeros planos donde se vieran las prendas y los accesorios en gestos como un brindis.</p>
+    <p lang="en">I directed the photography for Nautica’s store opening at Unicenter. I wanted to capture the party from a guest’s perspective. I suggested flash portraits, blurred crowd shots and close-ups of clothing and accessories as guests raised their glasses.</p>
+  </div>
+  <div class="opening-grid">
+    <div class="opening-guide">
+      <p class="opening-label">PHOTOSHOOT GUIDELINES / VISUAL REFERENCES</p>
+      <div class="opening-notes" lang="en">
+        <div><h3>SOCIALS</h3><p>Conversations<br>Candid portraits<br>Shared gestures</p></div>
+        <div><h3>BLUR &amp; FLASH</h3><p>Direct flash<br>Motion blur<br>Ambient light</p></div>
+        <div><h3>CLOSE-UPS</h3><p>Hands and drinks<br>Accessories<br>Logo details<br>Live customization</p></div>
+      </div>
+      <div class="opening-notes" lang="es">
+        <div><h3>SOCIALS</h3><p>Conversaciones<br>Retratos espontáneos<br>Gestos cómplices</p></div>
+        <div><h3>BLUR &amp; FLASH</h3><p>Flash directo<br>Barridos<br>Luz ambiente</p></div>
+        <div><h3>CLOSE-UPS</h3><p>Manos y copas<br>Accesorios<br>Logos<br>Intervención en vivo</p></div>
+      </div>
+    </div>
+    <figure class="opening-board">
+      <figcaption class="sr-only"><span lang="es">Referencias visuales para la cobertura de la apertura de Nautica en Unicenter</span><span lang="en">Visual references for the Nautica store opening at Unicenter</span></figcaption>
+      <img class="laugh" src="/assets/images/estudio-garfunkel/unicenter/laugh.webp" width="680" height="453" alt="" loading="lazy" decoding="async">
+      <img class="entrance" src="/assets/images/estudio-garfunkel/unicenter/entrance.webp" width="624" height="780" alt="" loading="lazy" decoding="async">
+      <img class="look" src="/assets/images/estudio-garfunkel/unicenter/look.webp" width="520" height="780" alt="" loading="lazy" decoding="async">
+      <img class="light" src="/assets/images/estudio-garfunkel/unicenter/light.webp" width="520" height="780" alt="" loading="lazy" decoding="async">
+      <img class="flash" src="/assets/images/estudio-garfunkel/unicenter/flash.webp" width="680" height="453" alt="" loading="lazy" decoding="async">
+      <img class="lounge" src="/assets/images/estudio-garfunkel/unicenter/lounge.webp" width="680" height="483" alt="" loading="lazy" decoding="async">
+      <img class="glasses" src="/assets/images/estudio-garfunkel/unicenter/glasses.webp" width="624" height="780" alt="" loading="lazy" decoding="async">
+      <img class="dinner" src="/assets/images/estudio-garfunkel/unicenter/dinner.webp" width="493" height="780" alt="" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
 <section class="sheet nautica phones" id="nautica-stories" aria-label="Nautica — Stories"><div class="studio"><div class="panel devices"><div class="phone"><div class="glass"><div class="shot" data-es="Nautica — Stories · Unicenter / 01" data-en="Nautica — Stories · Unicenter / 01"><img width="1080" height="1920" alt="Nautica — Stories · Unicenter / 01" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/900ff6a87be94d.webp"></div></div></div><div class="phone"><div class="glass"><div class="shot" data-es="Nautica — Stories · Unicenter / 02" data-en="Nautica — Stories · Unicenter / 02"><img width="1080" height="1920" alt="Nautica — Stories · Unicenter / 02" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/6889ea0606bdf1.webp"></div></div></div><div class="phone"><div class="glass"><div class="shot" data-es="Nautica — Stories · Unicenter / 03" data-en="Nautica — Stories · Unicenter / 03"><img width="1080" height="1920" alt="Nautica — Stories · Unicenter / 03" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/831a5afd32bd5e.webp"></div></div></div></div><div class="legend"><h2>Nautica</h2><span>Stories · Unicenter</span></div></div></section><section class="sheet nautica digital grey" id="nautica-digital" aria-label="Nautica — Web · New Neutrals"><div class="desk">
  <div class="laptop-frame"><div class="laptop"><div class="lid"><div class="screen" tabindex="0" aria-label="Nautica — Web · New Neutrals"><div class="panel web"><div class="shot" data-es="Nautica — Web · New Neutrals" data-en="Nautica — Web · New Neutrals"><img width="1200" height="2094" alt="Nautica — Web · New Neutrals" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/d50e10ab17cd4a.webp"></div></div></div></div><div class="base"></div></div></div>
  <div class="deskbar"><h2>Nautica</h2><span>Web · New Neutrals</span></div></div></section><section class="sheet nautica strip" id="nautica-redes" aria-label="Nautica — Social media"><div class="album"><div class="spreadhead"><div class="folio"><h2>Nautica</h2><span>Social media</span></div><span>New Neutrals</span></div><div class="panel "><div class="rowfilm"><div class="shot" data-es="Nautica — New Neutrals / 01" data-en="Nautica — New Neutrals / 01"><img width="900" height="1125" alt="Nautica — New Neutrals / 01" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/f97bcaa0a5c5db.webp"></div><div class="shot" data-es="Nautica — New Neutrals / 02" data-en="Nautica — New Neutrals / 02"><img width="900" height="1125" alt="Nautica — New Neutrals / 02" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/bec3fe5391b53b.webp"></div><div class="shot" data-es="Nautica — New Neutrals / 03" data-en="Nautica — New Neutrals / 03"><img width="900" height="1125" alt="Nautica — New Neutrals / 03" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/31887f7e4c639d.webp"></div><div class="shot" data-es="Nautica — New Neutrals / 04" data-en="Nautica — New Neutrals / 04"><img width="900" height="1125" alt="Nautica — New Neutrals / 04" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/df671079dea393.webp"></div><div class="shot" data-es="Nautica — New Neutrals / 05" data-en="Nautica — New Neutrals / 05"><img width="900" height="1125" alt="Nautica — New Neutrals / 05" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/d84a6ab68e74fb.webp"></div><div class="shot" data-es="Nautica — New Neutrals / 06" data-en="Nautica — New Neutrals / 06"><img width="900" height="1125" alt="Nautica — New Neutrals / 06" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/877dff600c4ec9.webp"></div></div><div class="under"><span>Instagram</span><span>06 <span lang="es">publicaciones</span><span lang="en">posts</span></span></div></div></div></section><div class="bleed portsaid" id="portsaid"><div class="shot" data-es="Portsaid — Trullo · SS27" data-en="Portsaid — Trullo · SS27"><img width="2280" height="1202" alt="Portsaid — Trullo · SS27" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/7dbac214316a36.webp"></div></div><section class="sheet portsaid strip" id="port-redes" aria-label="Portsaid — Social media"><div class="album"><div class="spreadhead"><div class="folio"><h2>Portsaid</h2><span>Social media</span></div><span><span lang="es">Trullo, Italia</span><span lang="en">Trullo, Italy</span></span></div><div class="panel "><div class="rowfilm"><div class="shot" data-es="Portsaid — Trullo, Italia / 01" data-en="Portsaid — Trullo, Italy / 01"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 01" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/abdc478e9adde5.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 02" data-en="Portsaid — Trullo, Italy / 02"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 02" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/af7f3cfa52d2e1.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 03" data-en="Portsaid — Trullo, Italy / 03"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 03" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/409fa63cd4f3f5.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 04" data-en="Portsaid — Trullo, Italy / 04"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 04" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/4fe8d409f23b4b.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 05" data-en="Portsaid — Trullo, Italy / 05"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 05" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/7fe15cd8a63369.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 06" data-en="Portsaid — Trullo, Italy / 06"><img width="726" height="1290" alt="Portsaid — Trullo, Italia / 06" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/78bf4afb18df76.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 07" data-en="Portsaid — Trullo, Italy / 07"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 07" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/752e01168f1e32.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 08" data-en="Portsaid — Trullo, Italy / 08"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 08" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/4ceb28c3b50bbc.webp"></div><div class="shot" data-es="Portsaid — Trullo, Italia / 09" data-en="Portsaid — Trullo, Italy / 09"><img width="900" height="1200" alt="Portsaid — Trullo, Italia / 09" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/07870a44757ce2.webp"></div></div><div class="under"><span>Instagram</span><span>09 <span lang="es">publicaciones</span><span lang="en">posts</span></span></div></div></div></section><section class="sheet portsaid digital grey" id="portsaid-digital" aria-label="Portsaid · Web · Trullo"><div class="desk">
