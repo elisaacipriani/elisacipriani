@@ -440,85 +440,51 @@ h1{font-size:clamp(28px,7vw,35px)}
   box-shadow:-2.8vmin 1.7vmin 4vmin #0003,-.7vmin -.5vmin 1.6vmin #0003;
 }
 
-/* El Camarín. The screen origin and transform come from the same camera
-   as the case. Keep the projected display as wide as the other laptops. */
+/* El Camarín. The transparent case sits over the real scrolling newsletter.
+   Both camera views use the same projected screen width as the other Macs. */
 .side-view .laptop-art{
-  --screen-radius:1.5% 1.5% .12% .12% / 2.4% 2.4% .2% .2%;
+  container-type:inline-size;
+  --screen-radius:0;
   width:calc(var(--display-width) / var(--projected-width));
   left:calc(50% - var(--display-width) / var(--projected-width) / 2);
 }
+.side-view .laptop-art::after{z-index:2}
 .side-view .deskbar{
   position:absolute;
   top:0;
   left:max(5%,calc(50% - 50vw + var(--pad) + 52px));
   align-items:flex-start;
 }
-.side-view .lid::before{
-  z-index:2;
-  top:-.15%;
-  left:45.2%;
-  width:9.6%;
-  height:3.3%;
-  border-radius:0 0 6% 6% / 0 0 22% 22%;
-  background:radial-gradient(circle at 50% 49%,#11121a 0%,#030304 6%);
-  pointer-events:none;
-}
+.side-view .lid::before{content:none}
 .side-view .screen .mail{width:64%;padding-block:5% 2%}
+
+/* The projection maps the display's four corners into the PNG aperture.
+   Scale the focal length with the case so the image stays registered on resize. */
 .side-view{
-  --case-ratio:2240/2102;
-  --case-image:url("../images/estudio-garfunkel/camarin-studio-compact.webp");
-  --projected-width:0.6941494478;
+  --case-ratio:848/608;
+  --case-image:url("../images/estudio-garfunkel/camarin-graphite.png");
+  --projected-width:0.689750757;
 }
 .side-view .laptop .lid{
-  left:1.806023%;
-  top:22.259787%;
-  width:69.212527%;
-  height:46.417166%;
-  transform:matrix(1.002924578,-0.2720624704,0,1,0,0);
-}
-@media(min-width:1001px) and (min-aspect-ratio:8/5){
-  .side-view{
-    --case-ratio:2240/2156;
-    --case-image:url("../images/estudio-garfunkel/camarin-studio-medium.webp");
-    --projected-width:0.6502025231;
-  }
-  .side-view .laptop .lid{
-    left:1.826785%;
-    top:25.723536%;
-    width:67.979086%;
-    height:44.448099%;
-    transform:matrix(0.956474347,-0.3336387711,0,1,0,0);
-  }
-}
-@media(min-width:1001px) and (min-aspect-ratio:7/4){
-  .side-view{
-    --case-ratio:2560/2510;
-    --case-image:url("../images/estudio-garfunkel/camarin-studio-wide.webp");
-    --projected-width:0.5805210292;
-  }
-  .side-view .laptop .lid{
-    left:1.866314%;
-    top:29.346546%;
-    width:69.448058%;
-    height:44.576396%;
-    transform:matrix(0.8359067914,-0.3841499198,0,1,0,0);
-  }
+  left:35.062267%;
+  top:3.825072%;
+  width:69.096874%;
+  height:60.093367%;
+  transform:perspective(100cqw) matrix3d(0.840602825,0.059567351,0.106687637,0,-0.144783885,0.956816422,0.011624623,0,0,0,1,0,0,0,0,1);
 }
 @media(max-width:1000px){
   .side-view{
-    --case-ratio:1680/1500;
-    --case-image:url("../images/estudio-garfunkel/camarin-studio-mobile.webp");
-    --projected-width:0.8491488535;
+    --case-ratio:708/580;
+    --case-image:url("../images/estudio-garfunkel/camarin-graphite-mobile.png");
+    --projected-width:0.835786729;
   }
   .side-view .laptop .lid{
-    left:1.757195%;
-    top:9.994106%;
-    width:78.715482%;
-    height:55.482598%;
-    transform:matrix(1.078757102,-0.08695666898,0,1,0,0);
+    left:15.598325%;
+    top:4.458475%;
+    width:82.760097%;
+    height:62.994426%;
+    transform:perspective(100cqw) matrix3d(0.972756145,0.012449138,0.018133166,0,-0.035474755,0.987169571,0.016820391,0,0,0,1,0,0,0,0,1);
   }
-}
-@media(max-width:760px){
-  .side-view .deskbar{top:-12%}
+  .side-view .deskbar{top:-14%}
   .sheet.digital.side-view{padding-top:calc(var(--home-header) + 15vw)}
 }
