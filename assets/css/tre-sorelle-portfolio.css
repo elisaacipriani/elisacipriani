@@ -8,30 +8,87 @@
 .ts-add :is(button[aria-pressed=true],a),.ts-add button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .ts-line,.ts-scenes figcaption{font-size:13px;letter-spacing:.045em;line-height:1.15;text-transform:uppercase}
 .ts-line{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.5vw,40px)}
-.ts-devices{display:grid;grid-template-columns:repeat(12,minmax(0,1fr));column-gap:var(--gutter);align-items:center}
-.ts-screen{container-type:inline-size;position:relative;overflow:hidden;color:#fff;background:white}
-.ts-screen.light{color:#131313;outline:1px solid #0002;outline-offset:-1px}
-.ts-wide{grid-column:1/span 9;aspect-ratio:2050/1086}
-.ts-narrow{grid-column:10/-1;aspect-ratio:9/17.5;width:83%;justify-self:center}
-.ts-topline{position:absolute;z-index:1;top:5%;left:3%;width:94%;display:flex;align-items:center;justify-content:space-between;font-size:1.1cqw}
-.ts-topline span:first-child{font-size:2.85cqw;letter-spacing:-.045em}
-.ts-wide .ts-topline span:nth-child(2){border-bottom:.08cqw solid currentColor;padding:0 9% .5% 0}
-.ts-narrow .ts-topline{font-size:3.7cqw;width:87%;left:6.5%;top:3%}
-.ts-narrow .ts-topline span:first-child{font-size:7.1cqw}
-.ts-flower{width:100%;height:100%;object-fit:cover}
-.ts-views{margin-top:clamp(25px,3vw,50px)}
-.ts-cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding:11% 3% 0;gap:1%;text-align:center;font-size:1.3cqw}
-.ts-cat img{width:100%;margin-bottom:7%}
-.ts-narrow .ts-cat{grid-template-columns:1fr 1fr;gap:8% 3%;font-size:4.1cqw;padding:29% 5% 0}
+/* The two windows share one link. Only their visible surfaces catch clicks. */
+.ts-store .ts-shop-link{
+  display:block;
+  position:relative;
+  isolation:isolate;
+  margin-inline:calc(-1 * var(--pad));
+  aspect-ratio:2048 / 1160;
+  overflow:hidden;
+  text-decoration:none;
+  pointer-events:none;
+}
+.ts-browser{
+  position:absolute;
+  width:71.2%;
+  aspect-ratio:1458 / 852;
+  border-radius:1% 1% .7% .7% / 1.7% 1.7% 1.2% 1.2%;
+  background:url("../images/tre-sorelle/portfolio/browser-toolbar.svg") center top / 100% auto no-repeat,
+    linear-gradient(180deg,rgba(238,238,238,.85),rgba(227,227,227,.82) 6%,#eee 10%);
+  box-shadow:0 .55vw 1.55vw rgba(0,0,0,.09),0 .1vw .32vw rgba(0,0,0,.04);
+  pointer-events:auto;
+}
+.ts-browser-back{top:2.9%;left:44.5%;width:72.8%}
+.ts-browser-front{
+  top:23.25%;
+  left:23.7%;
+  box-shadow:0 .85vw 1.65vw -.55vw rgba(0,0,0,.19),0 .13vw .55vw rgba(0,0,0,.055);
+  -webkit-backdrop-filter:blur(5px);
+  backdrop-filter:blur(5px);
+}
+.ts-shop-link:focus-visible{outline:none}
+.ts-shop-link:focus-visible .ts-browser-front{outline:2px solid currentColor;outline-offset:3px}
+.ts-viewport{
+  container-type:inline-size;
+  position:absolute;
+  inset:5.16% 0 0;
+  border-radius:.7% / 1.26%;
+  overflow:hidden;
+  background:#aa9683;
+  color:white;
+}
+.ts-browser-back .ts-viewport{background:#939477}
+.ts-banner{width:100%;height:100%;object-fit:cover}
+.ts-topline{
+  position:absolute;
+  inset:0 2.4% auto 2.8%;
+  height:7.8cqw;
+  display:flex;
+  gap:1.65cqw;
+  align-items:center;
+  white-space:nowrap;
+  font-size:.94cqw;
+  line-height:1;
+}
+.ts-topline span:first-child{margin-right:auto;font-size:3.27cqw;letter-spacing:-.056em;font-weight:400}
+.ts-topline span:nth-child(2){
+  position:absolute;
+  left:50%;
+  transform:translateX(-50%);
+  width:11.6cqw;
+  font-size:1.16cqw;
+  border-bottom:.075cqw solid currentColor;
+  padding-bottom:.88cqw;
+}
+.ts-screen.light{color:#131313;background:white}
+.ts-cat{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));padding-top:10.3%;font-size:1cqw}
+.ts-cat>span{grid-column:1/-1;font-size:1.4cqw;margin:0 2.8% 1.8%}
+.ts-cat img{width:100%;height:auto}
+.ts-cat figcaption{margin:4%}
 .ts-detail{display:flex;gap:1%;padding:9% 3% 0}
 .ts-detail>img{width:33%;height:auto;object-fit:contain}
 .ts-detail>div{width:29%;font-size:1.75cqw;margin:2%}
 .ts-detail small{display:block;font-size:1.2cqw;margin-top:8%}
-.ts-detail span{display:block;padding:5%;background:#111;color:white!important;margin-top:10%;text-align:center;font-size:1.22cqw}
-.ts-narrow .ts-detail{display:block;padding:17% 5% 0}
-.ts-narrow .ts-detail img{width:100%}
-.ts-narrow .ts-detail div{width:100%;font-size:5.5cqw;margin:5% 0 0}
-.ts-narrow .ts-detail :is(small,span){font-size:3.8cqw;margin-top:5%}
+.ts-detail span{display:block;padding:5%;background:#111;color:white;margin-top:10%;text-align:center;font-size:1.22cqw}
+.ts-views{margin-top:1vw;margin-left:18.6vw}
+@media(max-width:900px){
+  .ts-store .ts-shop-link{aspect-ratio:100 / 76}
+  .ts-browser{width:89%}
+  .ts-browser-back{top:5%;left:25%}
+  .ts-browser-front{top:25%;left:5.5%}
+  .ts-views{margin:12px auto 0;gap:clamp(12px,4vw,24px);font-size:clamp(10px,3vw,12px);flex-wrap:wrap}
+}
 .ts-stories{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:var(--gutter)}
 .ts-stories img{display:block;width:100%;height:auto}
 .ts-scenes{
@@ -46,9 +103,6 @@
 .ts-scenes figcaption{padding-top:16px}
 @media(max-width:900px){
  .tre-sorelle-page .ts-add{padding:88px var(--pad)}
- .ts-devices{display:flex;flex-direction:column;gap:36px}
- .ts-wide{width:100%}.ts-narrow{width:min(72%,34svh)}
- .ts-views{font-size:12px;gap:17px}
  .ts-stories{grid-template-columns:1fr;gap:54px}
  .ts-stories img{max-width:440px;margin:auto}
  /* Keep the phone around the Events film on small screens. */

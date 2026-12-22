@@ -1,0 +1,18 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1458" height="44" viewBox="0 0 1458 44">
+  <circle cx="18" cy="14" r="5" fill="#e4a7a3"/>
+  <circle cx="37" cy="14" r="5" fill="#e8d681"/>
+  <circle cx="56" cy="14" r="5" fill="#afd49c"/>
+  <rect x="425" y="3" width="608" height="23" rx="6" fill="#565a60" fill-opacity=".085"/>
+  <g fill="none" stroke="#989a9d" stroke-width="1.25" stroke-linecap="round" stroke-linejoin="round">
+    <rect x="96" y="9" width="12" height="10" rx="2"/>
+    <path d="M100 9v10M133 9l-5 5 5 5M153 9l5 5-5 5" stroke-opacity=".72"/>
+    <path d="M403 7.5l6 2.2v4c0 3-2.7 5.2-6 7-3.3-1.8-6-4-6-7v-4z"/>
+    <path d="M403 8v12q6-3 6-7V10Z" fill="#989a9d"/>
+    <path d="M668 14v-2a2 2 0 0 1 4 0v2M1021 12a3.8 3.8 0 1 0 .6 4M1018.5 12h3v-3"/>
+    <path d="M1354 13h-4v8h12v-8h-4m-2 3V7m-3 3 3-3 3 3m32-2v12m-6-6h12"/>
+    <rect x="1433" y="8" width="11" height="10" rx="2"/>
+    <path d="M1433 11h-1q-2 0-2 2v6q0 2 2 2h7q2 0 2-2v-1"/>
+  </g>
+  <rect x="666.7" y="13" width="6.6" height="5" rx="1" fill="#999b9e"/>
+  <text x="732" y="18" fill="#86888a" text-anchor="middle" font-family="Helvetica,Arial,sans-serif" font-size="10">tresorelleofficial.com</text>
+</svg>
