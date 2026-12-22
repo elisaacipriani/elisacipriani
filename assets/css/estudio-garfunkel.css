@@ -6,13 +6,23 @@
 .garfunkel-project > .site-footer{padding-top:clamp(36px,9vw,156px)}
 .eg .sheet[id]{scroll-margin-top:0}
 
+/* At each index link, the logo sits to the right of the fixed back arrow. */
 .eg .brand-title{
-  padding:clamp(54px,4.5vw,84px) var(--pad);
-  font-size:min(12vw,clamp(72px,7.5vw,132px));
-  line-height:1;
-  letter-spacing:-.055em;
-  text-align:center;
+  --logo-width:clamp(132px,12vw,188px);
+  padding:calc(var(--home-header) + 2px) var(--pad) 32px calc(var(--pad) + 48px);
+  text-align:left;
 }
+.eg .brand-title img{
+  display:block;
+  width:calc(var(--logo-width) * var(--logo-scale,1));
+  max-width:100%;
+  height:56px;
+  object-fit:contain;
+  object-position:left center;
+}
+#hunter.brand-title{--logo-scale:.68}
+#camarin.brand-title{--logo-scale:1.18}
+#demaria.brand-title{--logo-scale:.82}
 
 .eg :where(span,figcaption){color:inherit}
 
