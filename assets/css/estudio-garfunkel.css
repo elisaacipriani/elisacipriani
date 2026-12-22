@@ -410,7 +410,7 @@ h1{font-size:clamp(28px,7vw,35px)}
   background:#fff;
 }
 :is(.front-view,.side-view) .screen{background:#fff;border-radius:inherit}
-:is(.front-view,.side-view) .base{
+.front-view .base{
   bottom:auto;
   width:74.0973%;
   height:auto;
@@ -420,7 +420,7 @@ h1{font-size:clamp(28px,7vw,35px)}
   box-shadow:none;
   pointer-events:none;
 }
-:is(.front-view,.side-view) .base::after{content:none}
+.front-view .base::after{content:none}
 
 /* Front elevation and top view, aligned on the hinge. */
 #portsaid-digital{min-height:0;padding-bottom:0}
@@ -440,76 +440,82 @@ h1{font-size:clamp(28px,7vw,35px)}
   box-shadow:-2.8vmin 1.7vmin 4vmin #0003,-.7vmin -.5vmin 1.6vmin #0003;
 }
 
-/* The two planes share the same 25° axis. Only the lid is skewed, so its
-   native scroll area stays vertical and trackpad zoom still acts on the whole laptop. */
-.side-view{
-  --glass-width:1001;
-  /* Center the whole device, including the 600-unit deep keyboard. */
-  --deck-x:.56;
-  --glass-center:calc(629.2 + 300 * var(--deck-x));
-  --case-ratio:1274/1400;
-  --case-image:url("../images/estudio-garfunkel/laptop-angle.svg?v=2");
-  --screen-radius:2% / 3.2%;
+/* El Camarín. The screen origin and transform come from the same camera
+   as the case. Keep the projected display as wide as the other laptops. */
+.side-view .laptop-art{
+  --screen-radius:1.5% 1.5% .12% .12% / 2.4% 2.4% .2% .2%;
+  width:calc(var(--display-width) / var(--projected-width));
+  left:calc(50% - var(--display-width) / var(--projected-width) / 2);
 }
-/* Leave the fixed back arrow its own column, including when the desk fills the viewport. */
 .side-view .deskbar{
   position:absolute;
   top:0;
   left:max(5%,calc(50% - 50vw + var(--pad) + 52px));
   align-items:flex-start;
 }
-.side-view .laptop .lid{
-  left:10.0471%;
-  top:calc(100% * 508 / 1400);
-  width:103.3835%;
-  height:calc(100% * 828 / 1400);
-  transform:skewY(-25deg) scaleX(.76);
-}
 .side-view .lid::before{
   z-index:2;
-  top:.85%;
-  left:48.05%;
-  width:3.9%;
-  height:3%;
-  border-radius:999px;
-  background:radial-gradient(circle at 73% 50%,#151720 0%,#050507 12%,#010103 20%);
+  top:-.15%;
+  left:45.2%;
+  width:9.6%;
+  height:3.3%;
+  border-radius:0 0 6% 6% / 0 0 22% 22%;
+  background:radial-gradient(circle at 50% 49%,#11121a 0%,#030304 6%);
   pointer-events:none;
 }
 .side-view .screen .mail{width:64%;padding-block:5% 2%}
-/* The lid ends at the hinge. Reserve space below it for the full deck. */
-.side-view .laptop{padding-bottom:calc(85.52% * 314 / 1001)}
-.side-view .laptop-art{overflow:visible}
-.side-view .laptop-art::before,
-.side-view .laptop .base{
-  position:absolute;
-  left:calc(100% * 115 / 1274);
-  top:calc(100% * 1381 / 1400);
-  width:calc(100% * 944 / 1274);
-  aspect-ratio:944/600;
-  border-radius:3.5% / 5.5%;
-  transform-origin:0 0;
-  transform:matrix(1.1,-.513,var(--deck-x),.499,0,0);
+.side-view{
+  --case-ratio:2240/2102;
+  --case-image:url("../images/estudio-garfunkel/camarin-studio-compact.webp");
+  --projected-width:0.6941494478;
 }
-.side-view .laptop-art::before{
-  content:"";
-  translate:0 2.6%;
-  background:linear-gradient(90deg,#232325,#535355 3.5%,#373739 10%,#222224 88%,#58585a 97%,#19191b);
-  box-shadow:0 0 0 1px #222;
-  pointer-events:none;
+.side-view .laptop .lid{
+  left:1.806023%;
+  top:22.259787%;
+  width:69.212527%;
+  height:46.417166%;
+  transform:matrix(1.002924578,-0.2720624704,0,1,0,0);
 }
 @media(min-width:1001px) and (min-aspect-ratio:8/5){
-  .side-view{--deck-x:.73}
+  .side-view{
+    --case-ratio:2240/2156;
+    --case-image:url("../images/estudio-garfunkel/camarin-studio-medium.webp");
+    --projected-width:0.6502025231;
+  }
+  .side-view .laptop .lid{
+    left:1.826785%;
+    top:25.723536%;
+    width:67.979086%;
+    height:44.448099%;
+    transform:matrix(0.956474347,-0.3336387711,0,1,0,0);
+  }
 }
 @media(min-width:1001px) and (min-aspect-ratio:7/4){
-  .side-view{--deck-x:.96}
+  .side-view{
+    --case-ratio:2560/2510;
+    --case-image:url("../images/estudio-garfunkel/camarin-studio-wide.webp");
+    --projected-width:0.5805210292;
+  }
+  .side-view .laptop .lid{
+    left:1.866314%;
+    top:29.346546%;
+    width:69.448058%;
+    height:44.576396%;
+    transform:matrix(0.8359067914,-0.3841499198,0,1,0,0);
+  }
 }
 @media(max-width:1000px){
-  /* Turn both planes toward the viewer on narrow screens, keeping the same glass width. */
-  .side-view{--deck-x:.18}
-  .side-view .laptop{padding-bottom:0}
-  .side-view .laptop-art{
-    transform-origin:89.72% 0;
-    transform:matrix(1,.116,0,.85,0,0);
+  .side-view{
+    --case-ratio:1680/1500;
+    --case-image:url("../images/estudio-garfunkel/camarin-studio-mobile.webp");
+    --projected-width:0.8491488535;
+  }
+  .side-view .laptop .lid{
+    left:1.757195%;
+    top:9.994106%;
+    width:78.715482%;
+    height:55.482598%;
+    transform:matrix(1.078757102,-0.08695666898,0,1,0,0);
   }
 }
 @media(max-width:760px){
