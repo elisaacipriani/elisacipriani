@@ -423,6 +423,7 @@ h1{font-size:clamp(28px,7vw,35px)}
 :is(.front-view,.side-view) .base::after{content:none}
 
 /* Front elevation and top view, aligned on the hinge. */
+#portsaid-digital{min-height:0;padding-bottom:0}
 .front-view{
   --glass-width:913;
   --glass-center:631.5;
