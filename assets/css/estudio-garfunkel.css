@@ -413,7 +413,7 @@ h1{font-size:clamp(28px,7vw,35px)}
 .browser-detail{overflow:hidden}
 .browser-detail img{width:100%;height:auto;pointer-events:none}
 /* Keep the portrait above the foreground window and the white wordmark legible. */
-.portsaid .browser-detail img{height:100%;object-fit:cover;object-position:50% 49%}
+.portsaid .browser-detail img{height:100%;object-fit:cover;object-position:50% 38%}
 .portsaid .browser-detail::before{
   content:"";
   position:absolute;
