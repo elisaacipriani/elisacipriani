@@ -366,3 +366,105 @@ h1{font-size:clamp(28px,7vw,35px)}
   #demaria-redes .shot:nth-child(even){width:min(48%,18svh)}
   #demaria-redes .shot::before{content:none}
 }
+
+/* Portsaid and El Camarín. Keep the scroll viewport separate from the case and keyboard. */
+.sheet.digital:is(.front-view,.side-view){
+  padding-block:calc(var(--home-header) + 2svh) 5svh;
+}
+:is(.front-view,.side-view) .desk{
+  position:relative;
+  width:min(100%,82svh,1080px);
+  display:flex;
+  flex-direction:column-reverse;
+}
+:is(.front-view,.side-view) .deskbar{
+  flex-direction:column;
+  margin:0;
+  gap:.32em;
+  pointer-events:none;
+}
+:is(.front-view,.side-view) .laptop-frame{aspect-ratio:var(--case-ratio);overflow:hidden}
+:is(.front-view,.side-view) .laptop{
+  aspect-ratio:var(--case-ratio);
+  filter:none;
+}
+:is(.front-view,.side-view) .laptop::after{
+  content:"";
+  position:absolute;
+  inset:0;
+  background:var(--case-image) center / 100% 100% no-repeat;
+  pointer-events:none;
+}
+:is(.front-view,.side-view) .laptop .lid{
+  z-index:1;
+  inset:auto;
+  padding:0;
+  transform-origin:0 0;
+  border-radius:var(--screen-radius);
+  box-shadow:none;
+  background:#fff;
+}
+:is(.front-view,.side-view) .screen{background:#fff;border-radius:inherit}
+:is(.front-view,.side-view) .base{
+  bottom:auto;
+  width:74.0973%;
+  height:auto;
+  aspect-ratio:944/600;
+  border-radius:3.5% / 5.5%;
+  background:url("../images/estudio-garfunkel/keyboard-graphite.svg") center / 100% 100% no-repeat;
+  box-shadow:none;
+  pointer-events:none;
+}
+:is(.front-view,.side-view) .base::after{content:none}
+
+/* Front elevation and top view, aligned on the hinge. */
+.front-view{
+  --case-ratio:1274/1156;
+  --case-image:url("../images/estudio-garfunkel/laptop-front.svg");
+  --screen-radius:1.45% / 2.2%;
+}
+.front-view .deskbar{align-self:center;margin-bottom:clamp(28px,5svh,80px)}
+.front-view .laptop .lid{left:13.7363%;top:1.2111%;width:71.6641%;height:52.1626%}
+.front-view .lid::before{content:none}
+.front-view .laptop .base{
+  left:12.4804%;
+  top:61.3322%;
+  box-shadow:-2.8vw 1.7vw 4vw #0003,-.7vw -.5vw 1.6vw #0003;
+}
+
+/* The two planes share the same 25° axis. Only the lid is skewed, so its
+   native scroll area stays vertical and trackpad zoom still acts on the whole laptop. */
+.side-view{
+  --case-ratio:1274/1350;
+  --case-image:url("../images/estudio-garfunkel/laptop-angle.svg");
+  --screen-radius:2% / 3.2%;
+}
+.side-view .deskbar{position:absolute;top:0;left:5%;align-items:flex-start}
+.side-view .laptop .lid{
+  left:10.0471%;
+  top:37.6296%;
+  width:103.3835%;
+  height:61.3333%;
+  transform:skewY(-25deg) scaleX(.76);
+}
+.side-view .lid::before{
+  z-index:2;
+  top:.85%;
+  left:48.05%;
+  width:3.9%;
+  height:3%;
+  border-radius:999px;
+  background:radial-gradient(circle at 73% 50%,#151720 0%,#050507 12%,#010103 20%);
+  pointer-events:none;
+}
+.side-view .screen .mail{width:64%;padding-block:5% 2%}
+.side-view .laptop .base{
+  left:9.0267%;
+  top:102.2963%;
+  transform-origin:0 0;
+  transform:matrix(1.1,-.513,1.07,.499,0,0);
+}
+@media(max-width:760px){
+  .side-view .deskbar{top:-12%;left:6%}
+  .sheet.digital.side-view{padding-top:calc(var(--home-header) + 15vw)}
+}

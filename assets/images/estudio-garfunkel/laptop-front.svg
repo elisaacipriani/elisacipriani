@@ -1,0 +1,54 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 436 1274 1156">
+  <defs>
+    <linearGradient id="lip">
+      <stop stop-color="#58575a"/>
+      <stop offset=".004" stop-color="#a6a5a6"/>
+      <stop offset=".014" stop-color="#29292c"/>
+      <stop offset=".03" stop-color="#101013"/>
+      <stop offset=".12" stop-color="#363538"/>
+      <stop offset=".77" stop-color="#464548"/>
+      <stop offset=".958" stop-color="#555457"/>
+      <stop offset=".972" stop-color="#646366"/>
+      <stop offset=".99" stop-color="#b0afb1"/>
+      <stop offset="1" stop-color="#5c5b5d"/>
+    </linearGradient>
+    <linearGradient id="bevel" x2="0" y2="1">
+      <stop stop-color="#f1f0f3" stop-opacity=".16"/>
+      <stop offset=".06" stop-opacity="0"/>
+      <stop offset=".5" stop-opacity=".09"/>
+      <stop offset=".78" stop-opacity=".42"/>
+      <stop offset="1" stop-opacity=".95"/>
+    </linearGradient>
+    <linearGradient id="slot">
+      <stop stop-color="#9d9b9e"/>
+      <stop offset=".04" stop-color="#68676a"/>
+      <stop offset=".95" stop-color="#6e6d70"/>
+      <stop offset="1" stop-color="#424144"/>
+    </linearGradient>
+    <linearGradient id="back" x2="0" y2="1">
+      <stop stop-color="#080809"/>
+      <stop offset=".19" stop-color="#282729"/>
+      <stop offset=".31" stop-color="#070709"/>
+      <stop offset=".78" stop-color="#232225"/>
+      <stop offset="1" stop-color="#030303"/>
+    </linearGradient>
+    <linearGradient id="shine">
+      <stop stop-color="#e3e1e3"/>
+      <stop offset=".024" stop-color="#434346" stop-opacity=".1"/>
+      <stop offset=".975" stop-color="#121213" stop-opacity="0"/>
+      <stop offset="1" stop-color="#dddcdd"/>
+    </linearGradient>
+    <filter id="soft" x="-50%" y="-50%" width="200%" height="200%"><feGaussianBlur stdDeviation="12"/></filter>
+    <path id="case" d="M116 1072H1147V1085Q1147 1109 1123 1109H140Q116 1109 116 1085Z"/>
+  </defs>
+  <rect x="155" y="458" width="932" height="649" rx="34" fill="#050507" opacity=".24" filter="url(#soft)"/>
+  <rect x="162" y="439" width="939" height="653" rx="34" fill="#020203" stroke="#323235" stroke-width="1.4"/>
+  <rect x="173" y="1101" width="94" height="13" rx="7" fill="#09090a"/>
+  <rect x="996" y="1101" width="94" height="13" rx="7" fill="#09090a"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#case" fill="url(#lip)"/>
+  <use xmlns:xlink="http://www.w3.org/1999/xlink" xlink:href="#case" fill="url(#bevel)"/>
+  <path d="M541 1072H721Q721 1085 709 1085H554Q541 1085 541 1072" fill="url(#slot)" stroke="#272629" stroke-opacity=".32"/>
+  <rect x="115" y="1131" width="1032" height="14" rx="4" fill="url(#back)"/>
+  <rect x="117" y="1133" width="1028" height="10" rx="3" fill="url(#shine)"/>
+  <path d="M148 1131H1110M303 1144H971" fill="none" stroke="#060608" stroke-width="2.5"/>
+</svg>
