@@ -373,7 +373,6 @@ h1{font-size:clamp(28px,7vw,35px)}
 }
 :is(.front-view,.side-view) .desk{
   position:relative;
-  width:min(100%,82svh,1080px);
   display:flex;
   flex-direction:column-reverse;
 }
@@ -383,12 +382,18 @@ h1{font-size:clamp(28px,7vw,35px)}
   gap:.32em;
   pointer-events:none;
 }
-:is(.front-view,.side-view) .laptop-frame{aspect-ratio:var(--case-ratio);overflow:hidden}
-:is(.front-view,.side-view) .laptop{
+:is(.front-view,.side-view) :is(.laptop-frame,.laptop){aspect-ratio:auto;filter:none}
+/* Use the same .desk width at every breakpoint. The standard 88% lid has
+   1.24% padding on each side. Scale just the artwork around that display. */
+.laptop-art{
+  --display-width:calc(88% - 2 * 1.24%);
+  position:relative;
+  width:calc(var(--display-width) * 1274 / var(--glass-width));
+  left:calc(50% - var(--display-width) * var(--glass-center) / var(--glass-width));
   aspect-ratio:var(--case-ratio);
-  filter:none;
+  overflow:hidden;
 }
-:is(.front-view,.side-view) .laptop::after{
+.laptop-art::after{
   content:"";
   position:absolute;
   inset:0;
@@ -419,6 +424,8 @@ h1{font-size:clamp(28px,7vw,35px)}
 
 /* Front elevation and top view, aligned on the hinge. */
 .front-view{
+  --glass-width:913;
+  --glass-center:631.5;
   --case-ratio:1274/1156;
   --case-image:url("../images/estudio-garfunkel/laptop-front.svg");
   --screen-radius:1.45% / 2.2%;
@@ -435,6 +442,8 @@ h1{font-size:clamp(28px,7vw,35px)}
 /* The two planes share the same 25° axis. Only the lid is skewed, so its
    native scroll area stays vertical and trackpad zoom still acts on the whole laptop. */
 .side-view{
+  --glass-width:1001;
+  --glass-center:628.5;
   --case-ratio:1274/1350;
   --case-image:url("../images/estudio-garfunkel/laptop-angle.svg");
   --screen-radius:2% / 3.2%;

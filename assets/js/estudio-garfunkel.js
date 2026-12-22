@@ -161,7 +161,9 @@
       transform(1,0,0);
       screen.scrollTop=0;
     }
-    observe(frame,.54,playing=>{
+    // The taller laptop views may never reach 54% visibility on a landscape phone.
+    const threshold=frame.querySelector('.laptop-art') ? .35 : .54;
+    observe(frame,threshold,playing=>{
       clearTimeout(resume);
       resume=0;
       running=playing;
