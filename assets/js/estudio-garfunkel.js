@@ -28,24 +28,62 @@
     });
   }
 
-  const phone=document.querySelector('#camarin-stories .phone');
-  const slides=phone.querySelectorAll('.shot');
-  let active=0,timer;
-  function displayStory(index){
-    slides[active].hidden=true;
-    active=index;
-    slides[active].hidden=false;
+  // Each group is either a row of stills or one phone playing a sequence.
+  const storyTemplate=document.getElementById('story-viewer');
+  const duration=1500;
+  function showProgress(progress,index){
+    Array.from(progress.children).forEach((bar,i)=>{
+      bar.className=i<index?'seen':i===index?'current':'';
+    });
   }
-  observe(phone,.4,playing=>{
-    clearInterval(timer);
-    if(!playing)return;
-    slides.forEach(slide=>slide.firstElementChild.loading='eager');
-    timer=setInterval(()=>{
-      const next=(active+1)%slides.length;
-      const image=slides[next].firstElementChild;
-      if(image.complete && image.naturalWidth)displayStory(next);
-    },1500);
-  },()=>displayStory(0));
+  for(const group of document.querySelectorAll('.eg [data-story-user]')){
+    const {storyUser,storyAge}=group.dataset;
+    const brand=group.id.replace(/-stories$/,'');
+    const logo=document.getElementById(brand).querySelector('img');
+    const total=group.querySelectorAll('.shot').length;
+    group.querySelectorAll('.glass').forEach((screen,index)=>{
+      const ui=storyTemplate.content.cloneNode(true);
+      const slides=[...screen.querySelectorAll('.shot')];
+      const progress=ui.querySelector('.story-progress');
+      for(let i=0;i<total;i++)progress.append(document.createElement('span'));
+      showProgress(progress,index);
+      ui.querySelector('.story-avatar').setAttribute('href',logo.getAttribute('src'));
+      const user=ui.querySelector('.story-user');
+      const age=ui.querySelector('.story-age');
+      user.textContent=storyUser;
+      age.textContent=storyAge;
+      if(brand==='demaria'){
+        user.setAttribute('textLength','220');
+        user.setAttribute('lengthAdjust','spacingAndGlyphs');
+        age.setAttribute('dx','49');
+      }
+      ui.querySelector('.story-prompt').textContent='Reply to '+storyUser+'...';
+      ui.querySelector('.story-card').prepend(...slides);
+      screen.classList.add('story-screen');
+      screen.append(ui);
+
+      if(slides.length<2)return;
+      let active=0,timer;
+      progress.style.setProperty('--story-duration',duration+'ms');
+      function displayStory(i){
+        slides[active].hidden=true;
+        active=i;
+        slides[active].hidden=false;
+        showProgress(progress,active);
+      }
+      observe(screen.closest('.phone'),.4,playing=>{
+        clearInterval(timer);
+        progress.classList.toggle('running',playing);
+        if(!playing)return;
+        slides.forEach(slide=>slide.firstElementChild.loading='eager');
+        timer=setInterval(()=>{
+          const next=(active+1)%slides.length;
+          const image=slides[next].firstElementChild;
+          if(image.complete && image.naturalWidth)displayStory(next);
+        },duration);
+      },()=>displayStory(0));
+    });
+  }
 
   for(const frame of document.querySelectorAll('.laptop-frame')){
     const laptop=frame.querySelector('.laptop');

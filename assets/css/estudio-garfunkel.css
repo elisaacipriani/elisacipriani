@@ -130,9 +130,94 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .glass video,.glass .shot,.glass .shot img{display:block;width:100%;height:100%;border-radius:14% / 6.5%;object-fit:cover;background:#000}
 .glass .shot{padding:0;overflow:hidden}
 
-#hunter-stories .phone:first-child .glass img{object-position:center center}
-#hunter-stories .phone:last-child .glass img{object-fit:contain;background:#fff}
-#nautica-stories .devices .phone:last-child .glass img{object-fit:contain;background:#0a1b2b}
+/* Story artwork and controls share a 9:16 canvas below the phone's camera. */
+.eg .story-screen{
+  padding:0;
+  background:#161616;
+  font-family:-apple-system,BlinkMacSystemFont,"Helvetica Neue",Arial,sans-serif;
+  letter-spacing:normal;
+}
+.story-screen .story-status{position:absolute;inset:0 0 auto;width:100%;pointer-events:none}
+.story-screen::after{
+  content:"";
+  position:absolute;
+  bottom:1.3%;
+  left:32%;
+  width:36%;
+  height:.65%;
+  border-radius:99px;
+  background:white;
+}
+.story-card{
+  position:absolute;
+  left:.6%;
+  width:98.8%;
+  top:50%;
+  transform:translateY(-50%);
+  aspect-ratio:9/16;
+  border-radius:2.1% / 1.2%;
+  overflow:hidden;
+}
+.story-card .shot,.story-card .shot img{border-radius:0}
+.story-card .shot{position:absolute;inset:0}
+.story-card .shot img{object-fit:contain}
+.story-progress,.story-overlay{
+  position:absolute;
+  pointer-events:none;
+  user-select:none;
+}
+.story-overlay{
+  inset:0;
+  width:100%;
+  height:100%;
+  background:linear-gradient(to bottom,rgba(0,0,0,.58),transparent 13%,transparent 81%,rgba(0,0,0,.52));
+}
+.story-progress{
+  z-index:1;
+  top:2.6%;
+  left:3.7%;
+  right:3.7%;
+  height:max(1px,.27%);
+  display:flex;
+  gap:.5%;
+}
+.story-progress span{
+  flex:1;
+  overflow:hidden;
+  border-radius:99px;
+  background:rgba(255,255,255,.4);
+}
+.story-progress span::before{
+  content:"";
+  display:block;
+  height:100%;
+  background:white;
+  transform-origin:left;
+  transform:scaleX(0);
+}
+.story-progress .seen::before{transform:scaleX(1)}
+.story-progress .current::before{transform:scaleX(.4)}
+.story-progress.running .current::before{animation:story-fill var(--story-duration) linear forwards}
+@keyframes story-fill{from{transform:scaleX(0)}to{transform:scaleX(1)}}
+
+.story-check,.story-muted,.story-track,.story-sail{display:none}
+#demaria-stories .story-check,
+#demaria-stories .story-muted,
+#nautica-stories .story-muted,
+#nautica-stories .story-track,
+#nautica-stories .story-sail{display:inline}
+#nautica-stories .story-identity{transform:translateY(-18px)}
+#nautica-stories .story-avatar{transform:translateY(8px)}
+#demaria-stories .story-avatar{transform-origin:64px 100px;transform:scale(.9)}
+#hunter-stories .story-avatar{transform-origin:64px 100px;transform:scale(.88)}
+/* Leave the 28 Parts headline, the bag monogram and the Unicenter sail clear. */
+#hunter-stories .phone:last-child .story-card img{padding:11% 0 7%;background:white}
+#hunter-stories .phone:last-child .story-overlay{
+  background:linear-gradient(to bottom,rgba(0,0,0,.65),transparent 11%,transparent 89%,rgba(0,0,0,.62));
+}
+#demaria-stories .story-reply,#nautica-stories .story-reply{transform:translateY(22px)}
+#nautica-stories .phone:last-child .story-card img{background:#0a1b2b}
+
 .single .phone{width:min(65vw,36svh,430px)}
 
 .legend{justify-content:center;margin-top:clamp(42px,7svh,86px)}
