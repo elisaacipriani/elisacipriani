@@ -8,6 +8,18 @@
 .ts-add :is(button[aria-pressed=true],a),.ts-add button:hover{text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.24em}
 .ts-line,.ts-scenes figcaption{font-size:13px;letter-spacing:.045em;line-height:1.15;text-transform:uppercase}
 .ts-line{display:flex;align-items:center;justify-content:center;gap:clamp(18px,2.5vw,40px)}
+/* Keep the shop anchors stable while campaign images load. */
+.tre-sorelle-campaign-wide{height:auto}
+@media(max-width:900px){
+  .tre-sorelle-hero-image img{aspect-ratio:auto 1602 / 2400}
+  .tre-sorelle-garment-tags img:first-child{aspect-ratio:auto 1200 / 1800}
+  .tre-sorelle-garment-tags img:last-child{aspect-ratio:auto 1439 / 1800}
+  .tre-sorelle-brand-card-set-mobile img:first-child{aspect-ratio:auto 1600 / 975}
+  .tre-sorelle-brand-card-set-mobile img:last-child{aspect-ratio:auto 1600 / 976}
+  .tre-sorelle-campaign-pair img{aspect-ratio:auto 1467 / 2200}
+}
+html:has(#web:target, #tienda:target){scroll-behavior:auto}
+
 /* The two windows share one link. Only their visible surfaces catch clicks. */
 .ts-store .ts-shop-link{
   display:block;
@@ -15,6 +27,7 @@
   isolation:isolate;
   margin-inline:calc(-1 * var(--pad));
   aspect-ratio:2048 / 1160;
+  scroll-margin-top:clamp(0px,50svh - 28.32vw,110px);
   overflow:hidden;
   text-decoration:none;
   pointer-events:none;
@@ -61,7 +74,7 @@
   font-size:.94cqw;
   line-height:1;
 }
-.ts-topline span:first-child{margin-right:auto;font-size:3.27cqw;letter-spacing:-.056em;font-weight:400}
+.ts-topline span:first-child{margin-right:auto;font-size:3.27cqw;letter-spacing:-.056em;word-spacing:.065em;font-weight:400}
 .ts-topline span:nth-child(2){
   position:absolute;
   left:50%;
@@ -83,7 +96,7 @@
 .ts-detail span{display:block;padding:5%;background:#111;color:white;margin-top:10%;text-align:center;font-size:1.22cqw}
 .ts-views{margin-top:1vw;margin-left:18.6vw}
 @media(max-width:900px){
-  .ts-store .ts-shop-link{aspect-ratio:100 / 76}
+  .ts-store .ts-shop-link{aspect-ratio:100 / 76;scroll-margin-top:clamp(0px,50svh - 38vw,230px)}
   .ts-browser{width:89%}
   .ts-browser-back{top:5%;left:25%}
   .ts-browser-front{top:25%;left:5.5%}
