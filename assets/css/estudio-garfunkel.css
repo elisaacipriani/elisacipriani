@@ -1,8 +1,18 @@
 .garfunkel-page{padding-top:var(--home-header)}
 .eg img{max-width:none}
 :where(.eg) p{width:auto;max-width:none;font:inherit}
-.eg .grey{background:#f1f1f1}
-.eg .bleed[id],.eg .sheet[id]{scroll-margin-top:0}
+.eg .grey,
+.garfunkel-project > .site-footer{background:#f1f1f1}
+.garfunkel-project > .site-footer{padding-top:clamp(64px,9vw,156px)}
+.eg .sheet[id]{scroll-margin-top:0}
+
+.eg .brand-title{
+  padding:clamp(36px,4.5vw,84px) var(--pad);
+  font-size:min(12vw,clamp(72px,7.5vw,132px));
+  line-height:1;
+  letter-spacing:-.055em;
+  text-align:center;
+}
 
 .eg :where(span,figcaption){color:inherit}
 
