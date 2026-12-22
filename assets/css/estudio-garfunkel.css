@@ -429,7 +429,7 @@ h1{font-size:clamp(28px,7vw,35px)}
 .front-view .laptop .base{
   left:12.4804%;
   top:61.3322%;
-  box-shadow:-2.8vw 1.7vw 4vw #0003,-.7vw -.5vw 1.6vw #0003;
+  box-shadow:-2.8vmin 1.7vmin 4vmin #0003,-.7vmin -.5vmin 1.6vmin #0003;
 }
 
 /* The two planes share the same 25° axis. Only the lid is skewed, so its
@@ -439,7 +439,13 @@ h1{font-size:clamp(28px,7vw,35px)}
   --case-image:url("../images/estudio-garfunkel/laptop-angle.svg");
   --screen-radius:2% / 3.2%;
 }
-.side-view .deskbar{position:absolute;top:0;left:5%;align-items:flex-start}
+/* Leave the fixed back arrow its own column, including when the desk fills the viewport. */
+.side-view .deskbar{
+  position:absolute;
+  top:0;
+  left:max(5%,calc(50% - 50vw + var(--pad) + 52px));
+  align-items:flex-start;
+}
 .side-view .laptop .lid{
   left:10.0471%;
   top:37.6296%;
@@ -465,6 +471,6 @@ h1{font-size:clamp(28px,7vw,35px)}
   transform:matrix(1.1,-.513,1.07,.499,0,0);
 }
 @media(max-width:760px){
-  .side-view .deskbar{top:-12%;left:6%}
+  .side-view .deskbar{top:-12%}
   .sheet.digital.side-view{padding-top:calc(var(--home-header) + 15vw)}
 }
