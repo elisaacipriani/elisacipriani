@@ -21,7 +21,7 @@
 html:has(#web:target, #tienda:target){scroll-behavior:auto}
 
 /* The two windows share one link. Only their visible surfaces catch clicks. */
-.ts-store .ts-shop-link{
+.ts-shop-stage{
   display:block;
   position:relative;
   isolation:isolate;
@@ -29,6 +29,10 @@ html:has(#web:target, #tienda:target){scroll-behavior:auto}
   aspect-ratio:2048 / 1160;
   scroll-margin-top:clamp(0px,50svh - 28.32vw,110px);
   overflow:hidden;
+}
+.ts-store .ts-shop-link{
+  display:block;
+  height:100%;
   text-decoration:none;
   pointer-events:none;
 }
@@ -96,7 +100,7 @@ html:has(#web:target, #tienda:target){scroll-behavior:auto}
 .ts-detail span{display:block;padding:5%;background:#111;color:white;margin-top:10%;text-align:center;font-size:1.22cqw}
 .ts-views{margin-top:1vw;margin-left:18.6vw}
 @media(max-width:900px){
-  .ts-store .ts-shop-link{aspect-ratio:100 / 76;scroll-margin-top:clamp(0px,50svh - 38vw,230px)}
+  .ts-shop-stage{aspect-ratio:100 / 76;scroll-margin-top:clamp(0px,50svh - 38vw,92px)}
   .ts-browser{width:89%}
   .ts-browser-back{top:5%;left:25%}
   .ts-browser-front{top:25%;left:5.5%}
