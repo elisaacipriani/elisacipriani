@@ -85,8 +85,8 @@
     });
   }
 
-  for(const frame of document.querySelectorAll('.laptop-frame')){
-    const laptop=frame.querySelector('.laptop');
+  for(const frame of document.querySelectorAll('.laptop-frame, .browser-stage')){
+    const preview=frame.firstElementChild;
     const screen=frame.querySelector('.screen');
     let scale=1,x=0,y=0;
     const clamp=(n,min,max)=>Math.max(min,Math.min(n,max));
@@ -95,7 +95,7 @@
       x=clamp(dx,frame.clientWidth*(1-s),0);
       y=clamp(dy,frame.clientHeight*(1-s),0);
       frame.classList.toggle('magnified',s>1);
-      laptop.style.transform=s===1?'':'translate('+x+'px,'+y+'px) scale('+s+')';
+      preview.style.transform=s===1?'':'translate('+x+'px,'+y+'px) scale('+s+')';
     }
     function zoom(value,point){
       const rect=frame.getBoundingClientRect();
@@ -136,7 +136,7 @@
     frame.addEventListener('gestureend',()=>{base=0});
     window.addEventListener('blur',()=>{base=0});
 
-    // Auto-scroll the newsletter and its web piece in the same laptop.
+    // Only the foreground screen scrolls. Zoom the entire composition.
     let running=false,raf=0,position=0,previous=0,resume=0;
     function tick(time){
       raf=0;
@@ -161,8 +161,8 @@
       transform(1,0,0);
       screen.scrollTop=0;
     }
-    // The taller laptop views may never reach 54% visibility on a landscape phone.
-    const threshold=frame.querySelector('.laptop-art') ? .35 : .54;
+    // The full-width browser stage can be taller than a landscape phone.
+    const threshold=frame.classList.contains('browser-stage') ? .35 : .54;
     observe(frame,threshold,playing=>{
       clearTimeout(resume);
       resume=0;
