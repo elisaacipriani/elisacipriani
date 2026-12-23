@@ -91,6 +91,25 @@
   .opening .opening-label,.opening-notes p {font-size:13px!important}
   .opening-notes {gap:8px}
 }
+/* El Camarín — leave room for the fixed back arrow above the folio. */
+#packaging {padding-top:clamp(calc(var(--home-header) + 58px),8vw,152px)}
+@media (max-width:900px) {
+  #packaging {padding-bottom:64px}
+  #packaging .opening-head {margin-bottom:38px}
+  #packaging .opening-board {margin-top:38px}
+}
+.packaging-board {aspect-ratio:660/510}
+.packaging-board img {position:absolute;mix-blend-mode:normal}
+.packaging-board .tekla {left:20%;top:5.1%;width:16.97%}
+.packaging-board .monogram {left:41.21%;top:0%;width:21.06%}
+.packaging-board .loewe {left:66.52%;top:1.96%;width:17.27%}
+.packaging-board .jw-anderson {left:0%;top:27.84%;width:18.03%}
+.packaging-board .victoria-beckham {left:21.97%;top:36.86%;width:23.94%}
+.packaging-board .hermes {left:49.55%;top:32.75%;width:24.24%}
+.packaging-board .bottega-veneta {left:77.58%;top:34.71%;width:22.42%}
+.packaging-board .drawstring {left:21.97%;top:70.78%;width:16.82%}
+.packaging-board .pouch {left:42.42%;top:71.96%;width:14.09%}
+.packaging-board .prada {left:60.3%;top:68.43%;width:15.15%}
 </style>
 </head>
 <body class="garfunkel-project">
@@ -300,6 +319,42 @@
 </section>
 <h2 class="brand-title" id="camarin"><img src="/assets/images/estudio-garfunkel/logo-camarin.svg" alt="El Camarín"></h2>
 <div class="bleed camarin"><div class="shot" data-es="El Camarín — Modelo leyendo junto a la ventana" data-en="El Camarín — Model reading by the window"><img width="2048" height="1365" alt="El Camarín — Modelo leyendo junto a la ventana" loading="lazy" decoding="async" src="/assets/images/estudio-garfunkel/556d2a46282472.webp"></div></div>
+<section class="camarin opening" id="packaging" aria-labelledby="packaging-title">
+  <div class="opening-head">
+    <span class="opening-number">04</span>
+    <h2 id="packaging-title">EL CAMARÍN<br>/ PACKAGING SYSTEM</h2>
+    <p lang="es">Reuní referencias para una propuesta de packaging de El Camarín. Exploré cómo el color, la textura y la escala del logo podían vincular piezas tan distintas como una caja de zapatos y una bolsita de bijouterie.</p>
+    <p lang="en">I curated references for a packaging proposal for El Camarín. I explored how colour, texture and the scale of the logo could tie together pieces as different as a shoe box and a jewellery pouch.</p>
+  </div>
+  <div class="opening-grid">
+    <div class="opening-guide">
+      <p class="opening-label">PACKAGING GUIDELINES / VISUAL REFERENCES</p>
+      <div class="opening-notes" lang="es">
+        <div><h3>FORMATS</h3><p>Cajas rígidas<br>Sobres con fuelle<br>Fundas de tela</p></div>
+        <div><h3>MATERIALS</h3><p>Papel<br>Satén<br>Terciopelo</p></div>
+        <div><h3>DETAILS</h3><p>Monogramas<br>Etiquetas cosidas<br>Cintas y cordones</p></div>
+      </div>
+      <div class="opening-notes" lang="en">
+        <div><h3>FORMATS</h3><p>Rigid boxes<br>Gusseted bags<br>Dust bags</p></div>
+        <div><h3>MATERIALS</h3><p>Paper<br>Satin<br>Velvet</p></div>
+        <div><h3>DETAILS</h3><p>Monograms<br>Sewn-in labels<br>Ribbons and cords</p></div>
+      </div>
+    </div>
+    <figure class="opening-board packaging-board">
+      <figcaption class="sr-only"><span lang="es">Referencias de packaging para zapatos, carteras, cinturones y bijouterie de El Camarín. Selección de imágenes de Tekla, Loewe, JW Anderson, Victoria Beckham, Hermès, Bottega Veneta y Prada, entre otras.</span><span lang="en">Packaging references for El Camarín’s shoes, handbags, belts and jewellery. Images include designs by Tekla, Loewe, JW Anderson, Victoria Beckham, Hermès, Bottega Veneta and Prada.</span></figcaption>
+      <img class="tekla" src="/assets/images/estudio-garfunkel/camarin-packaging/tekla.webp" width="540" height="675" alt="" loading="lazy" decoding="async">
+      <img class="monogram" src="/assets/images/estudio-garfunkel/camarin-packaging/monogram.webp" width="540" height="540" alt="" loading="lazy" decoding="async">
+      <img class="loewe" src="/assets/images/estudio-garfunkel/camarin-packaging/loewe.webp" width="533" height="673" alt="" loading="lazy" decoding="async">
+      <img class="jw-anderson" src="/assets/images/estudio-garfunkel/camarin-packaging/jw-anderson.webp" width="540" height="673" alt="" loading="lazy" decoding="async">
+      <img class="victoria-beckham" src="/assets/images/estudio-garfunkel/camarin-packaging/victoria-beckham.webp" width="540" height="507" alt="" loading="lazy" decoding="async">
+      <img class="hermes" src="/assets/images/estudio-garfunkel/camarin-packaging/hermes.webp" width="540" height="540" alt="" loading="lazy" decoding="async">
+      <img class="bottega-veneta" src="/assets/images/estudio-garfunkel/camarin-packaging/bottega-veneta.webp" width="510" height="680" alt="" loading="lazy" decoding="async">
+      <img class="drawstring" src="/assets/images/estudio-garfunkel/camarin-packaging/drawstring.webp" width="540" height="675" alt="" loading="lazy" decoding="async">
+      <img class="pouch" src="/assets/images/estudio-garfunkel/camarin-packaging/pouch.webp" width="453" height="680" alt="" loading="lazy" decoding="async">
+      <img class="prada" src="/assets/images/estudio-garfunkel/camarin-packaging/prada.webp" width="423" height="680" alt="" loading="lazy" decoding="async">
+    </figure>
+  </div>
+</section>
 <section class="sheet digital camarin browser-showcase" id="camarin-digital" aria-label="El Camarín — Newsletter · Summer 27">
   <div class="desk">
     <div class="browser-stage">
