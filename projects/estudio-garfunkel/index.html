@@ -92,7 +92,12 @@
   .opening-notes {gap:8px}
 }
 /* El Camarín — leave room for the fixed back arrow above the folio. */
-#packaging {padding-top:clamp(calc(var(--home-header) + 58px),8vw,152px)}
+#packaging {
+  padding-top:clamp(calc(var(--home-header) + 58px),8vw,152px);
+  background:#e4d703;
+  color:#000;
+}
+#packaging .opening-label {border-bottom-color:rgb(0 0 0 / .46)}
 @media (max-width:900px) {
   #packaging {padding-bottom:64px}
   #packaging .opening-head {margin-bottom:38px}
