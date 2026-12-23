@@ -222,14 +222,31 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .legend{justify-content:center;margin-top:clamp(42px,7svh,86px)}
 
 #fiestas{min-height:76svh;padding:clamp(72px,12svh,155px) 5vw}
-#fiestas figure{width:min(100%,77vw,114svh,1060px);min-width:0}
-#fiestas .window-row{display:grid;grid-template-columns:108fr repeat(3,81fr) 256fr;gap:clamp(3px,.65vw,12px);filter:grayscale(1)}
+#fiestas > figure{width:min(100%,77vw,114svh,1060px);min-width:0}
+#fiestas .holiday-gallery{
+  --gap:clamp(5px,.75vw,14px);
+  display:grid;
+  grid-template-columns:108fr repeat(3,81fr) 256fr;
+  gap:var(--gap);align-items:start;
+}
+#fiestas :is(.window-row,.bag-row){display:contents}
+#fiestas .phase{display:grid;grid-template-columns:minmax(0,1fr);gap:8px var(--gap);min-width:0}
+#fiestas .campaign{grid-column:span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
+#fiestas .phase figcaption{grid-column:1/-1;font-size:var(--small);line-height:1.2;text-align:center}
+#fiestas .window-row .shot{filter:grayscale(1)}
+#fiestas .bag-row .shot{filter:grayscale(1)}
 #fiestas .shot img{width:100%;height:auto}
+@media(max-width:900px){
+  #fiestas > figure{width:100%}
+  #fiestas .holiday-gallery{grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,5vw,40px)}
+  #fiestas :is(.window-row,.bag-row){display:grid;gap:var(--gap);align-items:start}
+  #fiestas .window-row{grid-template-columns:108fr repeat(3,81fr)}
+}
 /* Frame the 1344 × 756 photo inside the 1600 × 900 presentation board. */
 #fiestas .gift-bag{position:relative;overflow:hidden;aspect-ratio:16/9}
 #fiestas .gift-bag img{position:absolute;width:119.05%;left:-10.86%;top:-6.35%}
-#fiestas figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-top:16px;font-size:var(--small)}
-#fiestas figcaption p{max-width:44ch;text-wrap:pretty}
+#fiestas > figure > figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-top:20px;font-size:var(--small)}
+#fiestas > figure > figcaption p{max-width:44ch;text-wrap:pretty}
 .note h2{font-size:clamp(19px,1.6vw,28px);letter-spacing:-.045em;margin-bottom:12px}
 .note .tag{margin-bottom:20px}
 
@@ -274,8 +291,7 @@ h1{font-size:clamp(28px,7vw,35px)}
 .single+.legend,#unicenter .legend{margin-top:55px}
 .single .phone{width:min(62vw,35svh)}
 #fiestas{min-height:52svh}
-#fiestas figure{width:100%}
-#fiestas figcaption{display:grid;gap:10px;margin-top:12px}
+#fiestas > figure > figcaption{display:grid;gap:10px;margin-top:12px}
 
 .composition{width:min(100%,440px)}
 .sheet .composition .note{grid-column:2/20;grid-row:1;margin:0 0 38px;max-width:18em}
