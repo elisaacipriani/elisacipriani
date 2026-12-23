@@ -8,6 +8,15 @@
   language();
   new MutationObserver(language).observe(document.documentElement,{attributes:true,attributeFilter:['lang']});
 
+  // Reuse the same six photos for the red details, keeping the original alt text on the base layer.
+  for(const photo of document.querySelectorAll('#fiestas .shot > img')){
+    const accent=photo.cloneNode(false);
+    accent.alt='';
+    accent.classList.add('red-accent');
+    accent.setAttribute('aria-hidden','true');
+    photo.after(accent);
+  }
+
   // Only run a sequence while its original frame is in view.
   function observe(frame,threshold,update,reset){
     let visible=false;

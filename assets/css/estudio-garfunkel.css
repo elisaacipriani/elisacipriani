@@ -237,8 +237,18 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 #fiestas .phase{display:grid;grid-template-columns:minmax(0,1fr);gap:8px var(--gap);min-width:0}
 #fiestas .campaign{grid-column:span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
 #fiestas .phase figcaption{grid-column:1/-1;font-size:var(--small);line-height:1.2;text-align:center}
-#fiestas .shot{filter:grayscale(1)}
+#fiestas .shot{position:relative}
 #fiestas .shot img{width:100%;height:auto}
+#fiestas .shot img:first-child{filter:grayscale(1)}
+/* Limit the red layer to the boxes and star tags, excluding the floor and people. */
+#fiestas .red-accent{position:absolute;top:0;left:0;filter:url("#portsaid-red")}
+#fiestas .campaign .red-accent{filter:url("#portsaid-ribbons")}
+#fiestas .window-concept .red-accent{clip-path:polygon(17% 26%, 75% 26%, 75% 81.5%, 57.5% 81.5%, 57.5% 85.7%, 55% 85.7%, 55% 81.5%, 17% 81.5%)}
+#fiestas .tree-closeup .red-accent{clip-path:polygon(14% 3%, 80% 3%, 81% 42%, 98.7% 58%, 98.7% 72%, 14% 72%)}
+#fiestas .tree-set .red-accent{clip-path:polygon(14% 13%, 61% 13%, 61% 43%, 54% 43.7%, 64.6% 49.4%, 68.3% 51.7%, 66.5% 51.6%, 64% 50%, 54% 43.7%, 52% 45.8%, 52.4% 47.4%, 49% 49.5%, 42% 57%, 42% 66%, 14% 66%)}
+#fiestas .tree-monitor .red-accent{clip-path:polygon(26% 22%, 33% 22%, 38% 35%, 48% 36%, 49% 43%, 44% 49%, 59% 60%, 66% 65%, 65% 68%, 27% 68%)}
+#fiestas .gift-bag .red-accent{clip-path:polygon(49% 42%, 69% 42%, 69% 74%, 49% 74%)}
+#fiestas .gift-detail .red-accent{clip-path:polygon(27% 0%, 32% 0%, 40% 9%, 50.5% 39%, 63% 54%, 84% 50%, 71% 67%, 77% 81%, 60% 78%, 40% 95%, 43% 75%, 17% 67%, 45% 59%, 48% 40%, 38% 11%, 27% 4%)}
 @media(max-width:900px){
   #fiestas > figure{width:100%}
   #fiestas .holiday-gallery{grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,5vw,40px)}
@@ -247,7 +257,7 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
   #fiestas .bag-row{grid-template-columns:192fr 108fr}
 }
 /* Keep the full height of the photo and center a 1008 × 756 crop on the bag. */
-#fiestas .gift-bag{position:relative;overflow:hidden;aspect-ratio:4/3}
+#fiestas .gift-bag{overflow:hidden;aspect-ratio:4/3}
 #fiestas .gift-bag img{position:absolute;width:auto;height:119.05%;top:-6.35%;left:50%;transform:translateX(-51%)}
 #fiestas .holiday-copy{margin-top:20px;row-gap:12px}
 #fiestas .holiday-copy h2{grid-column:1/-1;font-size:clamp(14px,1.1vw,17px);line-height:1.2;text-wrap:balance}
