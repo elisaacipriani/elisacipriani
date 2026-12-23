@@ -226,25 +226,25 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 #fiestas .holiday-gallery{
   --gap:clamp(5px,.75vw,14px);
   display:grid;
-  grid-template-columns:108fr repeat(3,81fr) 256fr 108fr;
+  grid-template-columns:108fr repeat(3,81fr) 192fr 108fr;
   gap:var(--gap);align-items:start;
 }
 #fiestas :is(.window-row,.bag-row){display:contents}
 #fiestas .phase{display:grid;grid-template-columns:minmax(0,1fr);gap:8px var(--gap);min-width:0}
 #fiestas .campaign{grid-column:span 3;grid-template-columns:repeat(3,minmax(0,1fr))}
 #fiestas .phase figcaption{grid-column:1/-1;font-size:var(--small);line-height:1.2;text-align:center}
-#fiestas .window-row .shot{filter:grayscale(1)}
+#fiestas .shot{filter:grayscale(1)}
 #fiestas .shot img{width:100%;height:auto}
 @media(max-width:900px){
   #fiestas > figure{width:100%}
   #fiestas .holiday-gallery{grid-template-columns:minmax(0,1fr);row-gap:clamp(22px,5vw,40px)}
   #fiestas :is(.window-row,.bag-row){display:grid;gap:var(--gap);align-items:start}
   #fiestas .window-row{grid-template-columns:108fr repeat(3,81fr)}
-  #fiestas .bag-row{grid-template-columns:256fr 108fr}
+  #fiestas .bag-row{grid-template-columns:192fr 108fr}
 }
-/* Frame the 1344 × 756 photo inside the 1600 × 900 presentation board. */
-#fiestas .gift-bag{position:relative;overflow:hidden;aspect-ratio:16/9}
-#fiestas .gift-bag img{position:absolute;width:119.05%;left:-10.86%;top:-6.35%}
+/* Keep the full height of the photo and center a 1008 × 756 crop on the bag. */
+#fiestas .gift-bag{position:relative;overflow:hidden;aspect-ratio:4/3}
+#fiestas .gift-bag img{position:absolute;width:auto;height:119.05%;top:-6.35%;left:50%;transform:translateX(-51%)}
 #fiestas > figure > figcaption{display:flex;align-items:baseline;justify-content:space-between;gap:22px;margin-top:20px;font-size:var(--small)}
 #fiestas > figure > figcaption p{max-width:44ch;text-wrap:pretty}
 .note h2{font-size:clamp(19px,1.6vw,28px);letter-spacing:-.045em;margin-bottom:12px}
