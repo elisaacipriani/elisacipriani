@@ -247,12 +247,11 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 /* Limit the red layer to the boxes and star tags, excluding the floor and people. */
 #fiestas .red-accent{position:absolute;top:0;left:0;filter:url("#portsaid-red")}
 #fiestas .campaign .red-accent{filter:url("#portsaid-ribbons")}
-#fiestas .tree-monitor .red-accent{filter:url("#portsaid-monitor")}
 #fiestas .gift-bag .red-accent{filter:url("#portsaid-reference")}
 #fiestas .gift-detail .red-accent{filter:url("#portsaid-tag")}
 #fiestas .window-concept .red-accent{clip-path:polygon(17% 26%, 75% 26%, 75% 81.5%, 57.5% 81.5%, 57.5% 85.7%, 55% 85.7%, 55% 81.5%, 17% 81.5%)}
 #fiestas .tree-closeup .red-accent{clip-path:polygon(14% 3%, 80% 3%, 81% 42%, 98.7% 58%, 98.7% 72%, 14% 72%)}
-#fiestas .tree-set .red-accent{clip-path:polygon(14% 13%, 61% 13%, 61% 43%, 54% 43.7%, 64.6% 49.4%, 68.3% 51.7%, 66.5% 51.6%, 64% 50%, 54% 43.7%, 52% 45.8%, 52.4% 47.4%, 49% 49.5%, 42% 57%, 42% 66%, 14% 66%)}
+#fiestas .tree-set .red-accent{clip-path:url("#portsaid-set-boxes")}
 #fiestas .tree-monitor .red-accent{clip-path:polygon(26% 22%, 33% 22%, 38% 35%, 48% 36%, 49% 43%, 44% 49%, 59% 60%, 66% 65%, 65% 68%, 27% 68%)}
 #fiestas .gift-bag .red-accent{clip-path:polygon(49% 42%, 69% 42%, 69% 74%, 49% 74%)}
 #fiestas .gift-detail .red-accent{clip-path:polygon(27% 0%, 32% 0%, 40% 9%, 50.5% 39%, 63% 54%, 84% 50%, 71% 67%, 77% 81%, 60% 78%, 40% 95%, 43% 75%, 17% 67%, 45% 59%, 48% 40%, 38% 11%, 27% 4%)}
