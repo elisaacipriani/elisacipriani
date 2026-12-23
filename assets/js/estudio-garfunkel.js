@@ -145,53 +145,92 @@
     frame.addEventListener('gestureend',()=>{base=0});
     window.addEventListener('blur',()=>{base=0});
 
-    // Only the foreground screen scrolls. Zoom the entire composition.
-    let running=false,raf=0,position=0,previous=0,resume=0;
-    function tick(time){
-      raf=0;
-      const end=screen.scrollHeight-screen.clientHeight;
-      if(!running || position>=end-1)return;
-      if(time>previous){
-        position+=Math.min(55,time-previous)*screen.clientHeight/7000;
-        previous=time;
-        screen.scrollTop=position;
-      }
-      raf=requestAnimationFrame(tick);
+    // Keep the document as the only vertical scroller, including over links.
+    const sheet=frame.closest('.digital');
+    const track=document.createElement('div');
+    track.className='digital-track';
+    sheet.before(track);
+    track.append(sheet);
+
+    let pin=0,travel=0,end=0,played=0,visible=false,ready=false;
+    let raf=0,timer=0,lastY=window.scrollY,backwards=false;
+    function setTravel(){
+      // Idle playback uses up the same travel as a gesture, with no empty tail.
+      track.style.setProperty('--travel',Math.round(travel*(1-played))+'px');
     }
-    function start(delay){
+    function paint(progress){
+      screen.scrollTop=Math.round(end*progress);
+    }
+    function sync(){
+      clearTimeout(timer);
       cancelAnimationFrame(raf);
-      position=screen.scrollTop;
-      previous=performance.now()+delay;
-      if(running)raf=requestAnimationFrame(tick);
+      if(!visible || !travel)return;
+      const distance=Math.max(0,pin-track.getBoundingClientRect().top);
+      let progress=distance>=Math.round(travel*(1-played)) ? 1 : played+distance/travel;
+      paint(progress);
+      if(!ready || backwards || motion.matches || document.hidden || progress>=1)return;
+
+      // If the visitor stops, finish the piece without scrolling the page.
+      const duration=clamp(5000*end/screen.clientHeight,4500,14000);
+      timer=setTimeout(()=>{
+        let previous=performance.now();
+        function tick(time){
+          const step=Math.min(1-progress,clamp(time-previous,0,55)/duration);
+          previous=time;
+          progress+=step;
+          played+=step;
+          setTravel();
+          paint(progress);
+          if(progress<1)raf=requestAnimationFrame(tick);
+        }
+        raf=requestAnimationFrame(tick);
+      },1200);
     }
-    function reset(){
-      base=0;
-      pointer=null;
+    function measure(){
+      const height=window.innerHeight;
+      const offset=frame.getBoundingClientRect().top-sheet.getBoundingClientRect().top;
+      // Center the laptop or keep the front window visible on a short viewport.
+      const room=height-frame.offsetHeight;
+      pin=Math.round((room<0 ? room : room/2)-offset);
+      track.style.setProperty('--pin',pin+'px');
+      end=Math.max(0,screen.scrollHeight-screen.clientHeight);
+      travel=Math.round(Math.min(end,height*1.25));
+      setTravel();
+      sync();
+    }
+    window.addEventListener('scroll',()=>{
+      const next=window.scrollY;
+      if(next===lastY)return;
+      backwards=next<lastY;
+      lastY=next;
+      if(visible)sync();
+    },{passive:true});
+    document.addEventListener('visibilitychange',sync);
+    motion.addEventListener('change',sync);
+    new IntersectionObserver(entries=>{
+      const entry=entries[entries.length-1];
+      visible=entry.isIntersecting;
+      ready=entry.intersectionRatio>=(frame.offsetHeight>window.innerHeight*4/3 ? .5 : .75);
+      if(!visible){
+        base=0;
+        pointer=null;
+        transform(1,0,0);
+        // Restore space only below the viewport, never above the reader.
+        if(entry.boundingClientRect.top>0){
+          played=0;
+          setTravel();
+          paint(0);
+        }
+      }
+      sync();
+    },{threshold:[0,.5,.75]}).observe(frame);
+    const resize=new ResizeObserver(()=>{
       transform(1,0,0);
-      screen.scrollTop=0;
-    }
-    // The full-width browser stage can be taller than a landscape phone.
-    const threshold=frame.classList.contains('browser-stage') ? .35 : .54;
-    observe(frame,threshold,playing=>{
-      clearTimeout(resume);
-      resume=0;
-      running=playing;
-      start(1500);
-    },reset);
-    for(const img of screen.querySelectorAll('img')){
-      img.addEventListener('load',()=>{if(running && !raf && !resume)start(1000)});
-    }
-    new ResizeObserver(()=>{transform(1,0,0);start(800)}).observe(frame);
-    // Manual scrolling takes precedence. A pinch never stops playback.
-    for(const event of ['wheel','touchstart','keydown']){
-      screen.addEventListener(event,e=>{
-        if(e.ctrlKey || e.touches?.length>1 || (e.type==='wheel' && !e.deltaY))return;
-        if(e.type==='keydown' && !['ArrowUp','ArrowDown','PageUp','PageDown','Home','End',' '].includes(e.key))return;
-        if(!running)return;
-        cancelAnimationFrame(raf);
-        clearTimeout(resume);
-        resume=setTimeout(()=>{resume=0;start(0)},2400);
-      },{passive:true});
-    }
+      measure();
+    });
+    resize.observe(sheet);
+    resize.observe(screen.firstElementChild);
+    window.addEventListener('resize',measure);
+    measure();
   }
 })();

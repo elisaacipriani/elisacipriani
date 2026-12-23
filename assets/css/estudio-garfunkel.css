@@ -103,6 +103,10 @@ h2,.folio h2{font-size:inherit;font-weight:500;line-height:inherit;letter-spacin
 .hunter .under>span:last-child{max-width:22em}
 
 .sheet.digital{min-height:100svh;padding-inline:0;overflow:clip}
+/* One continuous page scroll for the five digital previews. */
+.digital-track::after{content:"";display:block;height:var(--travel,0px)}
+.digital-track > .digital{position:sticky;top:var(--pin,0px)}
+.digital-track .screen{overflow:hidden;overflow-anchor:none}
 .laptop-frame{width:100%;aspect-ratio:1000/577}
 .laptop-frame .laptop{transform-origin:0 0}
 .laptop-frame.magnified + .deskbar{visibility:hidden}
